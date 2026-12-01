@@ -1,8 +1,55 @@
-# Celeste Create Hell
+<p align="center">
+  <img src="assets/icon.png" alt="Celeste Create Hell" width="160">
+</p>
 
-The Celeste Create Hell modpack (Minecraft 1.21.1, NeoForge 21.1.267). Players' installs **update themselves from this repo every time they launch**, so a fix pushed here reaches everyone on their next launch, with no new Modrinth upload and no reinstall.
+<h1 align="center">Celeste Create Hell</h1>
 
-## How auto-updating works
+<p align="center">A brutal Create modpack for Minecraft 1.21.1 (NeoForge). Hard machines, hard survival, harsh weather.</p>
+
+<p align="center">
+  <a href="https://modrinth.com/modpack/celeste-create-hell">Modrinth</a> ·
+  <a href="https://github.com/CelesteRed/Celeste-Create-Hell/releases/latest">Latest release</a>
+</p>
+
+## How to install
+
+You need the [Modrinth App](https://modrinth.com/app).
+
+**Option 1: from Modrinth (easiest)**
+1. Open the Modrinth App and search for **Celeste Create Hell**, or open the [Modrinth page](https://modrinth.com/modpack/celeste-create-hell).
+2. Click **Install**.
+3. Press **Play**.
+
+**Option 2: from GitHub**
+1. Download the newest `Celeste-Create-Hell-<version>.mrpack` from [Releases](https://github.com/CelesteRed/Celeste-Create-Hell/releases/latest).
+2. In the Modrinth App, click **+** (Create an instance), choose **Import from file**, and pick the `.mrpack` file.
+3. Press **Play**.
+
+**Tips**
+- Give Minecraft at least **8 GB** of memory: instance **Settings → Java and memory**.
+- The first launch downloads the latest files and can take a few minutes. A small Celeste Create Hell window shows the progress.
+- After that, the pack **updates itself every time you launch**. You never need to reinstall to get updates.
+- Your own extra mods, worlds and settings are never touched by updates.
+
+### Joining the server
+
+Add the server address you were given under **Multiplayer → Add Server**. Your pack version has to match the server's, and auto-update keeps it matched for you.
+
+### Something went wrong?
+
+- **"Updater error" on launch:** press **OK**. The game starts on the previous version and updates next time. This usually means an update was pushed a few minutes ago.
+- **Crash or missing mods:** close the game and launch again so the updater can finish. If it still fails, send your `logs/latest.log` to Celeste.
+
+---
+
+## Technical details (for pack maintainers)
+
+To build a new `.mrpack`: `python3 tools/build_mrpack.py` (or `--modrinth` for the Modrinth upload) → `dist/`. An old `.mrpack` still works, because unsup brings it up to date on first launch.
+
+
+Players' installs **update themselves from this repo every time they launch**, so a fix pushed here reaches everyone on their next launch, with no new Modrinth upload and no reinstall.
+
+### How auto-updating works
 
 ```
 Modrinth App starts the game
@@ -14,7 +61,7 @@ Modrinth App starts the game
 
 | Piece | What it does |
 |---|---|
-| `pack/` | The modpack in [packwiz](https://packwiz.infra.link/) format. unsup reads `pack/pack.toml` from the `main` branch. |
+| `pack/` | The modpack in packwiz format (managed with `tools/pack_tool.py`; packwiz itself isn't needed). unsup reads `pack/pack.toml` from the `main` branch. |
 | `launcher/unsup.jar`, `launcher/unsup.ini` | The updater ([unsup](https://modrinth.com/mod/unsup) 1.2.8, from Modrinth) and its settings: pack address, Celeste colours and icon, `behavior=semi`. They sit in each player's instance folder. They are **not** part of `pack/`, so a bad push can never break the updater's own settings. |
 | `pack/config/relauncher/config.cfg` | Tells [Relauncher](https://modrinth.com/mod/relauncher) to restart Java with unsup attached. The Modrinth App can't set Java arguments from a modpack, so this is what makes unsup run. |
 | `early-fixes/` | Source of `celeste-early-fixes`, our own small jar (see below). The built jar lives in `pack/mods/`. |
@@ -22,18 +69,15 @@ Modrinth App starts the game
 
 `behavior=semi` means updates install without asking. unsup only asks the player when an update would overwrite a file they edited themselves. Files that aren't part of the pack (a player's own extra mods, worlds, options.txt) are never touched. unsup only deletes files it installed.
 
-## Making a quick fix
+### Making a quick fix
 
-You need [packwiz](https://packwiz.infra.link/installation/). Run commands from `pack/`.
+Run from the repo root:
 
 ```sh
-cd pack
-packwiz modrinth add <slug-or-url>      # add a mod from Modrinth
-packwiz curseforge add <slug-or-url>    # add a mod from CurseForge
-packwiz update <mod>                    # update one mod (packwiz update --all for everything)
-packwiz remove <mod>                    # remove a mod
+python3 tools/pack_tool.py add <slug> <version-id> [both|client|server]   # add or update a Modrinth mod
+rm pack/mods/<mod>.pw.toml                                                 # remove a mod
 # editing a config: just edit the file under pack/config/
-packwiz refresh                         # ALWAYS run before committing: rebuilds index.toml hashes
+python3 tools/pack_tool.py refresh       # ALWAYS run before committing: rebuilds index.toml hashes
 ```
 
 Then bump `version` in `pack/pack.toml`, commit and push to `main`. Players get it on their next launch.
@@ -41,11 +85,11 @@ Then bump `version` in `pack/pack.toml`, commit and push to `main`. Players get 
 GitHub caches each raw file for up to 5 minutes. Someone who launches in the first few minutes after a push can get a mix of old and new files, and see an "Updater error". Pressing **OK** starts the game on the previous version, and the next launch picks up the update. So wait ~5 minutes after pushing before you test.
 
 Rules that keep players safe:
-- **Never push without `packwiz refresh`.** A stale `index.toml` makes unsup fail the update.
+- **Never push without `python3 tools/pack_tool.py refresh`.** A stale `index.toml` makes unsup fail the update.
 - **Be careful with `config/relauncher/config.cfg`, `relauncher.pw.toml` and `celeste-early-fixes-*.jar`.** They run *before* unsup. If a change there stops the restart, unsup never runs, so it can't download the fix. Test those on your own instance first.
 - Mark mods that must not be on players' PCs with `side = "server"` in their `.pw.toml`, and client-only mods with `side = "client"`.
 
-## celeste-early-fixes
+### celeste-early-fixes
 
 A tiny jar in `pack/mods/`. It isn't a normal mod: it hooks into the launch before Minecraft loads.
 
@@ -62,24 +106,16 @@ Rebuild after changing the source (needs JDK 17+), then refresh the pack:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File early-fixes\build.ps1
-cd pack; packwiz refresh
+python3 tools/pack_tool.py refresh
 ```
 
 Bump `$Version` in `build.ps1` for each release, so the jar's file name changes and unsup swaps it.
 
-## New players
-
-1. Download the latest `Celeste-Create-Hell-*.mrpack` from [Releases](https://github.com/CelesteRed/Celeste-Create-Hell/releases).
-2. Modrinth App → **Add an instance** → **Import from file** → pick the `.mrpack`.
-3. Launch. From then on it updates itself.
-
-To build a new `.mrpack`: `python3 tools/build_mrpack.py` → `dist/`. An old `.mrpack` still works, because unsup brings it up to date on first launch.
-
-## Server
+### Server
 
 The pack also lists server-only mods (`side = "server"`). The server can sync from the same pack: put `unsup.jar` and an `unsup.ini` (same `source=`, but `force_env=server` and no `[branding]`) in the server folder, then add `-javaagent:unsup.jar` to the Pterodactyl startup command. That isn't set up yet.
 
-## Official server
+### Official server
 
 The live server runs on wings1 (Pterodactyl server `235d0353`). Its "hellish" balance lives in three places:
 
@@ -92,8 +128,8 @@ The live server runs on wings1 (Pterodactyl server `235d0353`). Its "hellish" ba
   - `ZZ-CCH-Reforged-Balance/`: fixes recipes in the packs above that broke on 1.21.1, and balances the new mods' content
 - Server-only mods: antixray, reducedores, reducedloot, Xaero's map server utils, CPM, plus the `side = "server"` mods in `pack/mods/`.
 
-## Notes
+### Notes
 
-- Every mod, resource pack, shader and datapack in `pack/` is downloaded from Modrinth. The one exception is `celeste-early-fixes` (our own jar). The only other bundled files are configs, the emotes in `emotes/`, and the shader settings `.txt` files.
+- Every mod, resource pack, shader and datapack in `pack/` is downloaded from Modrinth. The exceptions are `celeste-early-fixes` (our own jar) and a few MIT-licensed mods that only exist on GitHub (Hoarfrost, Petrichor, Lumen Rigs, Neon Glowsticks, Living Wind). Those are bundled in the full `.mrpack` and left out of the Modrinth one; unsup downloads them on first launch. The only other bundled files are configs, the emotes in `emotes/`, and the shader settings `.txt` files.
 - `datapacks/` holds three world datapacks. `moonlight-global-datapacks/` holds No Void Structures, which Moonlight loads into every world. It replaces the "mod" version of No Void Structures, which only existed because the Modrinth App wraps datapacks as mods.
 - Server-only mods that aren't on Modrinth (Duplicationless and Fluidium from CurseForge, plus Starsoul's own server mods) aren't in the pack. Add them to the server by hand.
