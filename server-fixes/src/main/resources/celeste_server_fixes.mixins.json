@@ -21,7 +21,8 @@
     "BlazeForgerArmorOnlyMixin",
     "HandsOnFailedDishMixin",
     "HandsOnCookServeMixin",
-    "PlayerWeatherMixin"
+    "PlayerWeatherMixin",
+    "TideVoidseekerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

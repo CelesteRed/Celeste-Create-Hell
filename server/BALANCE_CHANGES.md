@@ -438,3 +438,22 @@ The Thin Air mod has no 1.21.1 version, so this is our own server-side rule buil
 
 - In thin air you lose breath like underwater: the bubble bar empties in about 15 s, then you take 2 drowning damage per second.
 - A **Create diving helmet plus a backtank with air** lets you breathe. The backtank loses 1 air per second (a copper backtank's 900 air lasts 15 minutes). Fill backtanks with a Create air compressor setup as usual.
+
+## 19. Tide 2 fishing (Tide 2.1.1 + Tide Extra Compatibility 2.3.0)
+
+The Tide fishing overhaul is added (client + server). Tide Extra Compatibility only adds fish data for other mods (Alex's Caves, Alex's Mobs, Critters and Companions, LMD) and has no items.
+
+Nerfs (approved by the owner):
+
+| Item / feature | Before | After |
+|---|---|---|
+| Chasm Eel bedrock breaking | on (`enableBedrockBreakingItems: true`) | off (`pack/config/tide/tide_server.json`) |
+| Enchanted Pocket Watch time freeze | blocked only on Ender Dragon, Wither, Elder Guardian, Warden | also blocked on every `#c:bosses` mob (`tide:ignores_pocket_watch` tag) |
+| Fish → resource recipes: Gilded Minnow → 2 raw gold, Iron Tetra → 2 raw iron, Lapis Lanternfish → 2 lapis, Crystal Shrimp → 4 amethyst, Enderfin → ender pearl, Endergazer → Eye of Ender, Elytrout → phantom membrane | craftable | removed |
+| Fishing crates: Elytra (End crate, weight 7) and enchanted books (all crates) | in the loot | removed (enchanted tools in deep/underground crates stay) |
+| Voidseeker | eating it teleports you to your respawn point | plain food (Celeste Server Fixes 1.5.1, `TideVoidseekerMixin`) |
+| Starlight Bow (60% chance not to use ammo) | craftable | recipe removed |
+| Void Hook (fish in the void) | craftable | recipe removed; lava fishing stays |
+| Dragonfin Boots (double jump) | kept | kept |
+
+Recipe and loot overrides live in `server/datapacks/ZZ-CCH-Reforged-Balance/data/tide/`.

@@ -1501,6 +1501,10 @@ file = "config/thick_air-common.toml"
 hash = "aad7b8d5708a93965063d4cf4ba12b6e3bb2244719bb161e89f2c4a2533ecf59"
 
 [[files]]
+file = "config/tide/tide_server.json"
+hash = "86700eea5f1165cddf07aa7cc33775a0f1cbc7f52f12ac77639bf267e275cb1e"
+
+[[files]]
 file = "config/toughasnails/client.toml"
 hash = "38db2f6a8bae065d6bf89327cea92c55d7370db7c0afcb13b494b985776f31c7"
 
@@ -3350,6 +3354,16 @@ metafile = true
 [[files]]
 file = "mods/the-bumblezone.pw.toml"
 hash = "55cba1dc2581e79354fa06a69d8ea18cba5b224738be809cfccec0370b6598e0"
+metafile = true
+
+[[files]]
+file = "mods/tide-extra-compatibility.pw.toml"
+hash = "3f15db8f2305460e5a0ff65ba3ff2e8ab2cf6226a13e1ad3ac186c2ac666e832"
+metafile = true
+
+[[files]]
+file = "mods/tide.pw.toml"
+hash = "7b4d98d9a07495eb4c8e7181a6fbff38ffed9cec7995104937cd17b764dcd9e0"
 metafile = true
 
 [[files]]
