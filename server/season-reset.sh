@@ -67,4 +67,4 @@ sleep 2
 cmd '"chunky world the_bumblezone:the_bumblezone","chunky center 0 0","chunky shape square","chunky radius 250","chunky border add","chunky start"'
 sleep 2
 cmd '"chunky world deeperdarker:otherside","chunky center 0 0","chunky shape square","chunky radius 1000","chunky border add","chunky start","chunky world minecraft:overworld"'
-echo "== done; pregeneration of +-1000 is running (about 15-25 minutes; Bumblezone/Otherside take ~3 minutes)"
+echo "== done; pregeneration of +-$PREGEN is running (+-1000 takes about 7-15 minutes; Bumblezone/Otherside take ~3 minutes)"
