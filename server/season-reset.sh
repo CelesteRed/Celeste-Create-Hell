@@ -6,6 +6,8 @@ set -euo pipefail
 UUID=235d0353-1189-48f6-9ce8-9ca949277a4a
 V=/var/lib/pterodactyl/volumes/$UUID
 SEED="${SEED:-CelesteCreateHellSeason}"
+BORDER="${BORDER:-10000}"     # world border width; the old flow opened at 200 and grew it by hand
+PREGEN="${PREGEN:-1000}"     # overworld pregeneration radius around 0,0
 T=$(grep -E "^token:" /etc/pterodactyl/config.yml | awk '{print $2}' | tr -d '"')
 U=https://127.0.0.1:8080/api/servers/$UUID
 api() { curl -sk -H "Authorization: Bearer $T" -H "Content-Type: application/json" "$@"; }
@@ -27,7 +29,11 @@ tar xf /home/celeste/season-datapacks.tar -C "$V/world/datapacks"
 cp -r "/home/celeste/backups/world-season-end-$STAMP/serverconfig" "$V/world/" 2>/dev/null || true
 rm -rf "$V/config/chunky/tasks/"*
 # New-season mods/configs (Bumblezone, Deeper and Darker, tuned Bumblezone config), staged ahead of time.
-S=/home/celeste/season-staging
+S="${STAGING:-/home/celeste/season-staging}"
+if [ -f "$S/remove.txt" ]; then
+  # one path per line, relative to the server folder (globs allowed), e.g. mods/risingtoxicity-*.jar
+  while read -r pat; do [ -n "$pat" ] && (cd "$V" && rm -fv $pat); done < "$S/remove.txt"
+fi
 if [ -d "$S/mods" ]; then
   echo "== installing staged mods: $(ls "$S/mods" | tr '\n' ' ')"
   cp -n "$S/mods/"*.jar "$V/mods/"
@@ -52,9 +58,9 @@ sleep 10
 echo "== gamerules, border, pregeneration"
 cmd '"gamerule waterSourceConversion false","gamerule playersSleepingPercentage 30","gamerule spawnRadius 0","gamerule spawnChunkRadius 0","gamerule doSeasonCycle true"'
 sleep 2
-cmd '"worldborder center 0 0","worldborder set 200"'
+cmd "\"worldborder center 0 0\",\"worldborder set $BORDER\""
 sleep 2
-cmd '"function chunky_offline:config/set {radius:1000,x:0,z:0}","chunky cancel","chunky confirm","chunky center 0 0","chunky shape square","chunky radius 1000","chunky start"'
+cmd "\"function chunky_offline:config/set {radius:$PREGEN,x:0,z:0}\",\"chunky cancel\",\"chunky confirm\",\"chunky center 0 0\",\"chunky shape square\",\"chunky radius $PREGEN\",\"chunky start\""
 sleep 2
 # Per-dimension borders (ChunkyBorder; saved in config/chunkyborder/borders.json) + pregeneration.
 # Bumblezone is 1:4 scale, so +-250 there covers the same ground as the overworld's +-1000.

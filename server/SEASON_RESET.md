@@ -1,11 +1,13 @@
-# New season world: one lake, no rivers, rare sky islands, 2k border
+# New season world: big spawn lake, rare rivers, rare sky islands
+
+Season 2 (December 2026) changes are summarised in `BALANCE_CHANGES.md` section 21.
 
 ## Terrain (`datapacks/CCH-Season-Terrain`)
 | File | Change |
 |---|---|
-| `cch:spawn_lake_distance` + `minecraft:overworld/continents` | The world is all land, except **one small ocean at 0,0** (radius ~40 blocks with a natural shoreline, about 4,500 blocks²). It's an exact circle from Lithostitched's `axis`/`sqrt` density functions, so it doesn't depend on the seed. |
-| `minecraft:overworld/ridges` | **No rivers.** Weirdness never enters the river band, so there are no river valleys and no river biomes. |
-| `minecraft:overworld/offset` | Land sits ~6 blocks higher, so nothing but the lake is below sea level: no swamp or lowland standing water. Swamps and mangroves still generate (slime chunks, mangrove saplings), on dry ground. |
+| `cch:spawn_lake_distance` + `minecraft:overworld/continents` + `cch:base_offset` | The world is all land, except **one deep lake at 0,0**: radius ~120 blocks with a natural shoreline, 60 deep in the middle (floor at Y 2, deep ocean biome). It's an exact circle from Lithostitched's `axis`/`sqrt` density functions, so it doesn't depend on the seed. |
+| `minecraft:overworld/ridges` + `minecraft:overworld/offset` + `cch:river_*` | **Rare rivers.** Weirdness never enters the river band, except along the zero line of the very-low-frequency noise `cch:river` (roughly one river every 1000 blocks). There `cch:river_u` pulls weirdness to 0 (river valley + river biome) and `offset` cuts the ground to Y ~54, so the channel fills with sea-level water. Where `cch:river_lakes` is high the channel is up to 4× wider and ~10 blocks deeper: **small lakes** along the river. Rivers never raise terrain (`min`), so the spawn lake stays deep. Width: `river_u`'s 80 (higher = narrower). |
+| `cch:base_offset` | Land sits ~6 blocks higher, so nothing but the lake and rivers is below sea level: no swamp or lowland standing water. Swamps and mangroves still generate (slime chunks, mangrove saplings), on dry ground. |
 | `minecraft:noise_settings/overworld` | Vanilla surface terrain plus Skylands' sky islands above y=120. Aquifers never flood: caves are dry (deep lava stays). |
 | `skylands_over_the_sea:islands/layer1..3/noise` | The low island layer is off (it would hit hills). The two high layers are rarer: about 2.4% of the sky each instead of 10%. |
 | `minecraft:placed_feature/spring_water` | Water springs only generate at y 130–300, on sky-island cliffs. |
@@ -14,11 +16,13 @@
 
 **Ocean blocks on land fixed:** biomes now follow the same land/lake shape as the terrain. Ocean biomes exist only in the spawn lake, so kelp, seagrass, shipwrecks and ocean ruins can't appear on land.
 
-Tested on a 2000×2000 pregenerated test world (whole world, every height):
+Season 2 test (same seed, ±700 pregenerated): lake radius 116–131 (mean 121), 60 deep; two rivers ~1200 blocks apart, 15–36 blocks wide and 7–11 deep, one small lake 76 wide and 17 deep; river biome present. `season-terrain-preview.png` is that test world (1 px = 2 blocks, ±700).
+
+Season 1 test (2000×2000, every height), before the bigger lake and rivers:
 - The spawn lake holds ~78,000 water blocks.
 - Everything else together holds ~21,000. That's fewer than 1 block per 190 columns, almost all of it buried in caves: dripstone caves, Alex's Caves' Abyssal Chasm, the few remaining sulfur pools, and structure water like wells. Before the cave fixes it was ~25,000.
 - No ocean or river biome anywhere but the lake.
-- `season-terrain-preview.png` is a top-down map of that world (1 px = 2 blocks). Blue is any fluid at the surface: the lake in the middle, and small dots that are mostly lava pools and sky-island springs. Surface fluid covers 0.18% of the area.
+- Surface fluid covered 0.18% of the area.
 
 `ZZ-CCH-Reforged-Balance` is named so it loads after `CCH4.2` in a fresh world. Datapacks found in a new world are enabled in alphabetical order, and the fixes must load after the packs they fix.
 
@@ -33,24 +37,26 @@ Tested on a 2000×2000 pregenerated test world (whole world, every height):
 
 Optional lock: `/function bumble_portal:lock` closes the Bumblezone (thrown pearls are returned) and `/function bumble_portal:unlock` opens it. For the Otherside, don't hand out Hearts of the Deep; there's no other way in.
 
+## Ores (`datapacks/CCH-Ores` + `config/reducedores-common.toml`)
+AmpXtreme (for the 2096-tall world) spreads vanilla ore over the full height; `CCH-Ores` restores the vanilla heights and adds a thin diamond (Y 0–16) and gold (Y 0–32) band. Reduced Ores: 0.7× size, 0.5× frequency, coal and copper excluded. Copy `server/config/reducedores-common.toml` to the server's `config/`.
+
 ## Border
-- Locked final size: **2000 × 2000** (±1000 around 0,0).
-- Opens at **200 × 200** around the lake.
-- Run this when the season opens; it grows to 2000 over **one week** of server uptime (restarts pause it): `/worldborder set 2000 604800`
+- `season-reset.sh` sets the border to `BORDER` (default **10000**, ±5000) and pregenerates `PREGEN` (default ±1000) around 0,0.
+- Season 1 opened at 200 and grew to 2000 with `/worldborder set 2000 604800`; run `BORDER=200 ...` to do that again.
 
 ## What `season-reset.sh` does on wings1
 Everything is staged in `/home/celeste/` (`season-reset.sh`, `season-datapacks.tar`, `season-staging/` with the Bumblezone and Deeper and Darker jars and the tuned Bumblezone config). Nothing touches the live world until the script runs.
 1. Stops the server through Wings.
 2. Moves the old world to `/home/celeste/backups/` (not deleted).
 3. Creates `world/datapacks/` with all datapacks from this folder, and copies the old `world/serverconfig/` (claims settings).
-4. Installs the staged mods and config.
+4. Deletes the files listed in `$STAGING/remove.txt` (paths relative to the server folder, globs allowed), then installs the staged mods and config (`STAGING` defaults to `/home/celeste/season-staging`).
 5. Starts the server and carries over the old world's gamerules:
    - `waterSourceConversion false`
    - `playersSleepingPercentage 30`
    - `spawnRadius 0`
    - `spawnChunkRadius 0`
    - `doSeasonCycle true`
-6. Sets the 200 border at 0,0 and pregenerates ±1000 with Chunky (about 15 minutes at 20–40 chunks/s).
+6. Sets the border (`BORDER`) at 0,0 and pregenerates ±`PREGEN` with Chunky (±1000 takes about 7–15 minutes).
 7. Adds the Bumblezone (±250) and Otherside (±1000) ChunkyBorders and pregenerates both. That takes about 3 minutes at 70–100 chunks/s.
 
-Run it: `sudo bash /home/celeste/season-reset.sh`. Push pack 1.0.9 at the same time, so players' clients get the two new mods.
+Run it: `sudo BORDER=10000 PREGEN=1500 STAGING=/home/celeste/season-staging-<date> bash /home/celeste/season-reset.sh`. Push the matching pack version first, so players' clients get the same mods.

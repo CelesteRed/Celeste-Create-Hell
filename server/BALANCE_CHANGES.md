@@ -428,6 +428,8 @@ Wool armor keeps you warm; leaf armor keeps you cool. Nearby heat sources (campf
 - **GriefLogger:** logs block placing/breaking and container access for inspecting and rollback.
 
 ### Thin air (Celeste Server Fixes 1.5.0)
+**Replaced in section 20:** Thick Air now handles this; server-fixes 1.6.0 no longer has a thin air rule.
+
 The Thin Air mod has no 1.21.1 version, so this is our own server-side rule built on Create's diving gear.
 | Place | Before | After |
 |---|---|---|
@@ -457,3 +459,57 @@ Nerfs (approved by the owner):
 | Dragonfin Boots (double jump) | kept | kept |
 
 Recipe and loot overrides live in `server/datapacks/ZZ-CCH-Reforged-Balance/data/tide/`.
+
+## 20. Thick Air replaces Rising Toxicity and our thin air rule (Thick Air 1.1.2, Celeste Server Fixes 1.6.0)
+
+Rising Toxicity (toxic fog) is removed. The Thick Air mod (client + server) now decides where you can breathe. Config: `pack/config/thick_air-common.toml`.
+
+| Place | Before | After |
+|---|---|---|
+| Toxic fog | Rising Toxicity fog | **removed** |
+| Overworld below Y 0 | no air (server-fixes) | **no air** (red) |
+| Overworld Y 0 to 255 | normal air | normal air (green) |
+| Overworld Y 256 and up | normal air | **thin air** (yellow) |
+| The Nether | no air (server-fixes) | **no air** (red) |
+| The End | normal air | **no air** (red) |
+| Deeper and Darker (Otherside) | no air (server-fixes) | **no air** (red) |
+| The Bumblezone | normal air | normal air |
+
+What lets you breathe:
+
+| Protection | Thin air (yellow) | No air (red) |
+|---|---|---|
+| Create diving helmet + backtank with air (drains 1 air per second) | yes | yes |
+| Water Breathing potion | yes | yes |
+| Air Bladder (refill your breath) | yes | yes |
+| Respirator | yes | **no** (removed from `thick_air:heavy_breathing_equipment`) |
+
+- The respirator override lives in `server/datapacks/ZZ-CCH-Reforged-Balance/data/thick_air/tags/item/heavy_breathing_equipment.json`.
+- Celeste Server Fixes 1.6.0 removes its own thin air rule (`ThinAirRules`) so air is not drained twice.
+
+## 21. Season 2 world (December 2026): findable ores, bigger spawn lake, rare rivers
+
+### Ores
+The old world had almost no rare ore: AmpXtreme spreads vanilla ore over the whole 2096-block-tall world (mostly into the sky), HarkenOre then cut iron, gold and diamonds, and Reduced Ores halved size and frequency again. New datapack `CCH-Ores` puts the vanilla ore heights back; HarkenOre is removed; Reduced Ores is set to 0.7× size, 0.5× frequency (`server/config/reducedores-common.toml`), and no longer touches coal and copper.
+
+Measured on the new seed (ore blocks per 10,000 stone/deepslate; vanilla 1.20.4 for comparison):
+
+| Ore | Vanilla | Old world | New world |
+|---|---|---|---|
+| Diamond | 7.4 | 0.13 | **2.5** (about 1/3 vanilla; ~7.5 diamond ore per chunk, 0.65 of them at Y 0–15) |
+| Iron | 24.6 | 1.5 | **6.7** |
+| Gold | 7.9 | 0.3 | **3.3** |
+| Redstone | 10.9 | 6.5 | 4.2 |
+| Lapis | 7.2 | 7.7 | 2.6 |
+| Coal | 26.9 | 26.9 | 45.9 |
+| Copper | 30.0 | 27.6 | 42.3 |
+
+- **Shallow band:** `CCH-Ores` adds a few small diamond veins at Y 0–16 and gold at Y 0–32 (above the unbreathable air), rarer than the deep ones.
+- Zinc, lead, platinum and other mod ores keep Reduced Ores' reduction (now 0.7× size instead of 0.5×).
+- Big iron/copper ore veins stay off (Reduced Ores).
+
+### Terrain (`CCH-Season-Terrain`)
+| What | Before | After |
+|---|---|---|
+| Spawn lake at 0,0 | ~40 block radius, shallow ocean | **~120 block radius, 60 deep** (floor at Y 2, deep ocean) |
+| Rivers | none | **rare rivers**, roughly one every 1000 blocks, 15–35 blocks wide, 7–11 deep, widening into **small lakes** (up to ~75 wide, ~17 deep) along the way |

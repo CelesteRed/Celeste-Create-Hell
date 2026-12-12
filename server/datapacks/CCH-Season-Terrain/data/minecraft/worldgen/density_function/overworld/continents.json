@@ -33,26 +33,31 @@
           "points": [
             {
               "location": 0.0,
-              "value": -0.45,
+              "value": -0.8,
               "derivative": 0.0
             },
             {
-              "location": 26,
+              "location": 85.0,
+              "value": -0.6,
+              "derivative": 0.0
+            },
+            {
+              "location": 108.0,
               "value": -0.3,
               "derivative": 0.0
             },
             {
-              "location": 40,
+              "location": 120.0,
               "value": -0.19,
-              "derivative": 0.01
+              "derivative": 0.0
             },
             {
-              "location": 48,
+              "location": 128.0,
               "value": -0.11,
-              "derivative": 0.01
+              "derivative": 0.0
             },
             {
-              "location": 70,
+              "location": 175.0,
               "value": 1.0,
               "derivative": 0.0
             }

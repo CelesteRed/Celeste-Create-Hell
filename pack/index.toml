@@ -1026,7 +1026,7 @@ hash = "b4174dc6e985aa90be5002c14e94b956d8d586683c44b7b6710c44d08fb13648"
 
 [[files]]
 file = "config/jei/ingredient-list-mod-sort-order.ini"
-hash = "3c3fb25d27d5aa34922926a673e45353c0dc52642940fd7160c5aa2224908bd4"
+hash = "f155df78ab3c79e112c38525375035d19d070086714d60759ffddb4d9c4653c1"
 
 [[files]]
 file = "config/jei/ingredient-list-type-sort-order.ini"
@@ -1345,10 +1345,6 @@ file = "config/respackopts/_respackopts.conf"
 hash = "8e42c76481421e2b3f3c83481e3920319b78b69c6c987e02e4c52bc7ea4e1be4"
 
 [[files]]
-file = "config/risingtoxicity-common.toml"
-hash = "53a0af5267f9683d8670d3642e2e9e31b93300ba0738ce853ea0b8645befc8d9"
-
-[[files]]
 file = "config/ritchiesprojectilelib-server.toml"
 hash = "0118936ae0375d6c318582b47e0cf631540ba683d4a5db25a3ca7f090eda54c1"
 
@@ -1442,7 +1438,7 @@ hash = "e26b00784bb6239988759ed1a64551b9f301dc33c5a855d91e976ee4bf40ac8a"
 
 [[files]]
 file = "config/sound_physics_remastered/sound_rates.properties"
-hash = "4ce3732274ff48d89d857702307fbad14bb47000824d389373084d95fad571da"
+hash = "7a90343030d58020b2a4f63d0a5856e3dff01eca3185c2197fd381c53458cb6d"
 
 [[files]]
 file = "config/sound_physics_remastered/soundphysics.properties"
@@ -1498,7 +1494,7 @@ hash = "78b6f051dfb663b80978269b2fa07c624fd52d402ec20b4fc64b0a6e5f928ad1"
 
 [[files]]
 file = "config/thick_air-common.toml"
-hash = "aad7b8d5708a93965063d4cf4ba12b6e3bb2244719bb161e89f2c4a2533ecf59"
+hash = "935281df539e1157fe2bd7ecba27bc2f67ebd38b4338417cf59b4745b823a59b"
 
 [[files]]
 file = "config/tide/tide_server.json"
@@ -3172,11 +3168,6 @@ hash = "72b75c125aee339e96885264e722420b5741f5bedac10ca3fba210d71a3a3af4"
 metafile = true
 
 [[files]]
-file = "mods/rising-toxicity.pw.toml"
-hash = "b8f11c3af709847f673a7d93b1fb090fbaf148e49afa06f5aa74dc16e36ad589"
-metafile = true
-
-[[files]]
 file = "mods/rose-gold-equipment.pw.toml"
 hash = "9c2a1cd2020cc9d00b9af254d1309c7fe9b8e7dbc94483ce707bab62723f102e"
 metafile = true
@@ -3354,6 +3345,11 @@ metafile = true
 [[files]]
 file = "mods/the-bumblezone.pw.toml"
 hash = "55cba1dc2581e79354fa06a69d8ea18cba5b224738be809cfccec0370b6598e0"
+metafile = true
+
+[[files]]
+file = "mods/thick-air.pw.toml"
+hash = "408665374667fb701ab880ed3ba4c24ea7439b9262220784df9236346b5c6cb7"
 metafile = true
 
 [[files]]

@@ -124,7 +124,8 @@ The live server runs on wings1 (Pterodactyl server `235d0353`). Its "hellish" ba
   - `CCH4.2.zip`: Create Rebalanced
   - `CAR3.0.zip`: Create Aero Rebalanced
   - `CGunsmithCCHRebalance1.0.zip`: no mass bullet crafting
-  - `LetsDoVineryRebalanced2.0.zip`, `NoMoreTemplateCrafting.zip`, `QuickFixes`, `HarkenOre`, `HigherHeights`
+  - `LetsDoVineryRebalanced2.0.zip`, `NoMoreTemplateCrafting.zip`, `QuickFixes`, `HarderAuroRecipes1.2.zip`, `HigherHeights`
+  - `CCH-Season-Terrain` (spawn lake, rivers, sky islands) and `CCH-Ores` (ore heights); see `server/SEASON_RESET.md`
   - `ZZ-CCH-Reforged-Balance/`: fixes recipes in the packs above that broke on 1.21.1, and balances the new mods' content
 - Server-only mods: antixray, reducedores, reducedloot, Xaero's map server utils, CPM, plus the `side = "server"` mods in `pack/mods/`.
 
