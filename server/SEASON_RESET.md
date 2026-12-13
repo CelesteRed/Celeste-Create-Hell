@@ -37,6 +37,16 @@ Season 1 test (2000×2000, every height), before the bigger lake and rivers:
 
 Optional lock: `/function bumble_portal:lock` closes the Bumblezone (thrown pearls are returned) and `/function bumble_portal:unlock` opens it. For the Otherside, don't hand out Hearts of the Deep; there's no other way in.
 
+## Island terrain (`datapacks/CCH-Island-Terrain`, `TERRAIN=island`)
+An alternative overworld for an ocean SMP, built from `CCH-Season-Terrain` by `tools/gen_island_terrain.py` (edit the generator, not the JSON).
+- **Islands 500–1000 blocks wide**, one per 2200-block cell (Lithostitched `cellular`), at least ~1500 blocks between island centres, so there is wide ocean between them. Coastlines use the Continents mod's `island_noise`. About 9–10% of the world is land.
+- **Spawn island** (radius ~460) around 0,0 with the spawn lake in the middle, **about 30 deep** (floor ~Y 30).
+- **Lakes:** one in the middle of every island plus scattered inland lakes (radius 28–64), kept at least ~110 blocks from the coast.
+- **Rivers** about 2.2× as often as the season terrain (1–2 per island), **5–10 deep** (median 4, 90% under 10 including the banks).
+- `tools/island_layout.py <seed>` prints the island centres inside the border and draws a quick map, without starting a server.
+- `season-reset.sh` keeps only one terrain pack: `TERRAIN=season` (default) or `TERRAIN=island`.
+- Test (same seed, ±1000 pregenerated): spawn island ~1000 wide with the lake, a second lake and a river reaching the sea on both ends; 79% of that area is water.
+
 ## Ores (`datapacks/CCH-Ores` + `config/reducedores-common.toml`)
 AmpXtreme (for the 2096-tall world) spreads vanilla ore over the full height; `CCH-Ores` restores the vanilla heights and adds a thin diamond band (Y 0–16). Gold is rare in the overworld and common in the Nether (`BALANCE_CHANGES.md` §22). Reduced Ores: 0.7× size, 0.5× frequency; coal, copper and Nether gold excluded. Copy `server/config/reducedores-common.toml` to the server's `config/`.
 

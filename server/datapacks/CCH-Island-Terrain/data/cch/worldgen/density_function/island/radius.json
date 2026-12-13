@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:clamp",
+      "min": 250.0,
+      "max": 500.0,
+      "input": {
+        "type": "minecraft:add",
+        "argument1": 375.0,
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": 260.0,
+          "argument2": {
+            "type": "minecraft:noise",
+            "noise": "cch:island_size",
+            "xz_scale": 1.0,
+            "y_scale": 0.0
+          }
+        }
+      }
+    }
+  }
+}

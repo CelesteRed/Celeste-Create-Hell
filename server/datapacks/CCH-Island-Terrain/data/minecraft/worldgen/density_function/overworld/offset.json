@@ -1,0 +1,63 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:min",
+      "argument1": "cch:base_offset",
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:add",
+            "argument1": -0.55,
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": -0.03,
+              "argument2": "cch:river_lake_boost"
+            }
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": -0.06,
+            "argument2": "cch:lake/core"
+          }
+        },
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:min",
+            "argument1": "cch:river_bank",
+            "argument2": "cch:lake/bank"
+          },
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": "cch:base_offset",
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": -1.0,
+              "argument2": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:add",
+                  "argument1": -0.55,
+                  "argument2": {
+                    "type": "minecraft:mul",
+                    "argument1": -0.03,
+                    "argument2": "cch:river_lake_boost"
+                  }
+                },
+                "argument2": {
+                  "type": "minecraft:mul",
+                  "argument1": -0.06,
+                  "argument2": "cch:lake/core"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

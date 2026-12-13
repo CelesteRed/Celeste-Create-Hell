@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "lithostitched:cellular",
+      "return_type": "distance_1",
+      "grid_dimensions": {
+        "horizontal": 2200,
+        "vertical": 0
+      },
+      "jitter": 0.35,
+      "salt": 71013,
+      "condition": {
+        "function": "cch:spawn_lake_distance",
+        "range": {
+          "min_inclusive": 1450.0,
+          "max_inclusive": 1000000000.0
+        },
+        "fallback_value": 100000.0
+      }
+    }
+  }
+}

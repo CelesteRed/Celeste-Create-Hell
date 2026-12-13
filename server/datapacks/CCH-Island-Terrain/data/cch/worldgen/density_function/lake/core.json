@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:mul",
+      "argument1": {
+        "type": "minecraft:clamp",
+        "min": 0.0,
+        "max": 1.0,
+        "input": {
+          "type": "minecraft:mul",
+          "argument1": 0.016666666666666666,
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": "cch:island/score",
+            "argument2": -110.0
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:clamp",
+        "min": 0.0,
+        "max": 1.0,
+        "input": {
+          "type": "minecraft:mul",
+          "argument1": 0.035,
+          "argument2": "cch:lake/inside"
+        }
+      }
+    }
+  }
+}

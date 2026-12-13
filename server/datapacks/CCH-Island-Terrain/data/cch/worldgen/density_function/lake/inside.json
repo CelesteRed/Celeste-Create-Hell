@@ -1,0 +1,71 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:max",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:clamp",
+            "min": 28.0,
+            "max": 64.0,
+            "input": {
+              "type": "minecraft:add",
+              "argument1": 45.0,
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": 40.0,
+                "argument2": {
+                  "type": "minecraft:noise",
+                  "noise": "cch:lake_size",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.0
+                }
+              }
+            }
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": -1.0,
+            "argument2": "cch:lake/d1"
+          }
+        },
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:clamp",
+            "min": 28.0,
+            "max": 58.0,
+            "input": {
+              "type": "minecraft:add",
+              "argument1": 42.0,
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": 40.0,
+                "argument2": {
+                  "type": "minecraft:noise",
+                  "noise": "cch:lake_size",
+                  "xz_scale": 0.7,
+                  "y_scale": 0.0
+                }
+              }
+            }
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": -1.0,
+            "argument2": "cch:island/d1"
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": 8.0,
+        "argument2": "cch:lake/edge"
+      }
+    }
+  }
+}

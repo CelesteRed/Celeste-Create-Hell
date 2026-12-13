@@ -8,6 +8,12 @@ V=/var/lib/pterodactyl/volumes/$UUID
 SEED="${SEED:-CelesteCreateHellSeason}"
 BORDER="${BORDER:-10000}"     # world border width; the old flow opened at 200 and grew it by hand
 PREGEN="${PREGEN:-1000}"     # overworld pregeneration radius around 0,0
+TERRAIN="${TERRAIN:-season}" # season = CCH-Season-Terrain (land + spawn lake), island = CCH-Island-Terrain (islands in a wide ocean)
+case "$TERRAIN" in
+  season) DROP=CCH-Island-Terrain ;;
+  island) DROP=CCH-Season-Terrain ;;
+  *) echo "TERRAIN must be season or island"; exit 1 ;;
+esac
 T=$(grep -E "^token:" /etc/pterodactyl/config.yml | awk '{print $2}' | tr -d '"')
 U=https://127.0.0.1:8080/api/servers/$UUID
 api() { curl -sk -H "Authorization: Bearer $T" -H "Content-Type: application/json" "$@"; }
@@ -26,6 +32,8 @@ mv "$V/world" "/home/celeste/backups/world-season-end-$STAMP"
 echo "== new world folder"
 mkdir -p "$V/world/datapacks"
 tar xf /home/celeste/season-datapacks.tar -C "$V/world/datapacks"
+rm -rf "$V/world/datapacks/$DROP"   # only one terrain pack may be enabled
+echo "== terrain: $TERRAIN ($(ls "$V/world/datapacks" | grep -E '^CCH-(Season|Island)-Terrain$'))"
 cp -r "/home/celeste/backups/world-season-end-$STAMP/serverconfig" "$V/world/" 2>/dev/null || true
 rm -rf "$V/config/chunky/tasks/"*
 # New-season mods/configs (Bumblezone, Deeper and Darker, tuned Bumblezone config), staged ahead of time.

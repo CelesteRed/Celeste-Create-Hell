@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "supported_formats": [
+      48,
+      48
+    ],
+    "description": "Celeste Create Hell island terrain: 500-1000 wide islands with lakes and rivers, wide ocean between, fresh spawn lake at 0,0"
+  }
+}
