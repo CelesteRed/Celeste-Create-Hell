@@ -481,7 +481,7 @@ What lets you breathe:
 |---|---|---|
 | Create diving helmet + backtank with air (drains 1 air per second) | yes | yes |
 | Water Breathing potion | yes | yes |
-| Air Bladder (refill your breath) | yes | yes |
+| Air Bladder / Reinforced Air Bladder | **can't be crafted** (recipes disabled, §22) | |
 | Respirator | yes | **no** (removed from `thick_air:heavy_breathing_equipment`) |
 
 - The respirator override lives in `server/datapacks/ZZ-CCH-Reforged-Balance/data/thick_air/tags/item/heavy_breathing_equipment.json`.
@@ -504,7 +504,7 @@ Measured on the new seed (ore blocks per 10,000 stone/deepslate; vanilla 1.20.4 
 | Coal | 26.9 | 26.9 | 45.9 |
 | Copper | 30.0 | 27.6 | 42.3 |
 
-- **Shallow band:** `CCH-Ores` adds a few small diamond veins at Y 0–16 and gold at Y 0–32 (above the unbreathable air), rarer than the deep ones.
+- **Shallow band:** `CCH-Ores` adds a few small diamond veins at Y 0–16 (above the unbreathable air), rarer than the deep ones. (The gold band at Y 0–32 was removed in §22.)
 - Zinc, lead, platinum and other mod ores keep Reduced Ores' reduction (now 0.7× size instead of 0.5×).
 - Big iron/copper ore veins stay off (Reduced Ores).
 
@@ -513,3 +513,30 @@ Measured on the new seed (ore blocks per 10,000 stone/deepslate; vanilla 1.20.4 
 |---|---|---|
 | Spawn lake at 0,0 | ~40 block radius, shallow ocean | **~120 block radius, 60 deep** (floor at Y 2, deep ocean) |
 | Rivers | none | **rare rivers**, roughly one every 1000 blocks, 15–35 blocks wide, 7–11 deep, widening into **small lakes** (up to ~75 wide, ~17 deep) along the way |
+
+## 22. Server update (December 2026): gold moves to the Nether, no Air Bladders
+
+### Gold (`CCH-Ores` + `config/reducedores-common.toml`)
+Overworld gold is rare; the Nether is where you mine it.
+
+| Where | Before | After |
+|---|---|---|
+| Overworld gold, Y -64 to 32 (`ore_gold`) | 4 veins per chunk | 1 vein in 3 chunks |
+| Overworld gold, Y -64 to -48 (`ore_gold_lower`) | 0–1 per chunk (vanilla) | 1 vein in 4 chunks |
+| Overworld gold band, Y 0–32 (`cch:shallow_gold`) | 1 vein in 2 chunks | **removed** |
+| Badlands surface gold (`ore_gold_extra`) | 50 per chunk | 6 per chunk |
+| Nether gold ore (`ore_gold_nether` / `ore_gold_deltas`) | 20 / 40 per chunk (Amplified Nether), halved and shrunk by Reduced Ores | **50 / 80 per chunk, full size** (Reduced Ores skips `minecraft:nether_gold_ore` and `minecraft:gilded_blackstone`) |
+| Nether gold pockets (`cch:nether_gold_pocket`, new) | none | 6 per chunk: size-14 pockets of nether gold ore in netherrack, gilded blackstone in blackstone |
+
+Measured on the test server (same seed, 961 chunks around 0,0):
+
+| | Before | After |
+|---|---|---|
+| Overworld gold ore per chunk | 9.4 | **0.85** (one small vein every ~5 chunks, almost all below Y 0) |
+| Nether gold ore per chunk | (not measured; roughly 1/5 of the new amount by the numbers above) | 282 (about 2× vanilla density for the Nether's size) + 0.3 gilded blackstone |
+
+Diamond and iron are unchanged (7.4 diamond and 19.3 iron ore per chunk, same as 8.4.0).
+
+### Air Bladders
+- `thick_air:air_bladder` and `thick_air:reinforced_air_bladder` recipes are disabled (`neoforge:false` condition) in `server/datapacks/ZZ-CCH-Reforged-Balance/data/thick_air/recipe/`. The server now loads 2 fewer recipes (20290 → 20288), and JEI no longer shows them.
+- Breathing in no-air zones (below Y 0, the Nether, the End, the Otherside) now needs a Create diving helmet with a backtank, or Water Breathing potions.

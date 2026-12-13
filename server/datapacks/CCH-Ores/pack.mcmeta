@@ -1,6 +1,6 @@
 {
   "pack": {
     "pack_format": 48,
-    "description": "Celeste Create Hell ores: vanilla ore heights (undoes AmpXtreme's spread over the 2096-tall world) plus a thin diamond/gold band at Y 0-32"
+    "description": "Celeste Create Hell ores: vanilla ore heights (undoes AmpXtreme's spread over the 2096-tall world), a thin diamond band at Y 0-16, rare overworld gold, rich Nether gold"
   }
 }

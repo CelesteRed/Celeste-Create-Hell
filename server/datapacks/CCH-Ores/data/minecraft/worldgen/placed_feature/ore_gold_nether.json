@@ -1,9 +1,9 @@
 {
-  "feature": "cch:shallow_gold",
+  "feature": "minecraft:ore_nether_gold",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 2
+      "type": "minecraft:count",
+      "count": 50
     },
     {
       "type": "minecraft:in_square"
@@ -13,10 +13,10 @@
       "height": {
         "type": "minecraft:uniform",
         "min_inclusive": {
-          "absolute": 0
+          "above_bottom": 10
         },
         "max_inclusive": {
-          "absolute": 32
+          "below_top": 10
         }
       }
     },

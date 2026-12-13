@@ -2,8 +2,7 @@
   "type": "neoforge:add_features",
   "biomes": "#minecraft:is_overworld",
   "features": [
-    "cch:shallow_diamond",
-    "cch:shallow_gold"
+    "cch:shallow_diamond"
   ],
   "step": "underground_ores"
 }

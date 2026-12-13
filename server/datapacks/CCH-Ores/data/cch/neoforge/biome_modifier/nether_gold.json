@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": [
+    "cch:nether_gold_pocket"
+  ],
+  "step": "underground_decoration"
+}

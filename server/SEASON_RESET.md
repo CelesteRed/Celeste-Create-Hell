@@ -38,7 +38,7 @@ Season 1 test (2000×2000, every height), before the bigger lake and rivers:
 Optional lock: `/function bumble_portal:lock` closes the Bumblezone (thrown pearls are returned) and `/function bumble_portal:unlock` opens it. For the Otherside, don't hand out Hearts of the Deep; there's no other way in.
 
 ## Ores (`datapacks/CCH-Ores` + `config/reducedores-common.toml`)
-AmpXtreme (for the 2096-tall world) spreads vanilla ore over the full height; `CCH-Ores` restores the vanilla heights and adds a thin diamond (Y 0–16) and gold (Y 0–32) band. Reduced Ores: 0.7× size, 0.5× frequency, coal and copper excluded. Copy `server/config/reducedores-common.toml` to the server's `config/`.
+AmpXtreme (for the 2096-tall world) spreads vanilla ore over the full height; `CCH-Ores` restores the vanilla heights and adds a thin diamond band (Y 0–16). Gold is rare in the overworld and common in the Nether (`BALANCE_CHANGES.md` §22). Reduced Ores: 0.7× size, 0.5× frequency; coal, copper and Nether gold excluded. Copy `server/config/reducedores-common.toml` to the server's `config/`.
 
 ## Border
 - `season-reset.sh` sets the border to `BORDER` (default **10000**, ±5000) and pregenerates `PREGEN` (default ±1000) around 0,0.
