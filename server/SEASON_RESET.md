@@ -44,6 +44,7 @@ An alternative overworld for an ocean SMP, built from `CCH-Season-Terrain` by `t
 - **Spawn lake and rivers are river biomes, never ocean.** The lake is dug through `offset` (not continentalness) and `ridges` is pulled to 0 over it, so a later Salty Sea install sees it as fresh water. Only the sea between islands is an ocean biome.
 - **Lakes:** one in the middle of every island plus scattered inland lakes (radius 28–64), kept at least ~110 blocks from the coast.
 - **Rivers** about 2.2× as often as the season terrain (1–2 per island), **5–10 deep** (median 4, 90% under 10 including the banks).
+- **World spawn:** vanilla puts it on a steep forest hill at (-160, 111, -32). After the reset run `setworldspawn 87 64 -88` (flat grass on the lake shore, seed `CelesteCreateHellSeason`); the welcome island drops players there.
 - `tools/island_layout.py <seed>` prints the island centres inside the border and draws a quick map, without starting a server.
 - `season-reset.sh` keeps only one terrain pack: `TERRAIN=season` (default) or `TERRAIN=island`.
 - Test (same seed, ±420 pregenerated, after the spawn-island shrink): spawn island 674–763 wide across 8 directions; spawn lake median 31 deep (floor Y 26–31), every lake column a `minecraft:river` biome; no ocean-biome water anywhere on the island (river water 6,075 columns, other fresh pools 2,031). Hybrid Aquatic's `deep_coral_reef` (no `#c:is_ocean` tag) shows up in the sea, so Salty Sea must list it by name.
