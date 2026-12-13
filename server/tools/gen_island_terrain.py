@@ -2,7 +2,7 @@
 
 Islands 500-1000 blocks wide, one per 2200-block cell (Lithostitched cellular), wide ocean between,
 a lake in the middle of each island plus scattered inland lakes, rivers about 2.2x as often as the
-season terrain, the spawn island (radius ~460) with the fresh spawn lake at 0,0.
+season terrain, the spawn island (radius ~315, 600-800 wide) with the fresh spawn lake at 0,0.
 Run:  python3 server/tools/gen_island_terrain.py   (then check with tools/island_layout.py)
 """
 import json, os, copy, shutil
@@ -13,7 +13,9 @@ shutil.rmtree(B, ignore_errors=True)
 shutil.copytree(SRC, B)
 DF = B + '/data/cch/worldgen/density_function/'
 # depth knobs (offset units; about 1 block per 0.01 near sea level)
-SPAWN_LAKE_FLOOR = 0.07     # season terrain: -0.25 (lake floor at Y 2, 60 deep)
+SPAWN_LAKE_RADIUS = 120.0   # spawn lake radius (plus shore noise)
+SPAWN_LAKE_EXTRA = -0.22    # extra depth in the middle of the spawn lake (on top of RIVER_BED): about 30 deep
+SPAWN_ISLAND_RADIUS = 315.0  # spawn island ~600-800 wide (radius 315 + coastline wobble; measured 640-800)
 RIVER_BED = -0.55           # season terrain: -0.58 (rivers 7-11 deep)
 RIVER_LAKE_EXTRA = -0.03    # season terrain: -0.08 (lakes along rivers ~17 deep)
 LAKE_EXTRA = -0.06          # island lakes, extra depth toward the middle
@@ -45,7 +47,7 @@ w(DF + 'island/coast.json', cache(noise('continents:island_noise', 0.45)))
 w(DF + 'island/radius.json', cache(clamp(add(375.0, mul(260.0, noise('cch:island_size', 1.0))), 250.0, 500.0)))
 # score in blocks: > 0 is land
 own = add(add('cch:island/radius', mul(-1.0, 'cch:island/d1')), mul(55.0, 'cch:island/coast'))
-spawn_island = add(add(460.0, mul(-1.0, 'cch:spawn_lake_distance')), mul(45.0, 'cch:island/coast'))
+spawn_island = add(add(SPAWN_ISLAND_RADIUS, mul(-1.0, 'cch:spawn_lake_distance')), mul(40.0, 'cch:island/coast'))
 w(DF + 'island/score.json', cache(mx(own, spawn_island)))
 
 # ---------- lakes: one in the middle of each island, plus scattered inland lakes ----------
@@ -67,16 +69,14 @@ w(DF + 'lake/core.json', cache(mul(inland, clamp(mul(0.035, 'cch:lake/inside'), 
 cont = spline('cch:island/score', [(-700.0, -1.0), (-260.0, -0.62), (-130.0, -0.46), (-45.0, -0.26), (0.0, -0.13),
                                     (30.0, -0.05), (120.0, 0.1), (300.0, 0.35), (480.0, 0.55)])
 old = json.load(open(B + '/data/minecraft/worldgen/density_function/overworld/continents.json'))
-spawn_lake = old['argument']['argument']['argument2']
-w(B + '/data/minecraft/worldgen/density_function/overworld/continents.json', cache(mn(cont, spawn_lake)))
+# The spawn lake is NOT carved through continentalness any more (that made it an ocean biome): continents stay land,
+# the lake is dug through the offset below and gets the river biome, so a future salt-water mod sees it as fresh.
+w(B + '/data/minecraft/worldgen/density_function/overworld/continents.json', cache(cont))
 
 # ---------- base_offset: +6 lift only on land, not on the sea ----------
 bo = json.load(open(DF + 'base_offset.json'))
-# Spawn lake about 30 deep (season terrain: 60). Same shoreline, shallower bowl.
-spawn_spline = spline('cch:spawn_lake_distance', [(0.0, SPAWN_LAKE_FLOOR), (65.0, SPAWN_LAKE_FLOOR), (97.0, SPAWN_LAKE_FLOOR - 0.01),
-                                                  (118.0, 0.0), (133.0, 0.05), (175.0, 0.11)])
 lift = spline('cch:island/score', [(-120.0, 0.0), (0.0, 0.11)])
-bo['argument']['argument']['argument1'] = mn(spawn_spline, lift)
+bo['argument']['argument']['argument1'] = lift
 w(DF + 'base_offset.json', bo)
 
 # ---------- rivers: about 2.2x more often (1-2 per island), same width ----------
@@ -86,9 +86,18 @@ inner['argument1'] = 36.0
 inner['argument2']['argument']['xz_scale'] = 0.55
 w(DF + 'river_u.json', ru)
 
+# ---------- spawn lake: radius ~120 (shore noise from spawn_lake_distance), about 30 deep, river biome ----------
+w(DF + 'spawn_lake/bank.json', cache(clamp(mul(1.0 / 20.0, add('cch:spawn_lake_distance', -SPAWN_LAKE_RADIUS)), 0.0, 1.0)))
+w(DF + 'spawn_lake/core.json', cache(clamp(mul(1.0 / 45.0, add(SPAWN_LAKE_RADIUS, mul(-1.0, 'cch:spawn_lake_distance'))), 0.0, 1.0)))
+rg = json.load(open(B + '/data/minecraft/worldgen/density_function/overworld/ridges.json'))
+# weirdness 0 = river valley: the lake and its shore get the river biome
+rg['argument'] = mul(rg['argument'], clamp(mul(1.0 / 25.0, add('cch:spawn_lake_distance', -(SPAWN_LAKE_RADIUS + 12.0))), 0.0, 1.0))
+w(B + '/data/minecraft/worldgen/density_function/overworld/ridges.json', rg)
+
 # ---------- offset: rivers + lakes ----------
-bed = add(add(RIVER_BED, mul(RIVER_LAKE_EXTRA, 'cch:river_lake_boost')), mul(LAKE_EXTRA, 'cch:lake/core'))
-bank = mn('cch:river_bank', 'cch:lake/bank')
+bed = add(add(add(RIVER_BED, mul(RIVER_LAKE_EXTRA, 'cch:river_lake_boost')), mul(LAKE_EXTRA, 'cch:lake/core')),
+          mul(SPAWN_LAKE_EXTRA, 'cch:spawn_lake/core'))
+bank = mn(mn('cch:river_bank', 'cch:lake/bank'), 'cch:spawn_lake/bank')
 off = mn('cch:base_offset', add(bed, mul(bank, add('cch:base_offset', mul(-1.0, bed)))))
 w(B + '/data/minecraft/worldgen/density_function/overworld/offset.json', cache(off))
 

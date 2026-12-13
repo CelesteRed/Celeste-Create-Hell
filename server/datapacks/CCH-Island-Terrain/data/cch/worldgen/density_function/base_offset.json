@@ -5,62 +5,21 @@
     "argument": {
       "type": "minecraft:add",
       "argument1": {
-        "type": "minecraft:min",
-        "argument1": {
-          "type": "minecraft:spline",
-          "spline": {
-            "coordinate": "cch:spawn_lake_distance",
-            "points": [
-              {
-                "location": 0.0,
-                "value": 0.07,
-                "derivative": 0.0
-              },
-              {
-                "location": 65.0,
-                "value": 0.07,
-                "derivative": 0.0
-              },
-              {
-                "location": 97.0,
-                "value": 0.060000000000000005,
-                "derivative": 0.0
-              },
-              {
-                "location": 118.0,
-                "value": 0.0,
-                "derivative": 0.0
-              },
-              {
-                "location": 133.0,
-                "value": 0.05,
-                "derivative": 0.0
-              },
-              {
-                "location": 175.0,
-                "value": 0.11,
-                "derivative": 0.0
-              }
-            ]
-          }
-        },
-        "argument2": {
-          "type": "minecraft:spline",
-          "spline": {
-            "coordinate": "cch:island/score",
-            "points": [
-              {
-                "location": -120.0,
-                "value": 0.0,
-                "derivative": 0.0
-              },
-              {
-                "location": 0.0,
-                "value": 0.11,
-                "derivative": 0.0
-              }
-            ]
-          }
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": "cch:island/score",
+          "points": [
+            {
+              "location": -120.0,
+              "value": 0.0,
+              "derivative": 0.0
+            },
+            {
+              "location": 0.0,
+              "value": 0.11,
+              "derivative": 0.0
+            }
+          ]
         }
       },
       "argument2": {

@@ -11,25 +11,37 @@
           "type": "minecraft:add",
           "argument1": {
             "type": "minecraft:add",
-            "argument1": -0.55,
+            "argument1": {
+              "type": "minecraft:add",
+              "argument1": -0.55,
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": -0.03,
+                "argument2": "cch:river_lake_boost"
+              }
+            },
             "argument2": {
               "type": "minecraft:mul",
-              "argument1": -0.03,
-              "argument2": "cch:river_lake_boost"
+              "argument1": -0.06,
+              "argument2": "cch:lake/core"
             }
           },
           "argument2": {
             "type": "minecraft:mul",
-            "argument1": -0.06,
-            "argument2": "cch:lake/core"
+            "argument1": -0.22,
+            "argument2": "cch:spawn_lake/core"
           }
         },
         "argument2": {
           "type": "minecraft:mul",
           "argument1": {
             "type": "minecraft:min",
-            "argument1": "cch:river_bank",
-            "argument2": "cch:lake/bank"
+            "argument1": {
+              "type": "minecraft:min",
+              "argument1": "cch:river_bank",
+              "argument2": "cch:lake/bank"
+            },
+            "argument2": "cch:spawn_lake/bank"
           },
           "argument2": {
             "type": "minecraft:add",
@@ -41,17 +53,25 @@
                 "type": "minecraft:add",
                 "argument1": {
                   "type": "minecraft:add",
-                  "argument1": -0.55,
+                  "argument1": {
+                    "type": "minecraft:add",
+                    "argument1": -0.55,
+                    "argument2": {
+                      "type": "minecraft:mul",
+                      "argument1": -0.03,
+                      "argument2": "cch:river_lake_boost"
+                    }
+                  },
                   "argument2": {
                     "type": "minecraft:mul",
-                    "argument1": -0.03,
-                    "argument2": "cch:river_lake_boost"
+                    "argument1": -0.06,
+                    "argument2": "cch:lake/core"
                   }
                 },
                 "argument2": {
                   "type": "minecraft:mul",
-                  "argument1": -0.06,
-                  "argument2": "cch:lake/core"
+                  "argument1": -0.22,
+                  "argument2": "cch:spawn_lake/core"
                 }
               }
             }

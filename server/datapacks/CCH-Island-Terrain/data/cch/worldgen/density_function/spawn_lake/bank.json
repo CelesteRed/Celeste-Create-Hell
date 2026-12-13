@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:clamp",
+      "min": 0.0,
+      "max": 1.0,
+      "input": {
+        "type": "minecraft:mul",
+        "argument1": 0.05,
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": "cch:spawn_lake_distance",
+          "argument2": -120.0
+        }
+      }
+    }
+  }
+}
