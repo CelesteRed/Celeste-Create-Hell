@@ -13,8 +13,8 @@ shutil.rmtree(B, ignore_errors=True)
 shutil.copytree(SRC, B)
 DF = B + '/data/cch/worldgen/density_function/'
 # depth knobs (offset units; about 1 block per 0.01 near sea level)
-SPAWN_LAKE_RADIUS = 120.0   # spawn lake radius (plus shore noise)
-SPAWN_LAKE_EXTRA = -0.22    # extra depth in the middle of the spawn lake (on top of RIVER_BED): about 30 deep
+SPAWN_LAKE_RADIUS = 42.0    # spawn lake: water edge ~50 from 0,0 (the bank adds ~8; plus +-8 shore noise)
+SPAWN_LAKE_EXTRA = -0.14    # extra depth in the middle of the spawn lake (on top of RIVER_BED): about 20 deep
 SPAWN_ISLAND_RADIUS = 315.0  # spawn island ~600-800 wide (radius 315 + coastline wobble; measured 640-800)
 RIVER_BED = -0.55           # season terrain: -0.58 (rivers 7-11 deep)
 RIVER_LAKE_EXTRA = -0.03    # season terrain: -0.08 (lakes along rivers ~17 deep)
@@ -86,12 +86,16 @@ inner['argument1'] = 36.0
 inner['argument2']['argument']['xz_scale'] = 0.55
 w(DF + 'river_u.json', ru)
 
-# ---------- spawn lake: radius ~120 (shore noise from spawn_lake_distance), about 30 deep, river biome ----------
-w(DF + 'spawn_lake/bank.json', cache(clamp(mul(1.0 / 20.0, add('cch:spawn_lake_distance', -SPAWN_LAKE_RADIUS)), 0.0, 1.0)))
-w(DF + 'spawn_lake/core.json', cache(clamp(mul(1.0 / 45.0, add(SPAWN_LAKE_RADIUS, mul(-1.0, 'cch:spawn_lake_distance'))), 0.0, 1.0)))
+# ---------- spawn lake: radius ~50, about 30 deep, river biome ----------
+# own distance with a small shore wobble (+-8); spawn_lake_distance has +-25, too much for a 50-block lake
+def axis(a): return {"type": "lithostitched:axis", "axis": a}
+w(DF + 'spawn_lake/dist.json', cache(add({"type": "lithostitched:sqrt", "argument": add(mul(axis('x'), axis('x')), mul(axis('z'), axis('z')))},
+                                         mul(8.0, noise('cch:shore', 1.0)))))
+w(DF + 'spawn_lake/bank.json', cache(clamp(mul(1.0 / 20.0, add('cch:spawn_lake/dist', -SPAWN_LAKE_RADIUS)), 0.0, 1.0)))
+w(DF + 'spawn_lake/core.json', cache(clamp(mul(1.0 / 25.0, add(SPAWN_LAKE_RADIUS, mul(-1.0, 'cch:spawn_lake/dist'))), 0.0, 1.0)))
 rg = json.load(open(B + '/data/minecraft/worldgen/density_function/overworld/ridges.json'))
 # weirdness 0 = river valley: the lake and its shore get the river biome
-rg['argument'] = mul(rg['argument'], clamp(mul(1.0 / 25.0, add('cch:spawn_lake_distance', -(SPAWN_LAKE_RADIUS + 12.0))), 0.0, 1.0))
+rg['argument'] = mul(rg['argument'], clamp(mul(1.0 / 25.0, add('cch:spawn_lake/dist', -(SPAWN_LAKE_RADIUS + 12.0))), 0.0, 1.0))
 w(B + '/data/minecraft/worldgen/density_function/overworld/ridges.json', rg)
 
 # ---------- offset: rivers + lakes ----------
@@ -100,6 +104,54 @@ bed = add(add(add(RIVER_BED, mul(RIVER_LAKE_EXTRA, 'cch:river_lake_boost')), mul
 bank = mn(mn('cch:river_bank', 'cch:lake/bank'), 'cch:spawn_lake/bank')
 off = mn('cch:base_offset', add(bed, mul(bank, add('cch:base_offset', mul(-1.0, bed)))))
 w(B + '/data/minecraft/worldgen/density_function/overworld/offset.json', cache(off))
+
+# ---------- spawn island climate: a different climate in each quadrant ----------
+# Corner targets (temperature, vegetation); the original noise is kept at 40% so every quadrant still mixes biomes.
+#   NW cold (taiga, snowy taiga, snowy plains)    NE temperate wet (forest, birch, dark forest, meadow)
+#   SW warm wet (jungle, swamp, mangrove)         SE hot dry (desert, savanna, badlands)
+# Full strength past 150 blocks from the axes, fades back to normal climate 500..800 blocks from 0,0.
+QUAD = {'temperature': {'nw': -0.55, 'ne': 0.0, 'sw': 0.4, 'se': 0.75},
+        'vegetation':  {'nw': 0.0, 'ne': 0.25, 'sw': 0.55, 'se': -0.6}}
+sx = clamp(mul(1.0 / 150.0, axis('x')), -1.0, 1.0)
+sz = clamp(mul(1.0 / 150.0, axis('z')), -1.0, 1.0)   # +z is south
+blend = cache(clamp(mul(1.0 / 300.0, add(800.0, mul(-1.0, 'cch:spawn_lake_distance'))), 0.0, 1.0))
+w(DF + 'spawn_island/blend.json', blend)
+ns = json.load(open(B + '/data/minecraft/worldgen/noise_settings/overworld.json'))
+for k, c in QUAD.items():
+    c0 = (c['nw'] + c['ne'] + c['sw'] + c['se']) / 4
+    c1 = (c['ne'] + c['se'] - c['nw'] - c['sw']) / 4
+    c2 = (c['sw'] + c['se'] - c['nw'] - c['ne']) / 4
+    c3 = (c['nw'] + c['se'] - c['ne'] - c['sw']) / 4
+    target = add(add(c0, mul(c1, sx)), add(mul(c2, sz), mul(c3, mul(sx, sz))))
+    w(DF + f'spawn_island/{k}_target.json', cache(target))
+    orig = ns['noise_router'][k]
+    # orig + blend * (target + 0.4*orig - orig)
+    ns['noise_router'][k] = add(orig, mul(f'cch:spawn_island/blend', add(f'cch:spawn_island/{k}_target', mul(-0.6, orig))))
+# ---------- sky islands: land biomes with more variety ----------
+# Our 2D continentalness made every sky island over the sea an ocean biome (bare grass or snow, no trees).
+# Above y 120 the climate is read as mid-inland land (like the Skylands mod's own router), and temperature/vegetation
+# get a faster noise on top, so neighbouring sky islands differ (forest, savanna, jungle, cherry, taiga...).
+SKY_Y = 120
+def above_sky(when_sky, otherwise):
+    return {"type": "minecraft:range_choice", "input": "minecraft:y", "min_inclusive": SKY_Y, "max_exclusive": 1024,
+            "when_in_range": when_sky, "when_out_of_range": otherwise}
+r = ns['noise_router']
+r['continents'] = above_sky(mx(r['continents'], 0.2), r['continents'])
+r['temperature'] = above_sky(add(r['temperature'], mul(0.45, noise('minecraft:temperature', 2.0))), r['temperature'])
+r['vegetation'] = above_sky(add(r['vegetation'], mul(0.6, noise('minecraft:vegetation', 2.0))), r['vegetation'])
+w(B + '/data/minecraft/worldgen/noise_settings/overworld.json', ns)
+
+# ---------- sky islands: fewer (layer 2 and 3 threshold -0.65 -> -0.75: about 1.1% of the sky each instead of 2.4%) ----------
+SKY_THRESHOLD = -0.75
+for layer in ('layer2', 'layer3'):
+    lp = B + f'/data/skylands_over_the_sea/worldgen/density_function/islands/{layer}/noise.json'
+    ld = json.load(open(lp)); ld['argument']['argument']['argument1'] = SKY_THRESHOLD; w(lp, ld)
+
+# ---------- ocean monuments: 1/10 of the AMPXtreme rate (it sets spacing 16; vanilla is 32) ----------
+w(B + '/data/minecraft/worldgen/structure_set/ocean_monuments.json', {
+    "placement": {"type": "minecraft:random_spread", "salt": 10387313, "separation": 5, "spacing": 16,
+                  "spread_type": "triangular", "frequency": 0.1},
+    "structures": [{"structure": "minecraft:monument", "weight": 1}]})
 
 pm = json.load(open(B + '/pack.mcmeta'))
 pm['pack']['description'] = "Celeste Create Hell island terrain: 500-1000 wide islands with lakes and rivers, wide ocean between, fresh spawn lake at 0,0"

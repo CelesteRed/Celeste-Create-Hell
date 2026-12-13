@@ -66,8 +66,8 @@
         "argument1": 0.04,
         "argument2": {
           "type": "minecraft:add",
-          "argument1": "cch:spawn_lake_distance",
-          "argument2": -132.0
+          "argument1": "cch:spawn_lake/dist",
+          "argument2": -54.0
         }
       }
     }

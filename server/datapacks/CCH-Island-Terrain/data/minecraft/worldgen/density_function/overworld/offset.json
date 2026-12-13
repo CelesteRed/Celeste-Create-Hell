@@ -28,7 +28,7 @@
           },
           "argument2": {
             "type": "minecraft:mul",
-            "argument1": -0.22,
+            "argument1": -0.14,
             "argument2": "cch:spawn_lake/core"
           }
         },
@@ -70,7 +70,7 @@
                 },
                 "argument2": {
                   "type": "minecraft:mul",
-                  "argument1": -0.22,
+                  "argument1": -0.14,
                   "argument2": "cch:spawn_lake/core"
                 }
               }

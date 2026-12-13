@@ -1,0 +1,83 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:add",
+        "argument1": 0.05000000000000002,
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": -0.225,
+          "argument2": {
+            "type": "minecraft:clamp",
+            "min": -1.0,
+            "max": 1.0,
+            "input": {
+              "type": "minecraft:mul",
+              "argument1": 0.006666666666666667,
+              "argument2": {
+                "type": "lithostitched:axis",
+                "axis": "x"
+              }
+            }
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:mul",
+          "argument1": -0.07499999999999998,
+          "argument2": {
+            "type": "minecraft:clamp",
+            "min": -1.0,
+            "max": 1.0,
+            "input": {
+              "type": "minecraft:mul",
+              "argument1": 0.006666666666666667,
+              "argument2": {
+                "type": "lithostitched:axis",
+                "axis": "z"
+              }
+            }
+          }
+        },
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": -0.35,
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:clamp",
+              "min": -1.0,
+              "max": 1.0,
+              "input": {
+                "type": "minecraft:mul",
+                "argument1": 0.006666666666666667,
+                "argument2": {
+                  "type": "lithostitched:axis",
+                  "axis": "x"
+                }
+              }
+            },
+            "argument2": {
+              "type": "minecraft:clamp",
+              "min": -1.0,
+              "max": 1.0,
+              "input": {
+                "type": "minecraft:mul",
+                "argument1": 0.006666666666666667,
+                "argument2": {
+                  "type": "lithostitched:axis",
+                  "axis": "z"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
