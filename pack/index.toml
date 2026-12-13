@@ -1330,7 +1330,7 @@ hash = "05ff5e8053f76ae59c40f868b332270004eb88336746f3a65caf86391f0e4e63"
 
 [[files]]
 file = "config/reducedores-common.toml"
-hash = "2a9e349a6b1b9d3d1d65234a470e37d7e65ae59a0889e8544982575a31bd6f2b"
+hash = "0a551bfed0a3a6071ebb008abcc3e55c9d1fede53f8fe53a8501d24818901d74"
 
 [[files]]
 file = "config/relauncher/config.cfg"
@@ -1707,11 +1707,6 @@ hash = "c88fda1631141ba91ad5884d44df80cb4fb48c2b95a0e8bbedecc67bbbe54e58"
 [[files]]
 file = "config/zombieawareness/PlayerRulesAndLists.toml"
 hash = "bd60f14054777a8ff406e6033adf965f861c3faa347826f0022532eeabb23c09"
-
-[[files]]
-file = "datapacks/harkenore.pw.toml"
-hash = "1278d0140920c2409eb4af9ebde65e839e72beb9b216a4b3aef008b22e1528bd"
-metafile = true
 
 [[files]]
 file = "datapacks/higher-heights-datapack.pw.toml"

@@ -540,3 +540,7 @@ Diamond and iron are unchanged (7.4 diamond and 19.3 iron ore per chunk, same as
 ### Air Bladders
 - `thick_air:air_bladder` and `thick_air:reinforced_air_bladder` recipes are disabled (`neoforge:false` condition) in `server/datapacks/ZZ-CCH-Reforged-Balance/data/thick_air/recipe/`. The server now loads 2 fewer recipes (20290 → 20288), and JEI no longer shows them.
 - Breathing in no-air zones (below Y 0, the Nether, the End, the Otherside) now needs a Create diving helmet with a backtank, or Water Breathing potions.
+
+### Pack 8.5.0
+- The pack's `config/reducedores-common.toml` now matches the server's (0.7× size, 0.5× frequency, coal, copper and Nether gold excluded), so singleplayer worlds generate ores like the server.
+- HarkenOre is removed from the pack's world datapacks (the server dropped it in §21).
