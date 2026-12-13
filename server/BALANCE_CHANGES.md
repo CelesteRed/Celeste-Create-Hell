@@ -551,7 +551,7 @@ Diamond and iron are unchanged (7.4 diamond and 19.3 iron ore per chunk, same as
 New players start in a **Welcome dimension** (`celeste:welcome`), a copy of the Hardcore server's welcome island: always noon, clear sky, no mobs, nobody gets hurt or hungry, adventure mode (no breaking or placing). Signs on the island explain the rules. **Jumping off the island** (falling below y -125) drops them onto dry ground at the world spawn in survival.
 - The dimension, its sky and the island structure ship inside the server-fixes jar (`data/celeste/dimension*`, `worldgen/biome/welcome.json`, `structure/welcome_island.nbt`). The island is placed once, on the first server start, at the same coordinates as on the Hardcore server; `/welcome rebuild` places it again.
 - The structure was converted from the Hardcore server's 26.3 region files with `server-fixes/tools/make_welcome_island.py`: pale oak became birch, shelves became slabs, carved pumpkins became pumpkins (the golem check crashed the server while placing), only the main island was kept, and the limbo signs got new text.
-- Players who already played on the world before this update (they have logged out at least once) are never sent to the island and keep their origin.
+- Players who already played on the world before this update (any play time on this world) are never sent to the island and keep their origin.
 - Admin commands (op): `/welcome goto` (visit), `/welcome rebuild`, `/welcome restart <player>` (start the welcome flow again for someone, as if they just joined).
 
 ### Random origins

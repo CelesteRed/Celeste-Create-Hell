@@ -103,8 +103,8 @@ public final class Welcome {
         WelcomeData.Entry entry = data.entry(p.getUUID());
         if (entry == null) {
             entry = data.create(p.getUUID());
-            if (p.getStats().getValue(Stats.CUSTOM.get(Stats.LEAVE_GAME)) > 0) {
-                // played here before the welcome island existed: keep their origin, no rolls
+            if (p.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)) > 0 || p.getStats().getValue(Stats.CUSTOM.get(Stats.LEAVE_GAME)) > 0) {
+                // played here before the welcome island existed (has play time on this world): keep their origin, no rolls
                 entry.landed = true;
                 entry.closedNotice = true;
                 data.setDirty();
