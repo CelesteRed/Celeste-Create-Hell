@@ -1,13 +1,13 @@
-modLoader = "lowcodefml"
-loaderVersion = "[1,)"
+modLoader = "javafml"
+loaderVersion = "[4,)"
 license = "MIT"
 
 [[mods]]
 modId = "celeste_server_fixes"
-version = "1.6.0"
+version = "1.7.0"
 displayName = "Celeste Server Fixes"
 authors = "CelesteRed"
-description = "Server-side rules for Celeste Create Hell: water (sugar water, fan evaporation, dripstone, waterlogged catalysts) and class crafting (Cook food stamps, Factory-made food, Amateur potions)."
+description = "Server-side rules for Celeste Create Hell: water (sugar water, fan evaporation, dripstone, waterlogged catalysts), class crafting (Cook food stamps, Factory-made food, Amateur potions), and the welcome island with random origins and /reroll."
 
 [[mixins]]
 config = "celeste_server_fixes.mixins.json"

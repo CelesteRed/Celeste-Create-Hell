@@ -1,0 +1,18 @@
+{
+  "type": "celeste:welcome",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "celeste:welcome",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:air",
+          "height": 1
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

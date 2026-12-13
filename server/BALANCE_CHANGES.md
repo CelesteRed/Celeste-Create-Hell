@@ -544,3 +544,25 @@ Diamond and iron are unchanged (7.4 diamond and 19.3 iron ore per chunk, same as
 ### Pack 8.5.0
 - The pack's `config/reducedores-common.toml` now matches the server's (0.7× size, 0.5× frequency, coal, copper and Nether gold excluded), so singleplayer worlds generate ores like the server.
 - HarkenOre is removed from the pack's world datapacks (the server dropped it in §21).
+
+## 23. Welcome island and random origins (Celeste Server Fixes 1.7.0)
+
+### Welcome island
+New players start in a **Welcome dimension** (`celeste:welcome`), a copy of the Hardcore server's welcome island: always noon, clear sky, no mobs, nobody gets hurt or hungry, adventure mode (no breaking or placing). Signs on the island explain the rules. **Jumping off the island** (falling below y -125) drops them onto dry ground at the world spawn in survival.
+- The dimension, its sky and the island structure ship inside the server-fixes jar (`data/celeste/dimension*`, `worldgen/biome/welcome.json`, `structure/welcome_island.nbt`). The island is placed once, on the first server start, at the same coordinates as on the Hardcore server; `/welcome rebuild` places it again.
+- The structure was converted from the Hardcore server's 26.3 region files with `server-fixes/tools/make_welcome_island.py`: pale oak became birch, shelves became slabs, carved pumpkins became pumpkins (the golem check crashed the server while placing), only the main island was kept, and the limbo signs got new text.
+- Players who already played on the world before this update (they have logged out at least once) are never sent to the island and keep their origin.
+- Admin commands (op): `/welcome goto` (visit), `/welcome rebuild`, `/welcome restart <player>` (start the welcome flow again for someone, as if they just joined).
+
+### Random origins
+| Step | What happens |
+|---|---|
+| Join | The player is set to **Human** before Origins checks their layers, so the species screen never opens. The **class** screen still opens. |
+| Land (jump off the island) | They get a **random origin** from the CCH list (Arachnid, Avian, Blazeborn, Buzzborne, Elytrian, Feline, Merling, Shulk, Slimekin), shown in chat. |
+| `/reroll` | Rolls a different random origin. **3 rerolls**, usable only in the first **72 hours** after the first join. Each roll is announced in chat with the rerolls and time left. |
+| Later logins | While the window is open and rerolls are left, a reminder with a clickable `/reroll`. When it closes, a one-time "your reroll window has closed" message. |
+
+- `/reroll give <players> <count>` (op) hands out extra rerolls and reopens the 72-hour window.
+- Settings in `config/celeste_server_fixes.json`: `welcomeEnabled`, `welcomeSpawn`, `welcomeTriggerY`, `originLayer`, `joinOrigin`, `originChoices`, `originRerolls` (3), `rerollHours` (72).
+- `ZZ-CCH-Origins` now lists `origins:human` in the origin layer (Origins' `/origin set` only accepts origins in the layer) and excludes it from Origins' own random pick.
+- State per player is in `world/data/celeste_welcome.dat`.

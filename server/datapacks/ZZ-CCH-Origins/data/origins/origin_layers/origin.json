@@ -3,6 +3,7 @@
   "order": 0,
   "enabled": true,
   "origins": [
+    "origins:human",
     "origins:arachnid",
     "origins:avian",
     "origins:blazeborn",
@@ -14,7 +15,9 @@
     "origins:slimekin"
   ],
   "allow_random": true,
-  "exclude_random": [],
+  "exclude_random": [
+    "origins:human"
+  ],
   "allow_random_unchoosable": false,
   "hidden": false
 }
