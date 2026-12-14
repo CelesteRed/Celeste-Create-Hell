@@ -77,7 +77,7 @@ grabEnabled = true
 	# Range: 0.0 ~ 32.0
 	releaseSpeedThreshold = 0.1
 	#Force-expire player ragdolls after the safety timeout.
-	expireAfterSafetyTimeout = false
+	expireAfterSafetyTimeout = true
 	#Hard safety limit: force expiry if the ragdoll still exists after this many ticks.
 	# Default: 200
 	# Range: 20 ~ 2400
