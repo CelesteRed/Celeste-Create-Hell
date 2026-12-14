@@ -805,6 +805,10 @@ file = "config/darkness-client.toml"
 hash = "f7ab2b424b77733f74500eb6e5ee4d894eade0c36fcca20f50dcb6ae6001fe50"
 
 [[files]]
+file = "config/defaultoptions/options.txt"
+hash = "ea5370b5ad2763afe54e315103a7fc987407e9d9b2402ff75866e38632a9a9d0"
+
+[[files]]
 file = "config/deote.json"
 hash = "9bd711e374cc5914587c074996735416d46be454887f2a0e2f0a22753fc802fa"
 
@@ -957,6 +961,10 @@ file = "config/herbalbrews-common.toml"
 hash = "2885a870b53534c8f8d3c580973a1fee8a303e7919b482b7ccf946bb6822d6ba"
 
 [[files]]
+file = "config/hoarfrost-client.toml"
+hash = "7e36704370d02fc2a01e3a8e7b20d32467560a0dfafee1a75e34860b80f782de"
+
+[[files]]
 file = "config/hoarfrost-server.toml"
 hash = "4c4b2a6899a88237cc7a3565fce15726f81127dc3925d16c59ea91e1dd956122"
 
@@ -1082,7 +1090,7 @@ hash = "dca55a2792451b31424cd5c24037141ec57cdca51955d062dd908fa9ca6a3e9c"
 
 [[files]]
 file = "config/lambdynlights.toml"
-hash = "fdd6958ff17541c8d1c891bd1602088bb6888f41229e966387a07311f32ec6d9"
+hash = "46ba345b29c28b078248a023a5c8927e952ce52535e6fc561bb72541e7db334a"
 
 [[files]]
 file = "config/letmedespawn.json"
@@ -1111,6 +1119,10 @@ hash = "fa789b8a7ab353bb61cd8925cd05b08642a7afc63f107733050f6d5cabc051de"
 [[files]]
 file = "config/lithostitched.json"
 hash = "d8a63933ec4757186a594debea59dd35724a0a895fe601b324f96217c28312df"
+
+[[files]]
+file = "config/livingwind-client.toml"
+hash = "4c0970c67afa6ad6c59b0bb3aaff154dcd2b613c0ee10a938a32ca5a125ccb57"
 
 [[files]]
 file = "config/logbegone.json"
@@ -1215,6 +1227,10 @@ hash = "2ec8f3337ec3f84131a920c7bbfef61ee9650cf2c09f2596082356f3af6ad774"
 [[files]]
 file = "config/patchouli-client.toml"
 hash = "d9a6d7cadb6d473cf087602d9866840d2bb7f2c16915267eb3f6fbf68d5d774d"
+
+[[files]]
+file = "config/petrichor-client.toml"
+hash = "69c3387fade413e43b1656fe7bcac10013f8a4b1b13999667c1da417e62f5e30"
 
 [[files]]
 file = "config/petrichor-common.toml"
@@ -1908,8 +1924,8 @@ hash = "bf29c048059a9d0b6ff0c4fd3bf6995ffc9637239fa428571a09cbe30cb2237a"
 metafile = true
 
 [[files]]
-file = "mods/celeste-early-fixes-1.0.7.jar"
-hash = "d0c9faf173bce1c45837d38df4c5ddacf8ba2073c0b711bc89eaebe4e976c87a"
+file = "mods/celeste-early-fixes-1.0.8.jar"
+hash = "0d40d40a7bcfe97944ec562e9d15d662a664b99b66d61a976fdcb3029f1ac3fc"
 
 [[files]]
 file = "mods/cgs.pw.toml"
@@ -2882,6 +2898,11 @@ metafile = true
 [[files]]
 file = "mods/morecatvariants.pw.toml"
 hash = "0b2d2bdcced2c4c47b6dfa19cafa37b1e2e766af74ad6b9cb90c0f698fd7ae59"
+metafile = true
+
+[[files]]
+file = "mods/moreculling.pw.toml"
+hash = "e484cc8f8f03940addbb053b09e9efd2804785d95240719b81393942eb3883d3"
 metafile = true
 
 [[files]]

@@ -32,6 +32,9 @@ public final class LaunchTuning implements CommandLineProvider {
             Settings settings = Settings.load();
             garbageCollector(settings, args);
             memoryAdvice();
+            if (settings.memoryWarning) {
+                MemoryWarning.maybeShow(Runtime.getRuntime().maxMemory(), totalRam());
+            }
             if (settings.preferDiscreteGpu) {
                 GpuPreference.apply();
             }

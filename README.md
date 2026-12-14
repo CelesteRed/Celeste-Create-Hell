@@ -26,7 +26,8 @@ You need the [Modrinth App](https://modrinth.com/app).
 3. Press **Play**.
 
 **Tips**
-- Give Minecraft at least **8 GB** of memory: instance **Settings → Java and memory**.
+- Give Minecraft at least **8 GB** of memory: instance **Settings → Java and memory**. Less than 6 GB causes low FPS and stutter, and the game shows a reminder at launch.
+- **Low FPS in rain or snow?** The weather mods (Hoarfrost, Petrichor, Living Wind) have a `quality` setting in `config/hoarfrost-client.toml` and `config/petrichor-client.toml`. The pack ships them at **MEDIUM**; **LOW** is faster.
 - The first launch downloads the latest files and can take a few minutes. A small Celeste Create Hell window shows the progress.
 - After that, the pack **updates itself every time you launch**. You never need to reinstall to get updates.
 - Your own extra mods, worlds and settings are never touched by updates.
@@ -98,6 +99,7 @@ A tiny jar in `pack/mods/`. It isn't a normal mod: it hooks into the launch befo
    - Switches to **Generational ZGC** (less stutter) on machines with 8+ CPU threads, 16 GB+ RAM and 8 GB+ given to Minecraft. It never overrides a collector the player set; two collectors would stop Java from starting.
    - On **laptops with integrated + dedicated graphics**, sets Windows' per-app GPU choice for Minecraft's Java to "high performance". It only does this when both kinds of GPU are present and the player hasn't already chosen one in *Settings > Display > Graphics*.
    - Logs a warning when the memory slider is too high (over 75% of RAM) or too low (under 6 GB).
+   - On Windows, shows a pop-up when Minecraft has under 6 GB on a PC with 12 GB+ RAM, saying how to raise the memory slider. It's a separate PowerShell process, so it never delays the launch, and it shows at most once a week per memory setting (`memoryWarning=false` turns it off).
    - It doesn't change memory (`-Xmx`): Relauncher puts extra arguments before the launcher's, so the launcher's value always wins.
 
 Players can turn each part off in `config/celeste-early-fixes.properties`. The jar catches every error and falls back to launching normally.

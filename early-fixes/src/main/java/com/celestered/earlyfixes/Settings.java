@@ -21,11 +21,14 @@ final class Settings {
     final String garbageCollector;
     final boolean preferDiscreteGpu;
     final boolean restoreSodiumCommandLine;
+    /** Windows pop-up when Minecraft has under 6 GB on a PC that could give it more. */
+    final boolean memoryWarning;
 
     private Settings(Properties p) {
         garbageCollector = p.getProperty("garbageCollector", "auto").trim().toLowerCase(Locale.ROOT);
         preferDiscreteGpu = bool(p, "preferDiscreteGpu", true);
         restoreSodiumCommandLine = bool(p, "restoreSodiumCommandLine", true);
+        memoryWarning = bool(p, "memoryWarning", true);
     }
 
     static Path gameDir() {
@@ -68,7 +71,10 @@ final class Settings {
             w.write("preferDiscreteGpu=true\n\n");
             w.write("# Undo Sodium's NVIDIA command-line workaround before Relauncher restarts the game,\n");
             w.write("# so the restarted game gets the real launch arguments. Leave this on.\n");
-            w.write("restoreSodiumCommandLine=true\n");
+            w.write("restoreSodiumCommandLine=true\n\n");
+            w.write("# Show a pop-up at launch when Minecraft has under 6 GB of memory on a PC that could\n");
+            w.write("# give it more (low memory causes low FPS and stutter). At most once a week.\n");
+            w.write("memoryWarning=true\n");
         }
     }
 
