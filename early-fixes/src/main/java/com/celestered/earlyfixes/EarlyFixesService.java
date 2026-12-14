@@ -50,6 +50,8 @@ public final class EarlyFixesService implements ITransformationService {
         } catch (Throwable t) {
             Log.warn("Old-mod cleanup failed: " + t);
         }
+        // Before Minecraft reads options.txt (runs once per change; safe in both processes).
+        KeyMigrations.apply();
         // Inside the restarted game there is nothing to do, and Sodium's workaround must stay in place.
         if (Boolean.getBoolean("relauncher.didRelaunch")) return;
         Settings settings = Settings.load();

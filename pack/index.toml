@@ -805,6 +805,10 @@ file = "config/darkness-client.toml"
 hash = "f7ab2b424b77733f74500eb6e5ee4d894eade0c36fcca20f50dcb6ae6001fe50"
 
 [[files]]
+file = "config/defaultoptions/keybindings.txt"
+hash = "c38b5fcc3b6f41176ad72e75e02e1e0c5914d8d880585b84cf4c547b58df3496"
+
+[[files]]
 file = "config/defaultoptions/options.txt"
 hash = "ea5370b5ad2763afe54e315103a7fc987407e9d9b2402ff75866e38632a9a9d0"
 
@@ -1924,8 +1928,8 @@ hash = "bf29c048059a9d0b6ff0c4fd3bf6995ffc9637239fa428571a09cbe30cb2237a"
 metafile = true
 
 [[files]]
-file = "mods/celeste-early-fixes-1.0.8.jar"
-hash = "0d40d40a7bcfe97944ec562e9d15d662a664b99b66d61a976fdcb3029f1ac3fc"
+file = "mods/celeste-early-fixes-1.0.9.jar"
+hash = "271cae01fda3ccfee641b182149cec1090023142a5a51810bf029a5222489db9"
 
 [[files]]
 file = "mods/cgs.pw.toml"

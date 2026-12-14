@@ -99,6 +99,7 @@ A tiny jar in `pack/mods/`. It isn't a normal mod: it hooks into the launch befo
    - Switches to **Generational ZGC** (less stutter) on machines with 8+ CPU threads, 16 GB+ RAM and 8 GB+ given to Minecraft. It never overrides a collector the player set; two collectors would stop Java from starting.
    - On **laptops with integrated + dedicated graphics**, sets Windows' per-app GPU choice for Minecraft's Java to "high performance". It only does this when both kinds of GPU are present and the player hasn't already chosen one in *Settings > Display > Graphics*.
    - Logs a warning when the memory slider is too high (over 75% of RAM) or too low (under 6 GB).
+   - One-time key binding fixes for existing players, before Minecraft reads `options.txt` (each runs once and only if the key is still on the old value): Voice Chat's Hide Icons moved off H, which is Ragdoll. New installs get the same through `config/defaultoptions/keybindings.txt`.
    - On Windows, shows a pop-up when Minecraft has under 6 GB on a PC with 12 GB+ RAM, saying how to raise the memory slider. It's a separate PowerShell process, so it never delays the launch, and it shows at most once a week per memory setting (`memoryWarning=false` turns it off).
    - It doesn't change memory (`-Xmx`): Relauncher puts extra arguments before the launcher's, so the launcher's value always wins.
 
