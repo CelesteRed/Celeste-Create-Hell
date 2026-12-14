@@ -102,8 +102,9 @@ A tiny jar in `pack/mods/`. It isn't a normal mod: it hooks into the launch befo
    - One-time key binding fixes for existing players, before Minecraft reads `options.txt` (each runs once and only if the key is still on the old value): Voice Chat's Hide Icons moved off H, which is Ragdoll. New installs get the same through `config/defaultoptions/keybindings.txt`.
    - On Windows, shows a pop-up when Minecraft has under 6 GB on a PC with 12 GB+ RAM, saying how to raise the memory slider. It's a separate PowerShell process, so it never delays the launch, and it shows at most once a week per memory setting (`memoryWarning=false` turns it off).
    - It doesn't change memory (`-Xmx`): Relauncher puts extra arguments before the launcher's, so the launcher's value always wins.
+3. **Puts back missing pack files.** unsup only downloads files that changed between pack versions; it never checks that files it installed earlier are still there. Updating an instance in the Modrinth App (for example from the full `.mrpack` to the Modrinth-listed one) deletes every file the old `.mrpack` brought along, including the GitHub-only mods, while unsup's state still lists them, so the server then refuses the player with a mod mismatch. Before the restart, the jar removes every file that's missing on disk from `.unsup-state.json` (saving the old one as `.unsup-state.json.bak`) and clears its index hash. unsup then downloads those files again in the same launch.
 
-Players can turn each part off in `config/celeste-early-fixes.properties`. The jar catches every error and falls back to launching normally.
+Players can turn parts 1 and 2 off in `config/celeste-early-fixes.properties`. The jar catches every error and falls back to launching normally.
 
 Rebuild after changing the source (needs JDK 17+), then refresh the pack:
 

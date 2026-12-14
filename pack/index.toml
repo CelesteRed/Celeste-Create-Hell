@@ -1928,8 +1928,8 @@ hash = "bf29c048059a9d0b6ff0c4fd3bf6995ffc9637239fa428571a09cbe30cb2237a"
 metafile = true
 
 [[files]]
-file = "mods/celeste-early-fixes-1.0.9.jar"
-hash = "271cae01fda3ccfee641b182149cec1090023142a5a51810bf029a5222489db9"
+file = "mods/celeste-early-fixes-1.0.10.jar"
+hash = "703f069cba6b389e93513bda8c056273dbc76afac954d72a35123a6e30c1929a"
 
 [[files]]
 file = "mods/cgs.pw.toml"

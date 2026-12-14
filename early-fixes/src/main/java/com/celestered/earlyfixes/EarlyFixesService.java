@@ -54,6 +54,8 @@ public final class EarlyFixesService implements ITransformationService {
         KeyMigrations.apply();
         // Inside the restarted game there is nothing to do, and Sodium's workaround must stay in place.
         if (Boolean.getBoolean("relauncher.didRelaunch")) return;
+        // Before the restart, so unsup (which runs in the restarted game) puts missing pack files back.
+        PackRepair.apply();
         Settings settings = Settings.load();
         if (settings.restoreSodiumCommandLine) {
             restoreSodiumCommandLine();
