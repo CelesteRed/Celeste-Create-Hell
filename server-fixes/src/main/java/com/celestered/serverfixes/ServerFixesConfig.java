@@ -33,8 +33,10 @@ public final class ServerFixesConfig {
     public static String originLayer = "origins:origin";
     public static String joinOrigin = "origins:human";
     public static List<String> originChoices = new ArrayList<>(List.of(
-            "origins:arachnid", "origins:avian", "origins:blazeborn", "origins:buzzborne", "origins:elytrian",
-            "origins:feline", "origins:merling", "origins:shulk", "origins:slimekin"));
+            "origins:arachnid", "origins:avian", "origins:buzzborne", "origins:elytrian",
+            "origins:feline", "origins:merling", "origins:slimekin"));
+    /** Never rolled, even if listed in originChoices (an older config file may still list them). */
+    public static List<String> originBlacklist = new ArrayList<>(List.of("origins:shulk", "origins:blazeborn"));
     /** /reroll uses after the first (free) roll, and how long after the first join they can be used. */
     public static int originRerolls = 3;
     public static int rerollHours = 72;
@@ -71,6 +73,12 @@ public final class ServerFixesConfig {
                     o.getAsJsonArray("originChoices").forEach(e -> l.add(e.getAsString()));
                     if (!l.isEmpty()) originChoices = l;
                 }
+                if (o.has("originBlacklist")) {
+                    List<String> l = new ArrayList<>();
+                    o.getAsJsonArray("originBlacklist").forEach(e -> l.add(e.getAsString()));
+                    originBlacklist = l;
+                }
+                originChoices.removeAll(originBlacklist);
                 if (o.has("originRerolls")) originRerolls = Math.max(0, o.get("originRerolls").getAsInt());
                 if (o.has("rerollHours")) rerollHours = Math.max(0, o.get("rerollHours").getAsInt());
                 if (o.has("evaporatesInto")) {
@@ -86,7 +94,7 @@ public final class ServerFixesConfig {
             evaporatesInto.forEach(m::addProperty);
             out.add("evaporatesInto", m);
             out.addProperty("dripstoneConsumesSource", dripstoneConsumesSource);
-            out.addProperty("_comment_welcome", "welcomeEnabled: new players start on the welcome island (celeste:welcome) and enter the world by jumping off. They join as joinOrigin (no species screen, the class screen still opens), get a random origin from originChoices when they land, and can /reroll originRerolls times within rerollHours of their first join.");
+            out.addProperty("_comment_welcome", "welcomeEnabled: new players start on the welcome island (celeste:welcome) and enter the world by jumping off. They join as joinOrigin (no species screen, the class screen still opens), get a random origin from originChoices (never one in originBlacklist) when they land, and can /reroll originRerolls times within rerollHours of their first join.");
             out.addProperty("welcomeEnabled", welcomeEnabled);
             JsonObject s = new JsonObject();
             s.addProperty("x", welcomeX); s.addProperty("y", welcomeY); s.addProperty("z", welcomeZ); s.addProperty("yaw", welcomeYaw);
@@ -97,6 +105,9 @@ public final class ServerFixesConfig {
             com.google.gson.JsonArray ch = new com.google.gson.JsonArray();
             originChoices.forEach(ch::add);
             out.add("originChoices", ch);
+            com.google.gson.JsonArray bl = new com.google.gson.JsonArray();
+            originBlacklist.forEach(bl::add);
+            out.add("originBlacklist", bl);
             out.addProperty("originRerolls", originRerolls);
             out.addProperty("rerollHours", rerollHours);
             Files.createDirectories(file.getParent());

@@ -558,11 +558,12 @@ New players start in a **Welcome dimension** (`celeste:welcome`), a copy of the 
 | Step | What happens |
 |---|---|
 | Join | The player is set to **Human** before Origins checks their layers, so the species screen never opens. The **class** screen still opens. |
-| Land (jump off the island) | They get a **random origin** from the CCH list (Arachnid, Avian, Blazeborn, Buzzborne, Elytrian, Feline, Merling, Shulk, Slimekin), shown in chat. |
+| Land (jump off the island) | They get a **random origin** from the CCH list (Arachnid, Avian, Buzzborne, Elytrian, Feline, Merling, Slimekin), shown in chat. **Shulk and Blazeborn don't exist**: they're out of the roll (`originBlacklist`) and out of the origin layer. |
 | `/reroll` | Rolls a different random origin. **3 rerolls**, usable only in the first **72 hours** after the first join. Each roll is announced in chat with the rerolls and time left. |
 | Later logins | While the window is open and rerolls are left, a reminder with a clickable `/reroll`. When it closes, a one-time "your reroll window has closed" message. |
 
 - `/reroll give <players> <count>` (op) hands out extra rerolls and reopens the 72-hour window.
-- Settings in `config/celeste_server_fixes.json`: `welcomeEnabled`, `welcomeSpawn`, `welcomeTriggerY`, `originLayer`, `joinOrigin`, `originChoices`, `originRerolls` (3), `rerollHours` (72).
-- `ZZ-CCH-Origins` now lists `origins:human` in the origin layer (Origins' `/origin set` only accepts origins in the layer) and excludes it from Origins' own random pick.
+- Settings in `config/celeste_server_fixes.json`: `welcomeEnabled`, `welcomeSpawn`, `welcomeTriggerY`, `originLayer`, `joinOrigin`, `originChoices`, `originBlacklist` (Shulk, Blazeborn; never rolled even if listed in `originChoices`), `originRerolls` (3), `rerollHours` (72).
+- Server Fixes 1.7.1 fixed rolls that never applied: 1.7.0 targeted `/origin set` with the player's UUID, which the players-only selector rejects, and hid the error. Now it uses the name, checks the result, logs failures, and a failed roll changes nothing (no message claiming a new origin, no reroll used).
+- `ZZ-CCH-Origins` lists `origins:human` in the origin layer (and no longer lists Shulk or Blazeborn) (Origins' `/origin set` only accepts origins in the layer) and excludes it from Origins' own random pick.
 - State per player is in `world/data/celeste_welcome.dat`.

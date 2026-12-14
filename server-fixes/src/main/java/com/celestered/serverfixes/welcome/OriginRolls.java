@@ -3,6 +3,7 @@ package com.celestered.serverfixes.welcome;
 import com.celestered.serverfixes.ServerFixesConfig;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -26,17 +27,55 @@ import java.util.List;
 public final class OriginRolls {
     private OriginRolls() {}
 
-    /** Sets an origin through Origins' own /origin set (validated, powers swapped, synced to the client). */
-    static void setOrigin(ServerPlayer p, String originId) {
-        MinecraftServer server = p.getServer();
-        CommandSourceStack src = server.createCommandSourceStack().withPermission(4).withSuppressedOutput();
-        server.getCommands().performPrefixedCommand(src, "origin set " + p.getStringUUID() + " " + ServerFixesConfig.originLayer + " " + originId);
+    private static void warn(String msg) {
+        System.err.println("[celeste_server_fixes] " + msg);
     }
 
+    /**
+     * Sets an origin through Origins' own /origin set (validated, powers swapped, synced to the client).
+     * Returns false if Origins refused or the command failed; the reason is logged.
+     * <p>
+     * The target is the player's name: /origin set takes a players-only selector, and a UUID there is
+     * rejected ("the provided selector includes entities"), which silently broke every roll in 1.7.0.
+     */
+    static boolean setOrigin(ServerPlayer p, String originId) {
+        MinecraftServer server = p.getServer();
+        if (server == null) return false;
+        StringBuilder feedback = new StringBuilder();
+        CommandSource capture = new CommandSource() {
+            @Override public void sendSystemMessage(Component c) { feedback.append(c.getString()).append(' '); }
+            @Override public boolean acceptsSuccess() { return false; }
+            @Override public boolean acceptsFailure() { return true; }
+            @Override public boolean shouldInformAdmins() { return false; }
+        };
+        CommandSourceStack src = server.createCommandSourceStack().withSource(capture).withPermission(4);
+        String cmd = "origin set " + p.getScoreboardName() + " " + ServerFixesConfig.originLayer + " " + originId;
+        int applied;
+        try {
+            applied = server.getCommands().getDispatcher().execute(cmd, src);
+        } catch (Exception ex) {
+            warn("'" + cmd + "' failed: " + ex.getMessage());
+            return false;
+        }
+        if (applied <= 0) {
+            warn("'" + cmd + "' changed nothing: " + feedback.toString().trim());
+            return false;
+        }
+        return true;
+    }
+
+    /** Random origin from originChoices, never originBlacklist, never the current one (if there's a choice). */
     static String pick(ServerPlayer p, String exclude) {
         List<String> pool = new ArrayList<>(ServerFixesConfig.originChoices);
+        pool.removeAll(ServerFixesConfig.originBlacklist);
+        if (pool.isEmpty()) return ServerFixesConfig.joinOrigin;
         if (pool.size() > 1) pool.remove(exclude);
         return pool.get(p.getRandom().nextInt(pool.size()));
+    }
+
+    private static Component rollFailed() {
+        return Component.literal("Something went wrong setting your origin, so nothing changed (no reroll used). Please tell a staff member.")
+                .withStyle(ChatFormatting.RED);
     }
 
     static MutableComponent originName(String id) {
@@ -81,9 +120,12 @@ public final class OriginRolls {
     /** The free roll when a new player lands. */
     static void firstRoll(ServerPlayer p, WelcomeData.Entry e, WelcomeData data) {
         String o = pick(p, "");
+        if (!setOrigin(p, o)) {
+            p.sendSystemMessage(rollFailed());
+            return;
+        }
         e.origin = o;
         data.setDirty();
-        setOrigin(p, o);
         p.sendSystemMessage(Component.literal("Your origin: ").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD)
                 .append(originName(o).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)));
         p.sendSystemMessage(rerollInfo(e));
@@ -130,10 +172,13 @@ public final class OriginRolls {
             return 0;
         }
         String o = pick(p, e.origin);
+        if (!setOrigin(p, o)) {
+            p.sendSystemMessage(rollFailed());
+            return 0;
+        }
         e.origin = o;
         e.rerolls--;
         data.setDirty();
-        setOrigin(p, o);
         p.sendSystemMessage(Component.literal("You rolled: ").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD)
                 .append(originName(o).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)));
         p.sendSystemMessage(rerollInfo(e));
