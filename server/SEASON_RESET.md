@@ -58,6 +58,7 @@ AmpXtreme (for the 2096-tall world) spreads vanilla ore over the full height; `C
 
 ## Border
 - `season-reset.sh` sets the border to `BORDER` (default **10000**, ±5000) and pregenerates `PREGEN` (default ±1000) around 0,0.
+- Live island world (December 14): border widened to **20000** (±10000) with `worldborder set 20000`, and the whole border pregenerated with Chunky (`chunky radius 10000`). The ±1500 overworld was 284 MB, so ±10000 is roughly 12–13 GB, plus BlueMap tiles. Chunky's `continueOnRestart` is on, so a restart resumes the task.
 - Season 1 opened at 200 and grew to 2000 with `/worldborder set 2000 604800`; run `BORDER=200 ...` to do that again.
 
 ## What `season-reset.sh` does on wings1
