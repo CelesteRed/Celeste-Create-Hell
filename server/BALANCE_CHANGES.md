@@ -592,3 +592,11 @@ The player list (TAB) now uses the Cosmiq Hardcore server's design, in its red (
 - Player names are plain white. The old format printed a literal `#AFK` after every name (the mod only fills `#AFK` in the header/footer); AFK players still turn grey.
 - Not reproducible with the mod: Hardcore's two-column layout ("this server" / "other servers"), LuckPerms rank prefixes, and group sorting.
 - Applied live with `/tablist reload` (no restart). Backup of the old file: `config/tablist.toml.bak-20261213`.
+
+## 26. Pack 8.5.7: clothing slots, no Zombie Awareness
+
+### Tough As Nails clothing over armor (Tough As Nail Curios Compat 1.0.4)
+Four extra Curios slots (head, chest, legs, feet) take Tough As Nails clothing (wool, leaf and the like). Clothing there still warms or cools you while your armor slots hold real armor. It only adds the temperature effect, not the clothing's armor points, and a piece worn in both places counts once. The clothing is drawn over your armor; each Curios slot's eye button hides it, and Cosmetic Armor still controls how the real armor looks.
+
+### Zombie Awareness removed
+It played a "spotted you" sound for every hostile mob (skeletons too) and let mobs notice players from much farther away. Mobs are back to vanilla detection. celeste-early-fixes 1.0.12 deletes the jar from installs that came from the Modrinth `.mrpack` (unsup only removes files it installed). The old server jar and config are backed up in `/root/removed-mods/` on wings1.
