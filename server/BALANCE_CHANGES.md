@@ -583,3 +583,12 @@ Leaves Be Gone made a felled tree's whole canopy decay within a second, and ever
 
 ### Ragdolls end on their own
 `sable_player_ragdoll-server.toml`: `expireAfterSafetyTimeout = true` (200 ticks = 10 seconds). Before, a ragdoll only ended when the player dismounted or died. A creeper knocked luvsylve into a ragdoll 8 seconds after she joined; she didn't know how to get up, couldn't see herself, and drowned. Pressing H still ragdolls you; you get up after 10 seconds at most.
+
+## 25. Tab list in the Hardcore style (December 2026)
+The player list (TAB) now uses the Cosmiq Hardcore server's design, in its red (`#ff5c5c` → `#a30000`). Hardcore's tab is drawn by the TAB plugin on the Velocity proxy; CCH draws it with the **Tab List** mod (`tablist-neoforge-1.21.1-1.5`), config `config/tablist.toml` (copy in `server/config/`).
+- **Header:** red gradient strikethrough bar, **CELESTE** in white bold, **☠ ᴄʀᴇᴀᴛᴇ ʜᴇʟʟ ☠** as a bold red gradient, then the stats in Hardcore's small caps (grey labels, red values, dark grey `|`): TPS (still green/yellow/red by health), MSPT, players online/max, ping, then RAM and uptime.
+- **Footer:** "ᴊᴏɪɴ ᴛʜᴇ ᴅɪѕᴄᴏʀᴅ" and **discord.celeste.red** (Hardcore has "join for free shards" and `/discord`), then the gradient bar reversed.
+- MSPT and ping used to alternate between two frames; everything is on one frame now.
+- Player names are plain white. The old format printed a literal `#AFK` after every name (the mod only fills `#AFK` in the header/footer); AFK players still turn grey.
+- Not reproducible with the mod: Hardcore's two-column layout ("this server" / "other servers"), LuckPerms rank prefixes, and group sorting.
+- Applied live with `/tablist reload` (no restart). Backup of the old file: `config/tablist.toml.bak-20261213`.

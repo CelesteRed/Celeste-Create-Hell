@@ -1,0 +1,27 @@
+[appearance]
+	#Your server's name. Use #SERVERNAME in header/footer to insert it.
+	server_name = "ᴄʀᴇᴀᴛᴇ ʜᴇʟʟ"
+	#Text shown above the player list. Multiple entries create animation frames.
+	header = ["<gradient:#ff5c5c:#a30000>&m                                                  </gradient>#N&f&lCELESTE#N<gradient:#ff5c5c:#a30000>&l☠ #SERVERNAME ☠</gradient>#N #N&7ᴛᴘѕ: #CTPS &8| &7ᴍѕᴘᴛ: &#ff5c5c#MSPT &8| &7ᴘʟᴀʏᴇʀѕ: &#ff5c5c#PLAYERCOUNT&8/&#ff5c5c#MAXPLAYERS &8| &7ᴘɪɴɢ: &#ff5c5c#PING#N&7ʀᴀᴍ: &#ff5c5c#MEMORY &8| &7ᴜᴘᴛɪᴍᴇ: &#ff5c5c#UPTIME#N "]
+	#Text shown below the player list. Multiple entries create animation frames.
+	footer = [" #N&7ᴊᴏɪɴ ᴛʜᴇ ᴅɪѕᴄᴏʀᴅ#N&#ff5c5c&ldiscord.celeste.red#N&r<gradient:#a30000:#ff5c5c>&m                                                  </gradient>"]
+	#Display name format. Supports {name}, {rank} placeholders + & color codes.
+	display_name_format = "&f{name}"
+	#How often (ms) the tab list refreshes. Range: 1-10000. Default: 500.
+	update_interval = 500
+	#Update cycles between animation frame changes. Range: 1-200. Default: 4.
+	animation_interval = 4
+
+[sorting]
+	#How to sort players: NONE, ALPHABETICAL, or RANK.
+	sort_mode = "NONE"
+
+[ftbranks]
+	#When true and FTB Ranks is loaded, uses ftbranks.name_format permission.
+	enable_ftbranks_formatting = true
+
+[afk]
+	#Enable AFK detection. AFK players have greyed-out names.
+	afk_enabled = true
+	#Seconds of inactivity before AFK. Range: 10-3600. Default: 300.
+	afk_timeout = 300
