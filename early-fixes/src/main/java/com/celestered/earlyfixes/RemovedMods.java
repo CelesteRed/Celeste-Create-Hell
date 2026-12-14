@@ -17,6 +17,7 @@ final class RemovedMods {
     private static final String[] PREFIXES = {
             "emotecraft-", "emotetweaks-", "figura-", "cosmetica-",
             "zfastnoise", "fastnoise", "draggable_lists-", "embeddium-", "oculus-",
+            "zombieawareness-",
     };
 
     private RemovedMods() {}

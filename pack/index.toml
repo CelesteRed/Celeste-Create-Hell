@@ -1709,26 +1709,6 @@ file = "config/yungscavebiomes-neoforge-1_21_1.toml"
 hash = "022f771e899ae3a0953a172e36e2b4c6bea556a4a8e467b0849eac101b943dda"
 
 [[files]]
-file = "config/zombieawareness/ClientConfig.toml"
-hash = "2ef2ab0620164ec282aa3f9890e3dd9e851fae6d95d9297372aa0592fd060446"
-
-[[files]]
-file = "config/zombieawareness/Features.toml"
-hash = "90cf8d5eb6e693804d73981eca0f8250b603735eaee9dac2767a5a089f3cf2dd"
-
-[[files]]
-file = "config/zombieawareness/General.toml"
-hash = "92f2535f7ede0a91dc657b6165f31eab2f71038e7967949f9e18179ecd6d3e09"
-
-[[files]]
-file = "config/zombieawareness/MobLists.toml"
-hash = "c88fda1631141ba91ad5884d44df80cb4fb48c2b95a0e8bbedecc67bbbe54e58"
-
-[[files]]
-file = "config/zombieawareness/PlayerRulesAndLists.toml"
-hash = "bd60f14054777a8ff406e6033adf965f861c3faa347826f0022532eeabb23c09"
-
-[[files]]
 file = "datapacks/higher-heights-datapack.pw.toml"
 hash = "8deab2e67cca139cf93f89a10dceae78416ae01b0e6360ff1ea96d2cfec15967"
 metafile = true
@@ -1928,8 +1908,8 @@ hash = "bf29c048059a9d0b6ff0c4fd3bf6995ffc9637239fa428571a09cbe30cb2237a"
 metafile = true
 
 [[files]]
-file = "mods/celeste-early-fixes-1.0.11.jar"
-hash = "e275f4f54500d2d45292c61f6ea8444028b7645999ad79513991ca0ecce6cfa1"
+file = "mods/celeste-early-fixes-1.0.12.jar"
+hash = "38985b7b3359353d541871535fce6592bc30859f30b98c916c336f2482e511bf"
 
 [[files]]
 file = "mods/cgs.pw.toml"
@@ -3392,6 +3372,11 @@ hash = "7b4d98d9a07495eb4c8e7181a6fbff38ffed9cec7995104937cd17b764dcd9e0"
 metafile = true
 
 [[files]]
+file = "mods/tough-as-nail-curios-compat.pw.toml"
+hash = "78ca63eddf1f9215257e9d5fa69d25a3a5c194dbaaa7c561529e06d4eb096778"
+metafile = true
+
+[[files]]
 file = "mods/tough-as-nails-vanilla-pack.pw.toml"
 hash = "21dbe4fc4c5d6ceb23ad7418cb5aaca41723752e8418e3a90b5d8200c11cffb1"
 metafile = true
@@ -3559,11 +3544,6 @@ metafile = true
 [[files]]
 file = "mods/yungs-cave-biomes.pw.toml"
 hash = "5a334201feff0fb2f76d486399f47d0ce5b5818c284fea895706c92bb2119470"
-metafile = true
-
-[[files]]
-file = "mods/zombie-awareness.pw.toml"
-hash = "25f44960f8a331cafb3446c9388f959989aa01bd53a17a38766967f6cf20bb60"
 metafile = true
 
 [[files]]

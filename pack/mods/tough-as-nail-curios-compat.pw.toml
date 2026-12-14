@@ -1,0 +1,13 @@
+name = "Tough As Nail Curios Compat"
+filename = "tan-curios-compat-1.0.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/6HWHWw09/versions/fbBS6eLb/tan-curios-compat-1.0.4.jar"
+hash-format = "sha512"
+hash = "4841529791010f48850e218e506887cde1436919b0e0508bd73bbb154665fe86cbaea4d8e53089c20f9ab38226b9c9d9722531c0d6d6269d9c92499b8a9bbb43"
+
+[update]
+[update.modrinth]
+mod-id = "6HWHWw09"
+version = "fbBS6eLb"

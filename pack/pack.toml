@@ -1,12 +1,12 @@
 name = "Celeste Create Hell"
 author = "CelesteRed"
-version = "8.5.6"
+version = "8.5.7"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "19dd31c66e384dbf44c9df31f0f38c1e90267e1760940a00ac1e6734801ab7fd"
+hash = "a9e0d6938c2593410ac77719d4a25711d58955524dddeb1921aecb8392093a99"
 
 [versions]
 minecraft = "1.21.1"
