@@ -1,0 +1,78 @@
+#How an axe cuts a natural tree. On a server, the server's setting is used.
+#HITS: the axe strikes at a steady pace; each hit takes off as much as the tool cuts (its mining speed, with
+#Efficiency, Haste and so on), so better axes need fewer hits. The notched log falls with one more hit.
+#VANILLA: the normal breaking time, as up to 0.7.0.
+#Allowed Values: HITS, VANILLA
+chopMode = "HITS"
+#What happens to a tree once it has fallen and settled.
+#KEEP: it stays in the world as a physics body (you can walk on it, it floats, it rots).
+#BREAK: 2 seconds after settling it breaks into its logs and whatever its leaves drop.
+#Allowed Values: KEEP, BREAK
+fallenTrees = "KEEP"
+#What the Create mechanical saw cuts when it touches a fallen tree.
+#WHOLE: the whole tree breaks into items at once, like a standing tree.
+#SINGLE: only the block it touches, so you can push a trunk through it like a sawmill.
+#Allowed Values: WHOLE, SINGLE
+sawCut = "SINGLE"
+#What the Create mechanical saw (placed or on a contraption) does to a standing tree.
+#CREATE: like Create, the whole tree breaks into items at once.
+#FELL: the sawn block breaks and the tree above falls as a physics body, like an axe cut.
+#Allowed Values: CREATE, FELL
+sawStanding = "CREATE"
+#With sawStanding = FELL: the trunk below the saw cut stays as a stump.
+#Off: the trunk below the cut breaks into items too.
+sawLeavesStump = true
+#With sawStanding = FELL: how hard a saw pushes the tree it fells, toward the side it cuts from.
+#In tenths of the push per unit of mass at the top of the tree: 7 = 0.7. 0 = no push.
+# Default: 7
+# Range: 0 ~ 10
+sawPush = 7
+#Lightning striking a tree knocks the whole tree over as a physics body, with its crown and trunk on fire
+#(fire only with the doFireTick game rule). A lightning rod nearby protects the tree.
+lightningFellsTrees = true
+
+#How fast stumps and fallen trees rot, in minutes of play with the chunk loaded.
+[decay]
+	#Average time for a stump cut at the ground to rot away, at the default randomTickSpeed (3).
+	# Default: 105
+	# Range: 30 ~ 10080
+	stumpRotMinutes = 105
+	#Average time for a tall stump (notched above the ground) and the trunk below it to rot away,
+	#at the default randomTickSpeed (3).
+	# Default: 210
+	# Range: 30 ~ 10080
+	tallStumpRotMinutes = 210
+	#How much faster stumps rot in the rain, in tenths: 25 = 2.5 times faster, 10 = rain makes no difference.
+	# Default: 25
+	# Range: 10 ~ 50
+	rainRotFactor = 25
+	#Minutes until a fallen tree (physics body) decomposes, darkening on the way. 0 = never.
+	#Bodies keep counting their age while this is 0: setting a time again removes those already older than it.
+	# Default: 720
+	# Range: 0 ~ 100000
+	bodyLifetimeMinutes = 60
+
+#Sounds of chopping and felling trees.
+[sounds]
+	#A chopping sound on each swing while you chop a tree with an axe. Only with the chopping animation on; otherwise the normal wood sound plays.
+	chopSounds = true
+	#A wood cracking sound when a notch is cut.
+	notchSounds = true
+	#Creaking wood when a tree starts to fall, and a knock when another tree knocks it over.
+	fallCreak = true
+	#A heavy thud when a falling tree hits the ground, louder the faster it falls.
+	impactSounds = true
+	#Volume of these sounds, in tenths: 10 = full, 0 = silent.
+	# Default: 10
+	# Range: 0 ~ 10
+	effectsVolume = 10
+
+#Visual effects of chopping and felling trees.
+[visuals]
+	#Wood chips while chopping and notching, sawdust at the cut when a tree falls, dust where it lands.
+	particles = true
+	#First person: the axe swings in an arc around your shoulder into the face you aim at, one swing per hit,
+	#timed so the last hit lands as the block breaks. Off: the normal swing and wood sound.
+	chopAnimation = true
+	#With the chopping animation: draw the player's arm holding the axe. Trees can then only be chopped from up to 2.5 blocks away, so the arm doesn't stretch.
+	showArm = true

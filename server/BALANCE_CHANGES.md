@@ -571,3 +571,15 @@ New players start in a **Welcome dimension** (`celeste:welcome`), a copy of the 
 - Server Fixes 1.7.1 fixed rolls that never applied: 1.7.0 targeted `/origin set` with the player's UUID, which the players-only selector rejects, and hid the error. Now it uses the name, checks the result, logs failures, and a failed roll changes nothing (no message claiming a new origin, no reroll used).
 - `ZZ-CCH-Origins` lists `origins:human` in the origin layer (and no longer lists Shulk or Blazeborn) (Origins' `/origin set` only accepts origins in the layer) and excludes it from Origins' own random pick.
 - State per player is in `world/data/celeste_welcome.dat`.
+
+## 24. Pack 8.5.5: physics tree felling, ragdolls get back up
+
+### Sable Trees replaces Leaves Be Gone
+Leaves Be Gone made a felled tree's whole canopy decay within a second, and every leaf block spawned its break particles at once: a lag spike per tree. **Sable Trees 0.8.2** (Snissac, MIT; CurseForge only, so the jar is bundled in `pack/mods`) makes trees fall as Sable physics bodies instead.
+- **Chopping:** chip a notch on the side it should fall toward, then one more hit from any side. Better axes need fewer hits. Logs players placed are never treated as trees.
+- **Fallen trees** stay as physics bodies (walk on them, they float) until chopped up, and rot away after **60 minutes** of loaded-chunk time (`bodyLifetimeMinutes`, default 720) so bodies don't pile up on the server.
+- **Create saws** on standing trees work like plain Create (`sawStanding = "CREATE"`, default `FELL`), so saw tree farms keep producing items instead of physics bodies. A saw touching a fallen tree cuts one block at a time.
+- Server config: `config/sabletrees-common.toml` (copy in `server/config/`).
+
+### Ragdolls end on their own
+`sable_player_ragdoll-server.toml`: `expireAfterSafetyTimeout = true` (200 ticks = 10 seconds). Before, a ragdoll only ended when the player dismounted or died. A creeper knocked luvsylve into a ragdoll 8 seconds after she joined; she didn't know how to get up, couldn't see herself, and drowned. Pressing H still ragdolls you; you get up after 10 seconds at most.
