@@ -806,7 +806,7 @@ hash = "f7ab2b424b77733f74500eb6e5ee4d894eade0c36fcca20f50dcb6ae6001fe50"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "c38b5fcc3b6f41176ad72e75e02e1e0c5914d8d880585b84cf4c547b58df3496"
+hash = "31fc52e4a7c88ad988db63985711fbd0d27a1cd174bd69dfcd9ca78a3af952b4"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -1928,8 +1928,8 @@ hash = "bf29c048059a9d0b6ff0c4fd3bf6995ffc9637239fa428571a09cbe30cb2237a"
 metafile = true
 
 [[files]]
-file = "mods/celeste-early-fixes-1.0.10.jar"
-hash = "703f069cba6b389e93513bda8c056273dbc76afac954d72a35123a6e30c1929a"
+file = "mods/celeste-early-fixes-1.0.11.jar"
+hash = "e275f4f54500d2d45292c61f6ea8444028b7645999ad79513991ca0ecce6cfa1"
 
 [[files]]
 file = "mods/cgs.pw.toml"
