@@ -112,6 +112,7 @@ public final class Welcome {
             }
             entry.firstJoin = System.currentTimeMillis();
             entry.rerolls = ServerFixesConfig.originRerolls;
+            entry.classRerolls = ServerFixesConfig.classRerolls;
             data.setDirty();
             OriginRolls.setOrigin(p, ServerFixesConfig.joinOrigin);
             sendToIsland(p);
@@ -240,6 +241,7 @@ public final class Welcome {
                     WelcomeData.Entry entry = data.create(p.getUUID());
                     entry.firstJoin = System.currentTimeMillis();
                     entry.rerolls = ServerFixesConfig.originRerolls;
+                    entry.classRerolls = ServerFixesConfig.classRerolls;
                     data.setDirty();
                     OriginRolls.setOrigin(p, ServerFixesConfig.joinOrigin);
                     sendToIsland(p);

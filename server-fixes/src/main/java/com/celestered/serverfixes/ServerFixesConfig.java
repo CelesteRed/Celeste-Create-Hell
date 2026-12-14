@@ -40,6 +40,9 @@ public final class ServerFixesConfig {
     /** /reroll uses after the first (free) roll, and how long after the first join they can be used. */
     public static int originRerolls = 3;
     public static int rerollHours = 72;
+    /** Class layer: /reroll class opens its picker again, classRerolls times within the same window. */
+    public static String classLayer = "origins-classes:class";
+    public static int classRerolls = 3;
 
     static {
         evaporatesInto.put("create_connected:fan_splashing_catalyst", "create_connected:empty_fan_catalyst");
@@ -81,6 +84,8 @@ public final class ServerFixesConfig {
                 originChoices.removeAll(originBlacklist);
                 if (o.has("originRerolls")) originRerolls = Math.max(0, o.get("originRerolls").getAsInt());
                 if (o.has("rerollHours")) rerollHours = Math.max(0, o.get("rerollHours").getAsInt());
+                if (o.has("classLayer")) classLayer = o.get("classLayer").getAsString();
+                if (o.has("classRerolls")) classRerolls = Math.max(0, o.get("classRerolls").getAsInt());
                 if (o.has("evaporatesInto")) {
                     Map<String, String> m = new LinkedHashMap<>();
                     o.getAsJsonObject("evaporatesInto").entrySet().forEach(e -> m.put(e.getKey(), e.getValue().getAsString()));
@@ -94,7 +99,7 @@ public final class ServerFixesConfig {
             evaporatesInto.forEach(m::addProperty);
             out.add("evaporatesInto", m);
             out.addProperty("dripstoneConsumesSource", dripstoneConsumesSource);
-            out.addProperty("_comment_welcome", "welcomeEnabled: new players start on the welcome island (celeste:welcome) and enter the world by jumping off. They join as joinOrigin (no species screen, the class screen still opens), get a random origin from originChoices (never one in originBlacklist) when they land, and can /reroll originRerolls times within rerollHours of their first join.");
+            out.addProperty("_comment_welcome", "welcomeEnabled: new players start on the welcome island (celeste:welcome) and enter the world by jumping off. They join as joinOrigin (no species screen, the class screen still opens), get a random origin from originChoices (never one in originBlacklist) when they land, and within rerollHours of their first join can /reroll origin originRerolls times (never an origin they already rolled) and /reroll class classRerolls times (opens the classLayer picker).");
             out.addProperty("welcomeEnabled", welcomeEnabled);
             JsonObject s = new JsonObject();
             s.addProperty("x", welcomeX); s.addProperty("y", welcomeY); s.addProperty("z", welcomeZ); s.addProperty("yaw", welcomeYaw);
@@ -110,6 +115,8 @@ public final class ServerFixesConfig {
             out.add("originBlacklist", bl);
             out.addProperty("originRerolls", originRerolls);
             out.addProperty("rerollHours", rerollHours);
+            out.addProperty("classLayer", classLayer);
+            out.addProperty("classRerolls", classRerolls);
             Files.createDirectories(file.getParent());
             Files.writeString(file, gson.toJson(out));
         } catch (IOException | RuntimeException e) {

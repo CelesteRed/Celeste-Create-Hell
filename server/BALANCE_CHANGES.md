@@ -554,16 +554,20 @@ New players start in a **Welcome dimension** (`celeste:welcome`), a copy of the 
 - Players who already played on the world before this update (any play time on this world) are never sent to the island and keep their origin.
 - Admin commands (op): `/welcome goto` (visit), `/welcome rebuild`, `/welcome restart <player>` (start the welcome flow again for someone, as if they just joined).
 
-### Random origins
+### Random origins and rerolls
 | Step | What happens |
 |---|---|
 | Join | The player is set to **Human** before Origins checks their layers, so the species screen never opens. The **class** screen still opens. |
-| Land (jump off the island) | They get a **random origin** from the CCH list (Arachnid, Avian, Buzzborne, Elytrian, Feline, Merling, Slimekin), shown in chat. **Shulk and Blazeborn don't exist**: they're out of the roll (`originBlacklist`) and out of the origin layer. |
-| `/reroll` | Rolls a different random origin. **3 rerolls**, usable only in the first **72 hours** after the first join. Each roll is announced in chat with the rerolls and time left. |
-| Later logins | While the window is open and rerolls are left, a reminder with a clickable `/reroll`. When it closes, a one-time "your reroll window has closed" message. |
+| Land (jump off the island) | They get a **random origin** from the CCH list (Arachnid, Avian, Buzzborne, Elytrian, Feline, Merling, Slimekin), shown in chat, then "**You are a {Class} {Origin}**" (for example "You are a Cook Arachnid"). **Shulk and Blazeborn don't exist**: they're out of the roll (`originBlacklist`) and out of the origin layer. |
+| `/reroll` | Asks what to reroll, with clickable `/reroll origin` and `/reroll class` and how many of each are left. |
+| `/reroll origin` | A new random origin, no GUI. Never one they've already rolled (every roll is remembered), so 3 rerolls always give 3 new origins. **3 origin rerolls.** |
+| `/reroll class` | Opens the class picker and they choose again. **3 class rerolls**, used when the picker opens. Once they've picked, chat says "You are a {Class} {Origin}". |
+| Window | Both kinds only work in the first **72 hours** after the first join. Every reroll is announced with what's left and the time left. |
+| Later logins | While the window is open and rerolls are left, a reminder with both counts and a clickable `/reroll`. When it closes, a one-time "your reroll window has closed" message with who they are. |
 
-- `/reroll give <players> <count>` (op) hands out extra rerolls and reopens the 72-hour window.
-- Settings in `config/celeste_server_fixes.json`: `welcomeEnabled`, `welcomeSpawn`, `welcomeTriggerY`, `originLayer`, `joinOrigin`, `originChoices`, `originBlacklist` (Shulk, Blazeborn; never rolled even if listed in `originChoices`), `originRerolls` (3), `rerollHours` (72).
+- `/reroll give <players> <count> [origin|class]` (op) hands out extra rerolls (origin if not given) and reopens the 72-hour window.
+- Settings in `config/celeste_server_fixes.json`: `welcomeEnabled`, `welcomeSpawn`, `welcomeTriggerY`, `originLayer`, `joinOrigin`, `originChoices`, `originBlacklist` (Shulk, Blazeborn; never rolled even if listed in `originChoices`), `originRerolls` (3), `rerollHours` (72), `classLayer` (`origins-classes:class`), `classRerolls` (3).
+- Server Fixes 1.8.0 added class rerolls, the "never an origin you've had" rule and the "You are a ..." line. Players who joined before it keep their origin rerolls and get 3 class rerolls if their 72-hour window is still open.
 - Server Fixes 1.7.1 fixed rolls that never applied: 1.7.0 targeted `/origin set` with the player's UUID, which the players-only selector rejects, and hid the error. Now it uses the name, checks the result, logs failures, and a failed roll changes nothing (no message claiming a new origin, no reroll used).
 - `ZZ-CCH-Origins` lists `origins:human` in the origin layer (and no longer lists Shulk or Blazeborn) (Origins' `/origin set` only accepts origins in the layer) and excludes it from Origins' own random pick.
 - State per player is in `world/data/celeste_welcome.dat`.
