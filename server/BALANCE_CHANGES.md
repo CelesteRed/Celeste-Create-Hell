@@ -600,3 +600,15 @@ Four extra Curios slots (head, chest, legs, feet) take Tough As Nails clothing (
 
 ### Zombie Awareness removed
 It played a "spotted you" sound for every hostile mob (skeletons too) and let mobs notice players from much farther away. Mobs are back to vanilla detection. celeste-early-fixes 1.0.12 deletes the jar from installs that came from the Modrinth `.mrpack` (unsup only removes files it installed). The old server jar and config are backed up in `/root/removed-mods/` on wings1.
+
+## 27. Pack 8.5.8: Improved Mobs (tougher mobs for veteran players)
+
+Improved Mobs 1.16.1 (with TenshiLib 2.4.0) gives every player their own difficulty, and hostile mobs near them scale with it.
+
+- **How difficulty grows:** +1 per hour online (+0.0334 every 2400 game ticks), capped at 100, so full strength takes about 100 hours. It only rises while you move (5-minute AFK timer), and sleeping through the night doesn't add a burst. New players start at 0, where mobs are plain vanilla.
+- **Groups:** a mob uses the average difficulty of players within 256 blocks, so a new player next to a veteran meets mobs about halfway between.
+- **Stats at difficulty 100** (scaled evenly from 0), set by the `CCH-Improved-Mobs` datapack: 3× health, 2× melee damage, 2× projectile damage, 1.5× explosion damage, 25% magic resistance, +0.03 movement speed (a zombie goes from 0.23 to 0.26). The mod's own defaults were much harsher (6× health, 4× damage at difficulty 250).
+- **Hostile mobs only:** animals, villagers, horses, pets and other non-hostile mobs are never scaled (`#improvedmobs:non_hostile_mobs` in `config/improvedmobs/common.toml`).
+- **Everything else is off:** block breaking, chest stealing, neutral mobs turning hostile, mobs summoning mounts, mobs using items or climbing ladders, extra armor and weapons on mobs.
+- **Players see their difficulty** in the bottom-right corner (Xaero's minimap is top-left). Admins can check or change it with `/improvedmobs difficulty player <name> set|add <value>`.
+- **Startup fix:** Improved Mobs sorts mobs into hostile and non-hostile while data loads, and at server startup that fails for every mob, so the non-hostile list would be empty and animals would scale too. `celeste-server-fixes` 1.8.1 runs one data reload right after startup (the same as `/reload`, about 10 seconds) when that list is empty, which builds it correctly.

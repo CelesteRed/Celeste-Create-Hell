@@ -15,5 +15,6 @@ public final class ServerFixesMod {
         ServerFixesConfig.init();
         NeoForge.EVENT_BUS.register(Welcome.class);
         NeoForge.EVENT_BUS.register(OriginRolls.class);
+        NeoForge.EVENT_BUS.register(ImprovedMobsTagFix.class);
     }
 }
