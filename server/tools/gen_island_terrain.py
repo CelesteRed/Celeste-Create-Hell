@@ -141,8 +141,8 @@ r['temperature'] = above_sky(add(r['temperature'], mul(0.45, noise('minecraft:te
 r['vegetation'] = above_sky(add(r['vegetation'], mul(0.6, noise('minecraft:vegetation', 2.0))), r['vegetation'])
 w(B + '/data/minecraft/worldgen/noise_settings/overworld.json', ns)
 
-# ---------- sky islands: fewer (layer 2 and 3 threshold -0.65 -> -0.75: about 1.1% of the sky each instead of 2.4%) ----------
-SKY_THRESHOLD = -0.75
+# ---------- sky islands: fewer (layers 2 and 3 threshold -0.97: about 0.15% of the sky, 1/8 of the -0.75 setting) ----------
+SKY_THRESHOLD = -0.97
 for layer in ('layer2', 'layer3'):
     lp = B + f'/data/skylands_over_the_sea/worldgen/density_function/islands/{layer}/noise.json'
     ld = json.load(open(lp)); ld['argument']['argument']['argument1'] = SKY_THRESHOLD; w(lp, ld)
