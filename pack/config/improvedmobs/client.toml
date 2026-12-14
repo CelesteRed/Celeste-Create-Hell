@@ -1,0 +1,4 @@
+# Celeste Create Hell: the difficulty readout sits bottom-right (Xaero's minimap uses the top-left corner)
+[gui]
+	"Show Difficulty" = true
+	"Difficulty location" = "BOTTOMRIGHT"

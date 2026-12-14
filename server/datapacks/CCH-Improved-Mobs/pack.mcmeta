@@ -1,0 +1,7 @@
+{
+	"pack": {
+		"supported_formats": [48, 81],
+		"pack_format": 48,
+		"description": "Celeste Create Hell: gentler Improved Mobs scaling (max at difficulty 100)"
+	}
+}

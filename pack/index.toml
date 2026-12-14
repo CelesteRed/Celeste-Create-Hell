@@ -985,6 +985,10 @@ file = "config/immersive_paintings/common_config.toml"
 hash = "65d5ad82d3a8e18bb224d839d757de883c33863e0420c5c0e81661f697b0933e"
 
 [[files]]
+file = "config/improvedmobs/client.toml"
+hash = "c48c1d205c444158633b1a05de700d854a7e69e3f54603af62560ee8e2423c15"
+
+[[files]]
 file = "config/iris-excluded.json"
 hash = "4d3264b58c502afaeca3f44e8d2db0843c54b8ba957afd21a2d450fe10dafefb"
 
@@ -2631,6 +2635,11 @@ hash = "a46a4220e4d467208a042ccd05cc8c2908733f02da6f5ecd532ab4cb2ed72909"
 metafile = true
 
 [[files]]
+file = "mods/improved-mobs.pw.toml"
+hash = "ab0928c81d3f51116315f3733bc92fe44abc6dbf1e1ea5433de22e6b1692e37c"
+metafile = true
+
+[[files]]
 file = "mods/improved-village-placement.pw.toml"
 hash = "dd065ae60316b8d48d31d1a086b3bfd5ca4b858f33a70385782e87f4cd11cdeb"
 metafile = true
@@ -3344,6 +3353,11 @@ metafile = true
 [[files]]
 file = "mods/tan-compat-pack.pw.toml"
 hash = "e717a472e81ee3eff6d79d5d853afd395db0cd2ff2134de0e69b20bab85cec99"
+metafile = true
+
+[[files]]
+file = "mods/tenshilib.pw.toml"
+hash = "584bb0949e80ae13565cfc33ec2bcf2f3a0aa1242a8ef7346cddf4bc0fa2ee45"
 metafile = true
 
 [[files]]

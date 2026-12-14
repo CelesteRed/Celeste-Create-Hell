@@ -1,0 +1,21 @@
+{
+  "additional": {
+    "EXPLOSION_DAMAGE_MULTIPLIER": "1 + min(difficulty * 0.5 / 100, 0.5)",
+    "MAGIC_RESISTANCE": "min(difficulty * 0.25 / 100, 0.25)",
+    "PROJECTILE_DAMAGE_MULTIPLIER": "1 + min(difficulty / 100, 1)"
+  },
+  "attributes": {
+    "minecraft:generic.attack_damage": {
+      "operation": "add_multiplied_base",
+      "value": "min(difficulty / 100, 1)"
+    },
+    "minecraft:generic.max_health": {
+      "operation": "add_multiplied_base",
+      "value": "min(difficulty * 2 / 100, 2)"
+    },
+    "minecraft:generic.movement_speed": {
+      "operation": "add_value",
+      "value": "min(difficulty * 0.03 / 100, 0.03)"
+    }
+  }
+}

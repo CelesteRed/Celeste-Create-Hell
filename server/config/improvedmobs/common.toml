@@ -1,0 +1,20 @@
+# Celeste Create Hell: Improved Mobs makes hostile mobs tougher around veteran players.
+# Every online, non-AFK player gains +0.0334 difficulty per 2400 game ticks (2 real minutes),
+# so 100 difficulty (the cap) takes about 100 hours online. Mob stats per difficulty live in
+# the CCH-Improved-Mobs datapack. Only stat scaling is on; every AI/equipment extra is off.
+# Missing keys are filled in with the mod's defaults when the server loads this file.
+
+[general]
+	"Enable difficulty scaling" = true
+	"Difficulty Increase" = ["0;difficulty + 0.0334", "100;difficulty + 0"]
+	# Average difficulty of players within 256 blocks, so a new player near a veteran isn't hit with full veteran mobs
+	"Difficulty type" = "PLAYERMEAN"
+	# Sleeping through the night doesn't add a burst of difficulty
+	"Consider Time Skip" = false
+	# Players who don't move for 5 minutes stop gaining difficulty
+	"AFK Timer" = 6000
+
+[features]
+	"Feature Blacklist" = ["ARMOR", "HELDITEMS", "BLOCKBREAK", "USEITEM", "LADDER", "STEAL", "GUARDIAN", "FLYING", "TARGETVILLAGER", "NEUTRALAGGRO"]
+	# Animals, villagers, horses and pets are never scaled, only hostile mobs
+	"Entity Configs" = ["#improvedmobs:non_hostile_mobs"]
