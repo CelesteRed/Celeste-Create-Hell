@@ -1130,7 +1130,7 @@ hash = "d8a63933ec4757186a594debea59dd35724a0a895fe601b324f96217c28312df"
 
 [[files]]
 file = "config/livingwind-client.toml"
-hash = "8d0cda63f528547692c74372d7e32c9c141c90211692d5c999b344e76a5bd7d5"
+hash = "8e8b24fca965c7e3e01b3cedc8a4ed71d9855425ff017bc78711d929ce532b1f"
 
 [[files]]
 file = "config/logbegone.json"
@@ -1728,10 +1728,6 @@ hash = "2dc498bd8a43a8e02fc9d08fe5846ac17f6eabbecbf38ae39aa7b1f23fe100b0"
 metafile = true
 
 [[files]]
-file = "mods/LivingWind-NeoForge-1.21.1-v1.3.2.jar"
-hash = "4a154c6203ad42bfdad3804db3f53fef200486dee3200db9cf08e0621090e935"
-
-[[files]]
 file = "mods/achievements-optimizer.pw.toml"
 hash = "3ef06116165a362b37e3622e4b78b49b33a5d8707d38c2243b2014f9ba35fa01"
 metafile = true
@@ -1907,8 +1903,8 @@ hash = "bf29c048059a9d0b6ff0c4fd3bf6995ffc9637239fa428571a09cbe30cb2237a"
 metafile = true
 
 [[files]]
-file = "mods/celeste-early-fixes-1.0.13.jar"
-hash = "a76063541104221ca0abef901efe35e5e9e80f7fe6875d4af27e36aa81b7ca83"
+file = "mods/celeste-early-fixes-1.0.14.jar"
+hash = "9cda3bfdc86ab51c5f220a55fe7abc7d8ac8890d3992f1711cd56bd63223fc87"
 
 [[files]]
 file = "mods/cgs.pw.toml"
@@ -2768,6 +2764,11 @@ metafile = true
 [[files]]
 file = "mods/lithostitched.pw.toml"
 hash = "c0611d8448bc043f372a008a435e14aa238ba8fca52fd1d79634424576ea9e12"
+metafile = true
+
+[[files]]
+file = "mods/living-wind.pw.toml"
+hash = "5ab5c54069251cac371dc6851a4606a944b239c2a372e5f7b1cbca649a8b90c1"
 metafile = true
 
 [[files]]

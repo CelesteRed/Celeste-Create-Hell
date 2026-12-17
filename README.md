@@ -90,6 +90,7 @@ Rules that keep players safe:
 - **Be careful with `config/relauncher/config.cfg`, `relauncher.pw.toml` and `celeste-early-fixes-*.jar`.** They run *before* unsup. If a change there stops the restart, unsup never runs, so it can't download the fix. Test those on your own instance first.
 - Mark mods that must not be on players' PCs with `side = "server"` in their `.pw.toml`, and client-only mods with `side = "client"`.
 - **When you remove a mod, leave its config files in `pack/config/`.** Many mods rewrite their config while the game runs. If the pack then deletes the file, unsup sees a file "the player changed" and stops the launch to ask about it. A leftover config without its mod does nothing.
+- **Don't add a config file the mod already generated on players' PCs** (for example a `*-common.toml` that wasn't in the pack before). unsup asks every player about it ("created by you and in this update"). Put server settings in `server/config/` and on the server instead.
 
 ### celeste-early-fixes
 
@@ -136,6 +137,6 @@ The live server runs on wings1 (Pterodactyl server `235d0353`). Its "hellish" ba
 
 ### Notes
 
-- Every mod, resource pack, shader and datapack in `pack/` is downloaded from Modrinth. The exceptions are `celeste-early-fixes` (our own jar) and a few MIT-licensed mods that are not on Modrinth (Lumen Rigs, Neon Glowsticks and Living Wind from GitHub; Sable Trees from CurseForge). Those are bundled in the full `.mrpack` and left out of the Modrinth one; unsup downloads them on first launch. The only other bundled files are configs, the emotes in `emotes/`, and the shader settings `.txt` files.
+- Every mod, resource pack, shader and datapack in `pack/` is downloaded from Modrinth. The exceptions are `celeste-early-fixes` (our own jar) and a few MIT-licensed mods that are not on Modrinth (Lumen Rigs and Neon Glowsticks from GitHub; Sable Trees from CurseForge). Those are bundled in the full `.mrpack` and left out of the Modrinth one; unsup downloads them on first launch. Living Wind is all rights reserved, so it isn't bundled anywhere: `mods/living-wind.pw.toml` downloads it straight from CurseForge's CDN, both `.mrpack`s leave it out, and unsup fetches it on first launch. The only other bundled files are configs, the emotes in `emotes/`, and the shader settings `.txt` files.
 - `datapacks/` holds two world datapacks (Higher Heights, No More Template Crafting). `moonlight-global-datapacks/` holds No Void Structures, which Moonlight loads into every world. It replaces the "mod" version of No Void Structures, which only existed because the Modrinth App wraps datapacks as mods.
 - Server-only mods that aren't on Modrinth (Duplicationless and Fluidium from CurseForge, plus Starsoul's own server mods) aren't in the pack. Add them to the server by hand.

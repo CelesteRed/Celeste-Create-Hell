@@ -635,3 +635,36 @@ Players had low FPS, worst in storms. The last client profile (spark, 10 minutes
 - **Players' installs:** unsup deletes the jars it installed. celeste-early-fixes 1.0.13 deletes the ones that came from an `.mrpack` import (filename prefixes `hoarfrost-`, `petrichor-`, `particlerain-`, `atmospherics-`, `subtleeffects-`, `explosiveenhancement-`, `particleeffects-`) before mods load, so this happens on the first launch after the update.
 - **Server:** the Hoarfrost, Petrichor and Subtle Effects jars and their configs are backed up in `/root/removed-mods/8.6.0-weather-particles/` on wings1. The other removed mods were client-only.
 - **8.6.1 keeps the removed mods' config files** (`hoarfrost-*.toml`, `petrichor-*.toml`, `particlerain/config.json`). Particle Rain and Hoarfrost rewrite their configs while the game runs, so in 8.6.0 unsup asked players whether to delete a file "they had changed". Left in the pack, the files are unchanged and unsup doesn't touch them. Without their mods, nothing reads them.
+
+## 29. Pack 8.6.5: wind pushes players, mobs and projectiles (Living Wind 1.5.1)
+
+Living Wind 1.3.2 had no entity wind. **Living Wind 1.5.1** (CurseForge, 15 December 2026) adds it, plus balloons, kites, flags, pinwheels, an anemometer and a wind compass. The old blocks (wind vanes, windmills) are unchanged, so placed ones stay. The mod is all rights reserved now, so the pack doesn't bundle it: `mods/living-wind.pw.toml` downloads it from CurseForge's CDN. celeste-early-fixes 1.0.14 deletes leftover 1.3.x jars (filename prefix `livingwind-neoforge-1.21.1-v1.3`), because two copies would stop the game from loading.
+
+### Entity Wind (`config/livingwind-common.toml`, `[entityWind]`)
+| Setting | Value | What it means |
+|---|---|---|
+| `enabled` | **true** (mod default false) | Master switch |
+| `players` | true | Survival and adventure players. Not creative, spectator, or anyone riding something. |
+| `playerGroundedWindMode` / `mobGroundedWindMode` | PUSH | Standing still, you slowly drift with the wind |
+| `playerGroundedMultiplier` / `mobGroundedMultiplier` | 2.5 | On the ground the push is small: about 0.3 blocks a second in a storm (estimated from the mod's code, with ground friction) |
+| `playerMultiplier` / `mobMultiplier` | 1.0 | Jumping, falling and gliding drift much more: about 5 blocks a second in a storm if you stay in the air long enough |
+| `mobs` | true | Mobs, mostly while they're in the air |
+| `projectiles` | true | Arrows, snowballs, thrown potions and the like curve with the wind. Some mods' scripted projectiles are exempt. |
+| `boats`, `droppedItems` | **false** (mod default) | Parked boats would drift away, and dropped items would blow out of farms and away from hoppers |
+| `checkShelter` | true | Only outdoors: something above your head and the wind stops |
+
+- Everything uses the server's config: the server sends these settings to every client, so a player's own file only matters in singleplayer. The copy is in `server/config/livingwind-common.toml`, and the pack doesn't ship it. Every player already has a copy that Living Wind generated, so shipping one would make unsup stop the launch and ask about it ("created by you and in this update"). In singleplayer, entity wind stays off unless the player turns it on.
+- Wind is stronger in storms (rain +0.24, thunder +0.44, gusts on top) and higher up (up to 1.35× at Y 192), so storms and mountaintops push hardest.
+- **Server:** the old jar and config are backed up in `/root/removed-mods/8.6.5-livingwind-1.3.2/` on wings1. Write a mod's new config only once the new version is running (or while the server is stopped). The running 1.3.2 noticed the new file, reloaded it and dropped every key it didn't know, so 1.5.1 started with `entityWind.enabled = false`. Writing the file again with 1.5.1 running fixed it.
+- **Airships count as outdoors.** Living Wind's shelter check only looks at the world's sky. An airship's roof is a Sable body, not part of the world, so players and mobs on an airship feel the wind even inside the cabin. Its sounds do use airship shelter (`sableSublevelShelter`).
+
+### Does wind move Create Aeronautics contraptions?
+That's a separate system from Entity Wind (`[aeronautics]`, on since 8.2.0; the server logs "Sable wind physics integration enabled (wind-catching contraptions only)"):
+| Contraption | Pushed by wind? |
+|---|---|
+| Has Aeronautics **envelope** blocks (any colour, `#aeronautics:envelope`) or Living Wind **balloons** | **Yes.** Strength depends on how much envelope faces the wind, the wind strength and altitude, scaled by `forceMultiplier = 1.0`. |
+| Only Create **windmill sails**, no envelope | No. Create Submarine (Create: High Seas) is installed, so Living Wind leaves sail physics to it and only feeds it the wind (`[highSeas]`). |
+| Neither (plain contraptions, fallen Sable Trees, ragdolls) | No. `ordinaryContraptionsEnabled` would allow it, but Living Wind ignores that setting while Create Submarine is installed. |
+
+### Client (`config/livingwind-client.toml`)
+The 1.5.1 file keeps the 8.6.0 FPS settings: no ambient wind particles, wind streaks or blowing leaves, and no pushing of existing particles. Two new particle features are also off: seasonal particles and seasonal blowing snow. Wind sounds stay.
