@@ -638,7 +638,7 @@ Players had low FPS, worst in storms. The last client profile (spark, 10 minutes
 
 ## 29. Pack 8.6.5: wind pushes players, mobs and projectiles (Living Wind 1.5.1)
 
-Living Wind 1.3.2 had no entity wind. **Living Wind 1.5.1** (CurseForge, 15 December 2026) adds it, plus balloons, kites, flags, pinwheels, an anemometer and a wind compass. The old blocks (wind vanes, windmills) are unchanged, so placed ones stay. The mod is all rights reserved now, so the pack doesn't bundle it: `mods/living-wind.pw.toml` downloads it from CurseForge's CDN. celeste-early-fixes 1.0.14 deletes leftover 1.3.x jars (filename prefix `livingwind-neoforge-1.21.1-v1.3`), because two copies would stop the game from loading.
+Living Wind 1.3.2 had no entity wind. **Living Wind 1.5.1** (CurseForge, 15 December 2026) adds it, plus balloons, kites, flags, pinwheels, an anemometer and a wind compass. The old blocks (wind vanes, windmills) are unchanged, so placed ones stay. The mod is all rights reserved now, so 8.6.5 downloaded it from CurseForge's CDN (`mods/living-wind.pw.toml`). The owner has since said it's fine to include in modpacks, so from **8.6.6** the jar itself is in `pack/mods/` (same file, same hash): players get it from this repo and the full `.mrpack` bundles it. celeste-early-fixes 1.0.14 deletes leftover 1.3.x jars (filename prefix `livingwind-neoforge-1.21.1-v1.3`), because two copies would stop the game from loading.
 
 ### Entity Wind (`config/livingwind-common.toml`, `[entityWind]`)
 | Setting | Value | What it means |

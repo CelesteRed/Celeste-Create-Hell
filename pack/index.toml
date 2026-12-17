@@ -1728,6 +1728,10 @@ hash = "2dc498bd8a43a8e02fc9d08fe5846ac17f6eabbecbf38ae39aa7b1f23fe100b0"
 metafile = true
 
 [[files]]
+file = "mods/LivingWind-NeoForge-1.21.1-v1.5.1.jar"
+hash = "34e4e329a6eb06ed66bc013814a685ea8ce008fabe5323e0c5f782c2fd9ef3c7"
+
+[[files]]
 file = "mods/achievements-optimizer.pw.toml"
 hash = "3ef06116165a362b37e3622e4b78b49b33a5d8707d38c2243b2014f9ba35fa01"
 metafile = true
@@ -2764,11 +2768,6 @@ metafile = true
 [[files]]
 file = "mods/lithostitched.pw.toml"
 hash = "c0611d8448bc043f372a008a435e14aa238ba8fca52fd1d79634424576ea9e12"
-metafile = true
-
-[[files]]
-file = "mods/living-wind.pw.toml"
-hash = "5ab5c54069251cac371dc6851a4606a944b239c2a372e5f7b1cbca649a8b90c1"
 metafile = true
 
 [[files]]
