@@ -965,6 +965,14 @@ file = "config/herbalbrews-common.toml"
 hash = "2885a870b53534c8f8d3c580973a1fee8a303e7919b482b7ccf946bb6822d6ba"
 
 [[files]]
+file = "config/hoarfrost-client.toml"
+hash = "7e36704370d02fc2a01e3a8e7b20d32467560a0dfafee1a75e34860b80f782de"
+
+[[files]]
+file = "config/hoarfrost-server.toml"
+hash = "4c4b2a6899a88237cc7a3565fce15726f81127dc3925d16c59ea91e1dd956122"
+
+[[files]]
 file = "config/immersive_aircraft.json"
 hash = "126bf93c76ee071685685cf3523ecb60dd7fc648d6eb5fae70ad697681757e48"
 
@@ -1217,12 +1225,24 @@ file = "config/oreminingspeed-common.toml"
 hash = "c8e313ed6bdc0b4dd11025b1e15628e7d54f4ba99a4125f1a17dd763cc6f2b40"
 
 [[files]]
+file = "config/particlerain/config.json"
+hash = "04dafd84ae4771ee93f924f2a766f6e7cad52d79f94c4b9f23d02422a8df7541"
+
+[[files]]
 file = "config/passablefoliage-common.yaml"
 hash = "2ec8f3337ec3f84131a920c7bbfef61ee9650cf2c09f2596082356f3af6ad774"
 
 [[files]]
 file = "config/patchouli-client.toml"
 hash = "d9a6d7cadb6d473cf087602d9866840d2bb7f2c16915267eb3f6fbf68d5d774d"
+
+[[files]]
+file = "config/petrichor-client.toml"
+hash = "69c3387fade413e43b1656fe7bcac10013f8a4b1b13999667c1da417e62f5e30"
+
+[[files]]
+file = "config/petrichor-common.toml"
+hash = "cea8ee823716f7507639e252cbd150b3af49263b754ef5cb5167542be817cf7d"
 
 [[files]]
 file = "config/physicsmod/physics_animations_client_config.json"

@@ -76,7 +76,7 @@ Run from the repo root:
 
 ```sh
 python3 tools/pack_tool.py add <slug> <version-id> [both|client|server]   # add or update a Modrinth mod
-rm pack/mods/<mod>.pw.toml                                                 # remove a mod
+rm pack/mods/<mod>.pw.toml                                                 # remove a mod (leave its config files, see below)
 # editing a config: just edit the file under pack/config/
 python3 tools/pack_tool.py refresh       # ALWAYS run before committing: rebuilds index.toml hashes
 ```
@@ -89,6 +89,7 @@ Rules that keep players safe:
 - **Never push without `python3 tools/pack_tool.py refresh`.** A stale `index.toml` makes unsup fail the update.
 - **Be careful with `config/relauncher/config.cfg`, `relauncher.pw.toml` and `celeste-early-fixes-*.jar`.** They run *before* unsup. If a change there stops the restart, unsup never runs, so it can't download the fix. Test those on your own instance first.
 - Mark mods that must not be on players' PCs with `side = "server"` in their `.pw.toml`, and client-only mods with `side = "client"`.
+- **When you remove a mod, leave its config files in `pack/config/`.** Many mods rewrite their config while the game runs. If the pack then deletes the file, unsup sees a file "the player changed" and stops the launch to ask about it. A leftover config without its mod does nothing.
 
 ### celeste-early-fixes
 
