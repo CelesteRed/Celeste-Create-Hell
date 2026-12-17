@@ -27,7 +27,7 @@ You need the [Modrinth App](https://modrinth.com/app).
 
 **Tips**
 - Give Minecraft at least **8 GB** of memory: instance **Settings → Java and memory**. Less than 6 GB causes low FPS and stutter, and the game shows a reminder at launch.
-- **Low FPS in rain or snow?** The weather mods (Hoarfrost, Petrichor, Living Wind) have a `quality` setting in `config/hoarfrost-client.toml` and `config/petrichor-client.toml`. The pack ships them at **MEDIUM**; **LOW** is faster.
+- **Low FPS?** Since 8.6.0 the pack has no weather or particle mods, so rain, snow and storms look like vanilla. Setting **Video Settings → Particles** to *Decreased* or *Minimal* helps more.
 - The first launch downloads the latest files and can take a few minutes. A small Celeste Create Hell window shows the progress.
 - After that, the pack **updates itself every time you launch**. You never need to reinstall to get updates.
 - Your own extra mods, worlds and settings are never touched by updates.
@@ -135,6 +135,6 @@ The live server runs on wings1 (Pterodactyl server `235d0353`). Its "hellish" ba
 
 ### Notes
 
-- Every mod, resource pack, shader and datapack in `pack/` is downloaded from Modrinth. The exceptions are `celeste-early-fixes` (our own jar) and a few MIT-licensed mods that are not on Modrinth (Hoarfrost, Petrichor, Lumen Rigs, Neon Glowsticks and Living Wind from GitHub; Sable Trees from CurseForge). Those are bundled in the full `.mrpack` and left out of the Modrinth one; unsup downloads them on first launch. The only other bundled files are configs, the emotes in `emotes/`, and the shader settings `.txt` files.
+- Every mod, resource pack, shader and datapack in `pack/` is downloaded from Modrinth. The exceptions are `celeste-early-fixes` (our own jar) and a few MIT-licensed mods that are not on Modrinth (Lumen Rigs, Neon Glowsticks and Living Wind from GitHub; Sable Trees from CurseForge). Those are bundled in the full `.mrpack` and left out of the Modrinth one; unsup downloads them on first launch. The only other bundled files are configs, the emotes in `emotes/`, and the shader settings `.txt` files.
 - `datapacks/` holds two world datapacks (Higher Heights, No More Template Crafting). `moonlight-global-datapacks/` holds No Void Structures, which Moonlight loads into every world. It replaces the "mod" version of No Void Structures, which only existed because the Modrinth App wraps datapacks as mods.
 - Server-only mods that aren't on Modrinth (Duplicationless and Fluidium from CurseForge, plus Starsoul's own server mods) aren't in the pack. Add them to the server by hand.

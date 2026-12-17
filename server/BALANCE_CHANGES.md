@@ -612,3 +612,25 @@ Improved Mobs 1.16.1 (with TenshiLib 2.4.0) gives every player their own difficu
 - **Everything else is off:** block breaking, chest stealing, neutral mobs turning hostile, mobs summoning mounts, mobs using items or climbing ladders, extra armor and weapons on mobs.
 - **Players see their difficulty** in the bottom-right corner (Xaero's minimap is top-left). Admins can check or change it with `/improvedmobs difficulty player <name> set|add <value>`.
 - **Startup fix:** Improved Mobs sorts mobs into hostile and non-hostile while data loads, and at server startup that fails for every mob, so the non-hostile list would be empty and animals would scale too. `celeste-server-fixes` 1.8.1 runs one data reload right after startup (the same as `/reload`, about 10 seconds) when that list is empty, which builds it correctly.
+
+## 28. Pack 8.6.0: weather and particle mods removed for FPS
+
+Players had low FPS, worst in storms. The last client profile (spark, 10 minutes on the render thread, 13 December, before 8.5.1 lowered the weather quality) put these mods at about 38% of the render thread. Most of that was the client tick, not drawing.
+
+| Mod | Render thread | What it did | Now |
+|---|---|---|---|
+| Hoarfrost: Snow & Blizzards 1.4.0 | 14.3% (its snow-cover scan alone 12.3%, even with no snow falling) | simulated snowflakes, snow cover, blizzards, snowdrifts | **removed** (client + server) |
+| Petrichor: Rain & Storms 1.7.0 | 9.3% | rain simulation, splashes, puddles, mist, drips, custom lightning | **removed** (client + server) |
+| Living Wind 1.3.2 | 5.5% | wind particles, wind streaks, blowing leaves; wind for Create windmills | **kept**, particles off |
+| Subtle Effects 1.15.3 | 3.5% | fireflies, sparks, dust clouds and other ambient particles | **removed** (client + server) |
+| ATMOSPHERICS 2.6.5 | 2.9% | per-biome fog and sky, mist and desert dust particles | **removed** |
+| Particle Rain 4.0.4 | 1.0% | rain, snow, dust and fog particles | **removed** |
+| Particle Effects 1.7.0 | 0.6% | textured potion-effect particles | **removed** |
+| Explosive Enhancement 1.2.0 | (no explosions while profiling) | bigger explosion particles | **removed** |
+
+- **Living Wind stays** because it has placeable blocks (wind vane, windmill, redstone variants; removing the mod would delete them from the world) and it drives Create windmill speed (`createWindmills` in `livingwind-common.toml`). `config/livingwind-client.toml` turns off its `ambientParticles`, `windStreaks` and `windLeaves`. It already stopped pushing existing particles in 8.5.1. Wind sounds stay.
+- **Rain, snow and lightning are vanilla again.** Storms no longer bring Petrichor's extra lightning (4 strikes a minute within 48 blocks), and Hoarfrost's blizzard weights and snowdrifts are gone. Snow layers that drifts already built stay in the world.
+- **Snow is still dangerous.** The freezing rule (§18) is in Celeste Server Fixes and only uses vanilla weather, so it doesn't change: falling snow freezes you under open sky without shelter or full wool armor, and thunderstorms in snowy land freeze twice as fast.
+- None of the removed mods add blocks, items or entities, so worlds load without missing-registry warnings.
+- **Players' installs:** unsup deletes the jars it installed. celeste-early-fixes 1.0.13 deletes the ones that came from an `.mrpack` import (filename prefixes `hoarfrost-`, `petrichor-`, `particlerain-`, `atmospherics-`, `subtleeffects-`, `explosiveenhancement-`, `particleeffects-`) before mods load, so this happens on the first launch after the update.
+- **Server:** the Hoarfrost, Petrichor and Subtle Effects jars and their configs are backed up in `/root/removed-mods/` on wings1. The other removed mods were client-only.

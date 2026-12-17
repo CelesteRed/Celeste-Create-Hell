@@ -965,14 +965,6 @@ file = "config/herbalbrews-common.toml"
 hash = "2885a870b53534c8f8d3c580973a1fee8a303e7919b482b7ccf946bb6822d6ba"
 
 [[files]]
-file = "config/hoarfrost-client.toml"
-hash = "7e36704370d02fc2a01e3a8e7b20d32467560a0dfafee1a75e34860b80f782de"
-
-[[files]]
-file = "config/hoarfrost-server.toml"
-hash = "4c4b2a6899a88237cc7a3565fce15726f81127dc3925d16c59ea91e1dd956122"
-
-[[files]]
 file = "config/immersive_aircraft.json"
 hash = "126bf93c76ee071685685cf3523ecb60dd7fc648d6eb5fae70ad697681757e48"
 
@@ -1130,7 +1122,7 @@ hash = "d8a63933ec4757186a594debea59dd35724a0a895fe601b324f96217c28312df"
 
 [[files]]
 file = "config/livingwind-client.toml"
-hash = "4c0970c67afa6ad6c59b0bb3aaff154dcd2b613c0ee10a938a32ca5a125ccb57"
+hash = "8d0cda63f528547692c74372d7e32c9c141c90211692d5c999b344e76a5bd7d5"
 
 [[files]]
 file = "config/logbegone.json"
@@ -1225,24 +1217,12 @@ file = "config/oreminingspeed-common.toml"
 hash = "c8e313ed6bdc0b4dd11025b1e15628e7d54f4ba99a4125f1a17dd763cc6f2b40"
 
 [[files]]
-file = "config/particlerain/config.json"
-hash = "04dafd84ae4771ee93f924f2a766f6e7cad52d79f94c4b9f23d02422a8df7541"
-
-[[files]]
 file = "config/passablefoliage-common.yaml"
 hash = "2ec8f3337ec3f84131a920c7bbfef61ee9650cf2c09f2596082356f3af6ad774"
 
 [[files]]
 file = "config/patchouli-client.toml"
 hash = "d9a6d7cadb6d473cf087602d9866840d2bb7f2c16915267eb3f6fbf68d5d774d"
-
-[[files]]
-file = "config/petrichor-client.toml"
-hash = "69c3387fade413e43b1656fe7bcac10013f8a4b1b13999667c1da417e62f5e30"
-
-[[files]]
-file = "config/petrichor-common.toml"
-hash = "cea8ee823716f7507639e252cbd150b3af49263b754ef5cb5167542be817cf7d"
 
 [[files]]
 file = "config/physicsmod/physics_animations_client_config.json"
@@ -1822,11 +1802,6 @@ hash = "3bd17a25e5724787b7e2c4200bc004592494a4ab959a5f1c4cb8cb4d6b844a3f"
 metafile = true
 
 [[files]]
-file = "mods/atmospherics.pw.toml"
-hash = "f12b246fef3275920f5fb335c3c592ac9406f6ee7c3ab2b38f430dafadd461f5"
-metafile = true
-
-[[files]]
 file = "mods/axiom.pw.toml"
 hash = "97fcda99a93799281fe5fe2a11f9fd43945983d87de2790d1537a2b4db017b3d"
 metafile = true
@@ -1912,8 +1887,8 @@ hash = "bf29c048059a9d0b6ff0c4fd3bf6995ffc9637239fa428571a09cbe30cb2237a"
 metafile = true
 
 [[files]]
-file = "mods/celeste-early-fixes-1.0.12.jar"
-hash = "38985b7b3359353d541871535fce6592bc30859f30b98c916c336f2482e511bf"
+file = "mods/celeste-early-fixes-1.0.13.jar"
+hash = "a76063541104221ca0abef901efe35e5e9e80f7fe6875d4af27e36aa81b7ca83"
 
 [[files]]
 file = "mods/cgs.pw.toml"
@@ -2416,11 +2391,6 @@ hash = "e0ad7cb6cf33d7958b7c9b7af321807190adf45ada89d65892fe2d437fe3024d"
 metafile = true
 
 [[files]]
-file = "mods/explosive-enhancement-forge.pw.toml"
-hash = "e2ac64c1fe834e9ea0a9094e5baf15a69be32cb219b8feea00803b5b2b8c50ef"
-metafile = true
-
-[[files]]
 file = "mods/extra-gauges.pw.toml"
 hash = "4c05f6744be64d47634fbd906b1502ec6ba7ce9becf473cc8db882922716b620"
 metafile = true
@@ -2584,10 +2554,6 @@ metafile = true
 file = "mods/higher-snow-lines.pw.toml"
 hash = "eaf5341529f7b09f496b90b5c2593617a97f074f8b60702d89a75214fee8ea77"
 metafile = true
-
-[[files]]
-file = "mods/hoarfrost-neoforge-1.21.1-1.4.0.jar"
-hash = "ded00df7a531451339fea6c9e5098a51da1ecefc2312a64231e84a5b68f4a674"
 
 [[files]]
 file = "mods/horses-can-float.pw.toml"
@@ -3038,16 +3004,6 @@ hash = "7333c29c224d843384e26b2c7d9af1d31dada870d776fb1ad8f3d8c3040b313d"
 metafile = true
 
 [[files]]
-file = "mods/particle-effects.pw.toml"
-hash = "f0f705a89c898c2ce838675a33997c6c61fd69c152437518161266bb01e4b2c5"
-metafile = true
-
-[[files]]
-file = "mods/particle-rain.pw.toml"
-hash = "2c96e01b4d0914dc9960ea36ac38e0c8f530299f3bbaf00e95ab766939d2a11c"
-metafile = true
-
-[[files]]
 file = "mods/passable-foliage.pw.toml"
 hash = "4f1af076df8b7f898ca1a6e629d6e1c03dfff644105618b127043831f7776ef7"
 metafile = true
@@ -3066,10 +3022,6 @@ metafile = true
 file = "mods/pet-cemetery.pw.toml"
 hash = "f54003416e887882952b9a07e339829362c2c597ccd2d651c0a03d2120fb8a3a"
 metafile = true
-
-[[files]]
-file = "mods/petrichor-neoforge-1.21.1-1.7.0.jar"
-hash = "5014584f3ddeac0a5976489933b476cf671923bb124d6d6ffc21686c1e42661f"
 
 [[files]]
 file = "mods/pick-up-notifier.pw.toml"
@@ -3328,11 +3280,6 @@ metafile = true
 [[files]]
 file = "mods/strut-your-stuff.pw.toml"
 hash = "aa89e067824ca42d818a81a6d02ce5296ce662d834c35dd2ff0d81189d3bc3f9"
-metafile = true
-
-[[files]]
-file = "mods/subtle-effects.pw.toml"
-hash = "abea1aaa824128a43a6c6769e0e006e1fad8ac3b2073a5490f932d9cabe36178"
 metafile = true
 
 [[files]]

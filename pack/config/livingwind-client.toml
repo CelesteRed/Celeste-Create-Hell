@@ -22,7 +22,7 @@
 #Tiny world particles emitted by exposed blocks when wind is present.
 [ambientParticles]
 	#Enable ambient wind particles emitted by nearby blocks.
-	enabled = true
+	enabled = false
 	#Random nearby block samples per client tick. The system deliberately avoids cubic area scans.
 	# Default: 8
 	# Range: 0 ~ 32
@@ -69,7 +69,7 @@
 #Subtle Breath-of-the-Wild-inspired visual wind lines; fully client-side.
 [windStreaks]
 	#Draw soft, slightly curved wind streaks without any entities or trail particles.
-	enabled = true
+	enabled = false
 	#Wind streak spawn density. 0 disables spawns without disabling other wind effects.
 	# Default: 1.0
 	# Range: 0.0 ~ 4.0
@@ -86,7 +86,7 @@
 #Canopy-born, visibly tumbling native Minecraft leaf particles.
 [windLeaves]
 	#Generate native, tumbling leaves/petals/grass blades from exposed foliage and plants, independently of the tiny ambient particles.
-	enabled = true
+	enabled = false
 	#Amount of windblown foliage and grass blades near trees, flowers and meadows; scales with wind strength and Minecraft particle settings.
 	# Default: 1.0
 	# Range: 0.0 ~ 4.0

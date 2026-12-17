@@ -18,6 +18,9 @@ final class RemovedMods {
             "emotecraft-", "emotetweaks-", "figura-", "cosmetica-",
             "zfastnoise", "fastnoise", "draggable_lists-", "embeddium-", "oculus-",
             "zombieawareness-",
+            // 8.6.0: weather and particle mods removed for FPS
+            "hoarfrost-", "petrichor-", "particlerain-", "atmospherics-", "subtleeffects-",
+            "explosiveenhancement-", "particleeffects-",
     };
 
     private RemovedMods() {}
