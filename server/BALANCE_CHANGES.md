@@ -668,3 +668,9 @@ That's a separate system from Entity Wind (`[aeronautics]`, on since 8.2.0; the 
 
 ### Client (`config/livingwind-client.toml`)
 The 1.5.1 file keeps the 8.6.0 FPS settings: no ambient wind particles, wind streaks or blowing leaves, and no pushing of existing particles. Two new particle features are also off: seasonal particles and seasonal blowing snow. Wind sounds stay.
+
+## 30. Pack 8.7.0: Cosmiq 0.6.0
+
+- **Cosmiq 0.6.0** (`cosmiq-0.6.0-1.21.1-neoforge.jar`, Modrinth `Z8flCJAP`, version `3G3PlvtU`): cosmetics, emotes, outfits, friends and social features. Client only (`side = "client"`); the server doesn't get it.
+- Its network channels are optional, so players with it can still join a server without it, and the server needs no changes.
+- It's downloaded from Modrinth's CDN like every other Modrinth mod, so it's in both `.mrpack`s as a download, not bundled.
