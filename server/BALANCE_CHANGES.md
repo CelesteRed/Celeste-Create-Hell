@@ -641,9 +641,11 @@ Players had low FPS, worst in storms. The last client profile (spark, 10 minutes
 Living Wind 1.3.2 had no entity wind. **Living Wind 1.5.1** (CurseForge, 15 December 2026) adds it, plus balloons, kites, flags, pinwheels, an anemometer and a wind compass. The old blocks (wind vanes, windmills) are unchanged, so placed ones stay. The mod is all rights reserved now, so 8.6.5 downloaded it from CurseForge's CDN (`mods/living-wind.pw.toml`). The owner has since said it's fine to include in modpacks, so from **8.6.6** the jar itself is in `pack/mods/` (same file, same hash): players get it from this repo and the full `.mrpack` bundles it. celeste-early-fixes 1.0.14 deletes leftover 1.3.x jars (filename prefix `livingwind-neoforge-1.21.1-v1.3`), because two copies would stop the game from loading.
 
 ### Entity Wind (`config/livingwind-common.toml`, `[entityWind]`)
+**Turned off on 18 December 2026** (`enabled = false`): wind no longer pushes players, mobs or projectiles. The other settings below are kept, so setting `enabled = true` again brings back exactly what 8.6.5 had. The server reloads this file while running and sends the switch to connected players with its regular wind sync, so changing it needs no restart. The file from before this change is backed up at `/root/removed-mods/livingwind-common.toml.pre-entitywind-off` on wings1.
+
 | Setting | Value | What it means |
 |---|---|---|
-| `enabled` | **true** (mod default false) | Master switch |
+| `enabled` | **false** since 18 December (was true in 8.6.5; mod default false) | Master switch |
 | `players` | true | Survival and adventure players. Not creative, spectator, or anyone riding something. |
 | `playerGroundedWindMode` / `mobGroundedWindMode` | PUSH | Standing still, you slowly drift with the wind |
 | `playerGroundedMultiplier` / `mobGroundedMultiplier` | 2.5 | On the ground the push is small: about 0.3 blocks a second in a storm (estimated from the mod's code, with ground friction) |

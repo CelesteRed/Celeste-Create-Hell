@@ -215,7 +215,7 @@
 #Optional physical wind on entities. Disabled by default; changes gameplay when enabled.
 [entityWind]
 	#Master switch: allow Living Wind to influence entity movement. OFF by default.
-	enabled = true
+	enabled = false
 	#Check outdoor exposure for wind-affected entities. Disable to skip per-entity sky checks for better performance, but entities can then be pushed indoors or underground. Does not change particle or sound shelter behavior.
 	checkShelter = true
 	#Extra entity push multiplier during clear weather, applied on top of each entity type's own wind impact settings.
