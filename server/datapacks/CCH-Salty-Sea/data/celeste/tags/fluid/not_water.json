@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "saltysea:salt_water", "required": false },
+    { "id": "saltysea:flowing_salt_water", "required": false }
+  ]
+}

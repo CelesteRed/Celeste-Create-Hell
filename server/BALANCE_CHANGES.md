@@ -676,3 +676,40 @@ The 1.5.1 file keeps the 8.6.0 FPS settings: no ambient wind particles, wind str
 - **Cosmiq 0.6.0** (`cosmiq-0.6.0-1.21.1-neoforge.jar`, Modrinth `Z8flCJAP`, version `3G3PlvtU`): cosmetics, emotes, outfits, friends and social features. Client only (`side = "client"`); the server doesn't get it.
 - Its network channels are optional, so players with it can still join a server without it, and the server needs no changes.
 - It's downloaded from Modrinth's CDN like every other Modrinth mod, so it's in both `.mrpack`s as a download, not bundled.
+
+## 31. Pack 8.8.0: Salty Sea (the sea is salt water)
+
+**Salty Sea 0.1.0** is our own mod (`pack/mods/salty-sea-1.21.1-0.1.0.jar`, MIT, source at [CelesteRed/Salty-Sea](https://github.com/CelesteRed/Salty-Sea)). It isn't on Modrinth yet, so the jar is bundled like `celeste-early-fixes`. It goes on **both** the server and every client: it adds a fluid, blocks and items, so a client without it can't join.
+
+### What players notice
+- **The sea is salt water**, slightly greener than fresh water. Swimming, drowning, boats, Aeronautics ships, fishing and ocean mobs work as in water. Merlings keep all their water powers in it.
+- **It's useless as water:** no water wheels, boilers, fan washing, recipes, farmland, sugar cane, concrete or cauldrons. Bottles, canteens and the Herbal Brews flask can't be filled from it.
+- **All water below Y 0 is salt water**, including water poured or piped down there later.
+- **Fresh water** is in lakes, rivers (the spawn lake is a river biome, so it stays fresh), springs above Y 0, rain cauldrons and ice.
+- **Salt water waterlogs blocks like water:** kelp, seagrass, coral, sea pickles and every waterloggable block (stairs, slabs, fences, modded ones) in the sea hold salt water. A salt water bucket waterlogs a slab with salt water, bucketing it gives salt water back, breaking it leaves salt water. Kelp grows and coral lives in salt water.
+- **Lava + salt water = obsidian**, and the salt water boils away. No cobblestone or stone.
+- **Desalination:** a Create mixer over a heated basin turns 1000 mB salt water into **10 mB fresh water** + 1 salt (superheated is faster, same ratio). The **Evaporation Pan** (5 bricks in a U) makes salt only.
+- **Salt** is a random existing salt item (Create: Food or Expanded Delight salt). **Salt-cured meat/fish** (food + salt in a crafting grid): half the saturation, spoils 3× slower, costs 1 thirst.
+
+### Server
+| File | What |
+|---|---|
+| `mods/salty-sea-1.21.1-0.1.0.jar` | The mod |
+| `world/datapacks/CCH-Salty-Sea/` (copy in `server/datapacks/`) | Adds salt water to `#celeste:not_water` (Celeste Server Fixes then never treats it as water); removes Hybrid Aquatic brine from `#minecraft:water` (it counted as water before, same fix as sugar water in section 9); disables Create Food's `salt_from_mixing_water` and `salt_from_cooking`, which made salt from fresh water |
+| `config/saltysea-common.toml` | Defaults. `freshZones` stays empty: on the island terrain a fresh zone around 0,0 would also keep the ring of sea around the spawn island fresh. |
+
+- **Existing world:** `convertOnLoad = true` salts each chunk's sea, and all its water below Y 0, the moment the chunk is read from disk, before players see it. That runs on C2ME's chunk loading threads, not the main thread, and sends players nothing extra (test copy: about 2 ms per chunk, off-thread). Ponds, moats and farms above Y 0 that aren't connected to the open sea stay fresh.
+  - **Untouched chunks** (players spent under a minute near them, by the chunk's `InhabitedTime`) get exactly the worldgen rule, the same sea as deleting and regenerating the chunk, without regenerating anything. Most of the ocean is like this.
+  - **Visited chunks** get the careful rule, then the salty sea next to them spreads into their shallow coast on the main thread, at most 3 ms a tick (`millisPerTick`).
+  - New chunks come out of worldgen salty and only get a sub-millisecond touch-up.
+- **Whole map at once:** `/saltysea convert 1500 0 0` (op) loads every generated chunk in the radius, which salts it as above. It survives a restart. `/saltysea scan <radius>` counts fresh and salt water and fresh and salt waterlogged blocks; `/saltysea status` shows how much salting was done while loading and on the main thread.
+- **Memory:** salt waterlogging adds a `salty` block state property to the 3,224 blocks that can hold water (259,925 extra block states). Measured on the test server: about 33 MB of heap.
+- **Removing the mod** turns every salt water block into air. Run `/saltysea revert 1500 0 0` first.
+- Before installing on the live server, the world was backed up (see the deploy notes in the commit).
+
+### Tested on the local server (copy of the island world)
+- Converting radius 400: 1,157,950 water blocks turned salty, no fresh water left below Y 0, rivers and the spawn lake still fresh, the sea at sea level salt everywhere except tiny walled-off pools.
+- New chunks generate with salt-water oceans.
+- Lava next to salt water → obsidian and air; fresh water with 3 salt neighbours turned salty; water poured at Y −19 turned salty.
+- Client: joins with the mod, underwater fog and colour like water, humans drown and Merlings breathe in salt water, an empty bucket fills with salt water, a glass bottle stays empty, the Evaporation Pan works (Jade shows its rate and tank), cod, squid and tropical fish spawn in salt water.
+- Salt waterlogging: after the update, chunks loaded off disk turned their kelp, seagrass and waterlogged blocks salty (5,908 salt-waterlogged against 116 fresh within 40 blocks of the test platform). Stairs placed into salt water came out salt-waterlogged, kelp placed in the sea held salt water, and draining a block forgot the salt. All 3,224 blocks work when asked about salty states; walls needed a fix and got one.

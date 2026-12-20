@@ -3198,6 +3198,10 @@ file = "mods/sabletrees-neoforge-1.21.1-0.8.2.jar"
 hash = "2669cba17ff0ccd599299f045305b884759ba0024035f317924a6bfe726ddbc2"
 
 [[files]]
+file = "mods/salty-sea-1.21.1-0.1.0.jar"
+hash = "4287b34407cbf06e3bfaf2c6496763ab44108585e31a159f9e5470ac7926e5ed"
+
+[[files]]
 file = "mods/saturn.pw.toml"
 hash = "d7895a491247f7548c63ebabd7520f47d663746f630b0643e097343e05069b13"
 metafile = true
