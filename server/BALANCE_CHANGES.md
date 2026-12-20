@@ -683,6 +683,7 @@ The 1.5.1 file keeps the 8.6.0 FPS settings: no ambient wind particles, wind str
 
 ### What players notice
 - **The sea is salt water**, slightly greener than fresh water. Swimming, drowning, boats, Aeronautics ships, fishing and ocean mobs work as in water. Merlings keep all their water powers in it.
+  - "The sea" is the `#saltysea:salty` biome tag: vanilla and `#c:` oceans, deep oceans and beaches, plus Hybrid Aquatic's reefs, seagrass bed, red meadow and all five trenches (trench, lukewarm, warm, cold and frozen). Hybrid API tags none of the trenches as ocean, so Salty Sea lists them itself (8.8.1). Tide pools stay fresh: they are rock pools on the coast.
 - **It's useless as water:** no water wheels, boilers, fan washing, recipes, farmland, sugar cane, concrete or cauldrons. Bottles, canteens and the Herbal Brews flask can't be filled from it.
 - **All water below Y 0 is salt water**, including water poured or piped down there later.
 - **Fresh water** is in lakes, rivers (the spawn lake is a river biome, so it stays fresh), springs above Y 0, rain cauldrons and ice.
