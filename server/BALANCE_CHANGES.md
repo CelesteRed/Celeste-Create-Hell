@@ -799,3 +799,32 @@ Every new power source was read from the mods' bytecode and compared with CCH's 
 - The PetroPower and reactor numbers come from the jars, not from a running build. The 9x9 reactor's rod count is a search result, not tested. Changing a reactor's blueprint may reset rod timers (untested).
 - Ore generation changes only apply to **newly generated chunks**; ore that already exists stays.
 - Disabled PetroPower generators can still be spawned with commands or creative mode.
+
+## 33. Pack 8.8.6: Merlings have no thirst and mine normally underwater
+
+### Merlings don't get thirsty (Salty Sea, `[merlings] noThirst = true`)
+- With Tough As Nails, a Merling has **no thirst bar** and never needs to drink. Hunger works as normal: it still drains, and health still regenerates on it.
+- Server: Tough As Nails' per-tick thirst update and the exhaustion it adds are skipped for Merlings, and their thirst is held full. Client: the thirst bar isn't drawn, so the air bubbles sit right above the hunger bar. Salt-cured food no longer costs a Merling thirst.
+- Anyone who stops being a Merling (a re-roll, `/origin set`) starts with a **full** thirst bar, even if they were thirsty before. Humans and every other origin are untouched.
+- It needs the new Salty Sea jar on the **server and every client**. A client without it would still show the bar; a server without it would keep draining thirst that the new client can't show.
+- Also fixed in the same jar: Salty Sea read a player's origin from data that Origins doesn't send to clients, so on a client nobody counted as a Merling. It now uses Origins' own `OriginView`, which reads the synced copy on the client.
+
+### Merlings mine at normal speed underwater (`ZZ-CCH-Origins`, server-side datapack)
+- **What was wrong:** a Merling mined exactly as slowly as a Human underwater, in fresh and salt water alike (about 11.5 s against 2.4 s on land for stone with a wooden pickaxe). Vanilla slows mining twice: ÷5 for having your head in water and ÷5 for not touching the ground. Merlings hover in water (`like_water`), so both apply, and Origins' Aqua Affinity only multiplied by 5 once (one `any_of` condition), so it cancelled only one.
+- **Fix:** `origins:merling/aqua_affinity` now has two parts, each cancelling one penalty. `submerged`: ×5 with the head in water and no Aqua Affinity enchantment. `floating`: ×5 in water while off the ground. Salty Sea already counts salt water as `minecraft:water` for both checks, so the sea works the same as fresh water.
+- **Measured** on the local server, stone with a wooden pickaxe, holding attack until the block broke:
+
+| | Land | Fresh water | Salt water |
+|---|---|---|---|
+| Merling, before | 2.3-2.5 s | 11.5 s | 11.5 s |
+| Merling, after | 2.3-2.5 s | 2.5-2.6 s | 2.5-2.6 s |
+| Human (unchanged) | 2.5 s | 11.5 s | 11.5 s |
+
+- Edge cases checked: a Merling wearing an Aqua Affinity helmet is not sped up twice (2.5 s); a Merling crouching on the floor, so on the ground and not hovering, also mines at 2.5 s.
+- Only the datapack changes mining, so players don't need to update for that part.
+
+### Tested on the local server
+- A strong Thirst effect took a Human from thirst 20 to 0 in 9 s. The same effect left a Merling at thirst 20, hydration 2.0 and exhaustion 0 for 12 s.
+- Same spot, same player: a Human shows the droplet row above the hunger bar, a Merling does not.
+- A Merling healed from 12 to 17.5 HP in about 15 s, and food went 15, 12, 9, 7 under the Hunger effect while thirst stayed 20.
+- A Human drained to thirst 7 and switched to Merling was at 20 within 2 s, and stayed 20 after switching back.
