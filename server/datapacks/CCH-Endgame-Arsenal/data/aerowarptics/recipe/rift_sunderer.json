@@ -1,0 +1,35 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "aerowarptics:opened_rift_lens"
+    },
+    "P": {
+      "item": "aerowarptics:rift_pearl"
+    },
+    "X": {
+      "item": "createnuclear:reactor_casing"
+    },
+    "Y": {
+      "item": "createnuclear:yellowcake"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "pattern": [
+    " L ",
+    "PXP",
+    "YMY",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aerowarptics:rift_sunderer"
+  }
+}

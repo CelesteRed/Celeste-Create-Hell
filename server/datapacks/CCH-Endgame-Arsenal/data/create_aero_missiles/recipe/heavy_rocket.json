@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "W": {
+      "item": "create_aero_missiles:missile_warhead"
+    },
+    "C": {
+      "item": "create_aero_missiles:reinforced_alloy_casing"
+    },
+    "P": {
+      "item": "create_aero_missiles:solid_propellant_grain"
+    },
+    "N": {
+      "item": "create_aero_missiles:rocket_nozzle"
+    }
+  },
+  "pattern": [
+    " W ",
+    "CPC",
+    "CPC",
+    " N "
+  ],
+  "result": {
+    "count": 2,
+    "id": "create_aero_missiles:heavy_rocket"
+  }
+}

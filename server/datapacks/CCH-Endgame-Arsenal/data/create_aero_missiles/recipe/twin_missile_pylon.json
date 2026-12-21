@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "create_aero_missiles:reinforced_alloy_casing"
+    },
+    "G": {
+      "item": "createnuclear:graphite_rod"
+    },
+    "P": {
+      "item": "create_aero_missiles:missile_pylon"
+    },
+    "L": {
+      "tag": "c:ingots/lead"
+    },
+    "R": {
+      "item": "create_aero_missiles:radar_seeker_module"
+    }
+  },
+  "pattern": [
+    "C C",
+    "GPG",
+    "LRL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:twin_missile_pylon"
+  }
+}

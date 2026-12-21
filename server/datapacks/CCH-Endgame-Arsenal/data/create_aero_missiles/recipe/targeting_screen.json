@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "R": {
+      "item": "createnuclear:reinforced_glass"
+    },
+    "I": {
+      "item": "powergrid:integrated_circuit"
+    },
+    "M": {
+      "item": "create_aero_missiles:missile_computer"
+    },
+    "T": {
+      "item": "create:electron_tube"
+    }
+  },
+  "pattern": [
+    "BRB",
+    "IMI",
+    "BTB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:targeting_screen"
+  }
+}

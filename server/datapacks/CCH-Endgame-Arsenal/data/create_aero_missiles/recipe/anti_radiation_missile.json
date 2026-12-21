@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "R": {
+      "item": "create_aero_missiles:radar_seeker_module"
+    },
+    "W": {
+      "item": "create_aero_missiles:missile_warhead"
+    },
+    "C": {
+      "item": "create_aero_missiles:missile_computer"
+    },
+    "T": {
+      "item": "create_aero_missiles:missile_thruster"
+    },
+    "G": {
+      "item": "create_aero_missiles:gyroscopic_stabilizer"
+    }
+  },
+  "pattern": [
+    " R ",
+    "WCT",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:anti_radiation_missile"
+  }
+}

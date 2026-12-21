@@ -1,0 +1,28 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "redstone",
+  "key": {
+    "N": {
+      "item": "createbigcannons:nethersteel_ingot"
+    },
+    "C": {
+      "item": "create_aero_missiles:reinforced_alloy_casing"
+    },
+    "P": {
+      "item": "create_aero_missiles:rocket_pod"
+    },
+    "I": {
+      "item": "powergrid:integrated_circuit"
+    }
+  },
+  "pattern": [
+    " N ",
+    "CPC",
+    "NIN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:heavy_rocket_pod"
+  }
+}

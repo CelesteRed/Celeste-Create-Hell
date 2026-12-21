@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "aerowarptics:rift_pearl"
+    },
+    "G": {
+      "item": "create:brass_sheet"
+    },
+    "L": {
+      "item": "aerowarptics:rift_lens"
+    },
+    "C": {
+      "item": "aerowarptics:rift_core"
+    },
+    "T": {
+      "tag": "c:ingots/thorium"
+    }
+  },
+  "pattern": [
+    " P ",
+    "GLG",
+    "TCT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aerowarptics:rift_beacon"
+  }
+}

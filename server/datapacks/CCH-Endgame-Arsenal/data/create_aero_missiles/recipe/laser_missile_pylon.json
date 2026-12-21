@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "create_aero_missiles:reinforced_alloy_casing"
+    },
+    "G": {
+      "item": "createnuclear:graphite_rod"
+    },
+    "P": {
+      "item": "create_aero_missiles:missile_pylon"
+    },
+    "T": {
+      "item": "create:electron_tube"
+    },
+    "I": {
+      "item": "powergrid:integrated_circuit"
+    }
+  },
+  "pattern": [
+    "C C",
+    "GPG",
+    "TIT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:laser_missile_pylon"
+  }
+}

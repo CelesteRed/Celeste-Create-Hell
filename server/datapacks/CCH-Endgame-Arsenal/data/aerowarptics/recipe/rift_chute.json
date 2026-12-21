@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "aerowarptics:rift_casing"
+    },
+    "L": {
+      "item": "aerowarptics:opened_rift_lens"
+    },
+    "R": {
+      "tag": "c:ingots/lead"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "BLB",
+    "RPR"
+  ],
+  "result": {
+    "count": 2,
+    "id": "aerowarptics:rift_chute"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "c:ingots/lead"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "G": {
+      "item": "simulated:gyroscopic_mechanism"
+    }
+  },
+  "pattern": [
+    " L ",
+    "BGB",
+    " L "
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:gyroscopic_stabilizer"
+  }
+}

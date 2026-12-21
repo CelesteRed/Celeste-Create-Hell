@@ -1,0 +1,36 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "equipment",
+  "key": {
+    "G": {
+      "item": "minecraft:lime_stained_glass_pane"
+    },
+    "R": {
+      "item": "createnuclear:reinforced_glass"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "I": {
+      "item": "powergrid:integrated_circuit"
+    },
+    "A": {
+      "item": "create:mechanical_arm"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "pattern": [
+    " GRG ",
+    "GBIBG",
+    "   B ",
+    "   A ",
+    "  SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cbcaeronauticsmissiles:targeting_interface"
+  }
+}

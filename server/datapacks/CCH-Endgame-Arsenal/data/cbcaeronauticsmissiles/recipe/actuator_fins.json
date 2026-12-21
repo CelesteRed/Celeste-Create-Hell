@@ -1,0 +1,30 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "create:iron_sheet"
+    },
+    "G": {
+      "item": "simulated:gyroscopic_mechanism"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "L": {
+      "tag": "c:ingots/lead"
+    }
+  },
+  "pattern": [
+    "  F  ",
+    "  F  ",
+    "FFGFF",
+    "  S  ",
+    "  L  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "cbcaeronauticsmissiles:actuator_fins"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "aerowarptics:folded_warp_crystal"
+    },
+    "A": {
+      "item": "aerowarptics:relic_armillary"
+    },
+    "G": {
+      "item": "aerowarptics:warp_glass"
+    },
+    "S": {
+      "item": "aerowarptics:spatial_stabiliser"
+    },
+    "R": {
+      "item": "aerowarptics:rift_core"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "C": {
+      "item": "aerowarptics:rift_casing"
+    },
+    "L": {
+      "tag": "c:ingots/lead"
+    },
+    "Y": {
+      "item": "createnuclear:enriched_yellowcake"
+    }
+  },
+  "pattern": [
+    " FAF ",
+    "GSRSG",
+    "CCMCC",
+    " LYL "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aerowarptics:rift_ward"
+  }
+}

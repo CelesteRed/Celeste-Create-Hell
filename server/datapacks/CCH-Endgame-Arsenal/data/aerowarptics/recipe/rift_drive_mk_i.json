@@ -1,0 +1,40 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "aerowarptics:rift_casing"
+    },
+    "S": {
+      "item": "aerowarptics:stabiliser_ring"
+    },
+    "X": {
+      "item": "createnuclear:reactor_casing"
+    },
+    "L": {
+      "item": "aerowarptics:rift_lens"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "C": {
+      "item": "aerowarptics:rift_core"
+    },
+    "H": {
+      "item": "create:shaft"
+    },
+    "G": {
+      "item": "createnuclear:graphite_rod"
+    }
+  },
+  "pattern": [
+    "BSXSB",
+    "LPCPH",
+    "BSGSB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aerowarptics:rift_drive_mk_i"
+  }
+}

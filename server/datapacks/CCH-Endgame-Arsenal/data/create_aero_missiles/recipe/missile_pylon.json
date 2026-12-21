@@ -1,0 +1,34 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "create_aero_missiles:reinforced_alloy_casing"
+    },
+    "R": {
+      "item": "create_aero_missiles:radar_seeker_module"
+    },
+    "A": {
+      "item": "create:brass_casing"
+    },
+    "L": {
+      "item": "create:redstone_link"
+    },
+    "N": {
+      "item": "createbigcannons:nethersteel_ingot"
+    },
+    "X": {
+      "item": "createnuclear:reactor_casing"
+    }
+  },
+  "pattern": [
+    "CRC",
+    "ALA",
+    "NXN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:missile_pylon"
+  }
+}

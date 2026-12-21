@@ -1,0 +1,28 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "E": {
+      "item": "create_aero_missiles:shaped_explosive_core"
+    },
+    "C": {
+      "item": "create_aero_missiles:reinforced_alloy_casing"
+    },
+    "P": {
+      "item": "create_aero_missiles:solid_propellant_grain"
+    },
+    "F": {
+      "item": "createbigcannons:impact_fuze"
+    }
+  },
+  "pattern": [
+    " E ",
+    "CPC",
+    " F "
+  ],
+  "result": {
+    "count": 2,
+    "id": "create_aero_missiles:hydra_rocket"
+  }
+}

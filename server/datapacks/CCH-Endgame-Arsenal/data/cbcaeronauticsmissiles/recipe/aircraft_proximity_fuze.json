@@ -1,0 +1,39 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "redstone",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "F": {
+      "item": "createbigcannons:proximity_fuze"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "I": {
+      "item": "powergrid:integrated_circuit"
+    },
+    "R": {
+      "item": "createnuclear:reinforced_glass"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "pattern": [
+    "  A  ",
+    " BFB ",
+    "BEIEB",
+    " BRB ",
+    "  S  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "cbcaeronauticsmissiles:aircraft_proximity_fuze"
+  }
+}

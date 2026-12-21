@@ -1,0 +1,34 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "L": {
+      "item": "aerowarptics:opened_rift_lens"
+    },
+    "C": {
+      "item": "aerowarptics:rift_core"
+    },
+    "R": {
+      "item": "createnuclear:reinforced_glass"
+    },
+    "S": {
+      "item": "create:copper_casing"
+    }
+  },
+  "pattern": [
+    "BAB",
+    "LCL",
+    "RSR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aerowarptics:rift_probe"
+  }
+}

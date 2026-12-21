@@ -1,0 +1,52 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "aerowarptics:rift_drive_mk_iii"
+    },
+    "G": {
+      "item": "aerowarptics:singularity_core"
+    },
+    "S": {
+      "item": "aerowarptics:stabiliser_ring"
+    },
+    "P": {
+      "item": "aerowarptics:pearlescent_warp_crystal"
+    },
+    "T": {
+      "item": "create:railway_casing"
+    },
+    "B": {
+      "item": "aerowarptics:rift_casing"
+    },
+    "H": {
+      "item": "minecraft:echo_shard"
+    },
+    "L": {
+      "item": "aerowarptics:opened_rift_lens"
+    },
+    "N": {
+      "item": "createbigcannons:nethersteel_ingot"
+    },
+    "U": {
+      "item": "createnuclear:uranium_rod"
+    },
+    "X": {
+      "item": "createnuclear:reactor_core"
+    }
+  },
+  "pattern": [
+    "N PSP N",
+    "UPTGTPU",
+    "USHDHSU",
+    "UPBLBPU",
+    "N PSP N",
+    "   X   "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aerowarptics:rift_drive_singularity"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "type": "aerowarptics:collapse",
+  "ingredients": [
+    {
+      "item": "aerowarptics:rift_core"
+    },
+    {
+      "item": "aerowarptics:scar_heart"
+    },
+    {
+      "item": "aerowarptics:pearlescent_warp_crystal"
+    },
+    {
+      "item": "aerowarptics:pearlescent_warp_crystal"
+    },
+    {
+      "item": "aerowarptics:pearlescent_warp_crystal"
+    },
+    {
+      "item": "aerowarptics:pearlescent_warp_crystal"
+    },
+    {
+      "item": "minecraft:end_crystal"
+    },
+    {
+      "item": "minecraft:end_crystal"
+    },
+    {
+      "item": "minecraft:echo_shard"
+    },
+    {
+      "item": "createnuclear:uranium_rod"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 4000,
+      "fluid": "aerowarptics:rift_essence"
+    }
+  ],
+  "results": [
+    {
+      "id": "aerowarptics:singularity_core"
+    }
+  ],
+  "processing_time": 1200,
+  "drive_tier": "singularity"
+}

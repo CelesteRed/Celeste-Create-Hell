@@ -1,0 +1,34 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "create_aero_missiles:reinforced_alloy_casing"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "W": {
+      "item": "minecraft:crafting_table"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "X": {
+      "item": "createnuclear:reactor_casing"
+    }
+  },
+  "pattern": [
+    " BBB ",
+    "CPWPC",
+    "SSXSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:ordnance_table"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "B": {
+      "item": "create:brass_casing"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "G": {
+      "item": "simulated:gyroscopic_mechanism"
+    },
+    "X": {
+      "item": "createnuclear:reactor_casing"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "pattern": [
+    "I   I",
+    "I B I",
+    "IPGPI",
+    "ISXSI",
+    "I   I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cbcaeronauticsmissiles:missile_mount"
+  }
+}

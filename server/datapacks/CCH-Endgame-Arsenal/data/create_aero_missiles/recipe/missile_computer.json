@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "S": {
+      "item": "create_aero_missiles:radar_seeker_module"
+    },
+    "L": {
+      "tag": "c:ingots/lead"
+    },
+    "I": {
+      "item": "powergrid:integrated_circuit"
+    },
+    "G": {
+      "item": "create_aero_missiles:gyroscopic_stabilizer"
+    },
+    "C": {
+      "item": "create_aero_missiles:reinforced_alloy_casing"
+    }
+  },
+  "pattern": [
+    " S ",
+    "LIL",
+    " G ",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:missile_computer"
+  }
+}

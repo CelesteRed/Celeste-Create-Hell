@@ -1,0 +1,13 @@
+name = "Create: AeroWarptics"
+filename = "aerowarptics-1.4.0.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9953/657/aerowarptics-1.4.0.jar"
+hash-format = "sha512"
+hash = "cb21c517c5fc5adcc8ac64a0d9e1407a6232bc0f51187aebc29550eb6a968e0db998564ffb0757a8f41ef18b1b57d053ea807572ee6dafb6c104f599bd99db3d"
+
+[update]
+[update.curseforge]
+file-id = 9953657
+project-id = 1659672

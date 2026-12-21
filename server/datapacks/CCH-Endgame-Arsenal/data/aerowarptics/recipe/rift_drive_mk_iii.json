@@ -1,0 +1,39 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "aerowarptics:rift_drive_mk_ii"
+    },
+    "S": {
+      "item": "aerowarptics:stabiliser_ring"
+    },
+    "L": {
+      "item": "aerowarptics:opened_rift_lens"
+    },
+    "V": {
+      "item": "aerowarptics:folded_warp_crystal"
+    },
+    "B": {
+      "item": "aerowarptics:rift_casing"
+    },
+    "R": {
+      "item": "minecraft:end_crystal"
+    },
+    "U": {
+      "item": "createnuclear:uranium_rod"
+    }
+  },
+  "pattern": [
+    " VUV ",
+    "SBRBS",
+    "VLDLV",
+    "SBRBS",
+    " VUV "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aerowarptics:rift_drive_mk_iii"
+  }
+}

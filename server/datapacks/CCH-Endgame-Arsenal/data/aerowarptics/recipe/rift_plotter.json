@@ -1,0 +1,47 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "aerowarptics:folded_warp_crystal"
+    },
+    "A": {
+      "item": "aerowarptics:relic_armillary"
+    },
+    "O": {
+      "item": "aerowarptics:opened_rift_lens"
+    },
+    "T": {
+      "item": "aerowarptics:astrolabe"
+    },
+    "R": {
+      "item": "aerowarptics:rift_core"
+    },
+    "C": {
+      "item": "aerowarptics:rift_casing"
+    },
+    "U": {
+      "item": "createnuclear:uranium_rod"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "N": {
+      "item": "createbigcannons:nethersteel_ingot"
+    },
+    "Y": {
+      "item": "createnuclear:enriched_yellowcake"
+    }
+  },
+  "pattern": [
+    " FAF ",
+    "OTRTO",
+    "CUMUC",
+    " NYN "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aerowarptics:rift_plotter"
+  }
+}

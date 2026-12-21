@@ -1,0 +1,34 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "create_aero_missiles:reinforced_alloy_casing"
+    },
+    "R": {
+      "item": "createnuclear:reinforced_glass"
+    },
+    "S": {
+      "item": "minecraft:spyglass"
+    },
+    "G": {
+      "item": "create_aero_missiles:gyroscopic_stabilizer"
+    },
+    "I": {
+      "item": "powergrid:integrated_circuit"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "CRC",
+    "SGI",
+    "CPC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:targeting_camera"
+  }
+}

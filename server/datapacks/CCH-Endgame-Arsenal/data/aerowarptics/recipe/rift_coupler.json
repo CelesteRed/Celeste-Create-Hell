@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "powergrid:integrated_circuit"
+    },
+    "B": {
+      "item": "aerowarptics:rift_casing"
+    },
+    "L": {
+      "item": "aerowarptics:opened_rift_lens"
+    },
+    "T": {
+      "tag": "c:ingots/thorium"
+    },
+    "R": {
+      "item": "aerowarptics:stabiliser_ring"
+    }
+  },
+  "pattern": [
+    " I ",
+    "BLB",
+    "TRT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aerowarptics:rift_coupler"
+  }
+}

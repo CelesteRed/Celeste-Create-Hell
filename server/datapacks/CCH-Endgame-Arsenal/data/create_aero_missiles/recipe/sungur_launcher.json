@@ -1,0 +1,37 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "create_aero_missiles:reinforced_alloy_casing"
+    },
+    "S": {
+      "item": "create_aero_missiles:radar_seeker_module"
+    },
+    "N": {
+      "item": "createbigcannons:nethersteel_ingot"
+    },
+    "M": {
+      "item": "create_aero_missiles:missile_computer"
+    },
+    "G": {
+      "item": "simulated:gyroscopic_mechanism"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "X": {
+      "item": "createnuclear:reactor_casing"
+    }
+  },
+  "pattern": [
+    " CSC ",
+    "NMGMN",
+    "CPXPC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:sungur_launcher"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "I": {
+      "item": "powergrid:integrated_circuit"
+    },
+    "C": {
+      "item": "minecraft:compass"
+    },
+    "T": {
+      "item": "create:electron_tube"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "Y": {
+      "item": "createnuclear:enriched_yellowcake"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "pattern": [
+    " B B ",
+    "BICIB",
+    " TPT ",
+    " BYS ",
+    " BSB "
+  ],
+  "result": {
+    "count": 1,
+    "id": "cbcaeronauticsmissiles:guidance_computer"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "Y": {
+      "item": "createnuclear:enriched_yellowcake"
+    },
+    "F": {
+      "item": "aerowarptics:rift_gate_frame"
+    },
+    "L": {
+      "item": "aerowarptics:opened_rift_lens"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "X": {
+      "item": "createnuclear:reactor_casing"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "pattern": [
+    " Y ",
+    "FLF",
+    "PXP",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aerowarptics:rift_gate"
+  }
+}

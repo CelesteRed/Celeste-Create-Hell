@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "R": {
+      "item": "createnuclear:reinforced_glass"
+    },
+    "I": {
+      "item": "powergrid:integrated_circuit"
+    },
+    "T": {
+      "tag": "c:ingots/thorium"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " R ",
+    "ITI",
+    "BPB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:radar_seeker_module"
+  }
+}

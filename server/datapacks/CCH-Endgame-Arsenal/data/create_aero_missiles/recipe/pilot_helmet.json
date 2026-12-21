@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "create_aero_missiles:reinforced_alloy_casing"
+    },
+    "R": {
+      "item": "create_aero_missiles:radar_seeker_module"
+    },
+    "G": {
+      "item": "create:goggles"
+    },
+    "I": {
+      "item": "powergrid:integrated_circuit"
+    },
+    "V": {
+      "item": "createnuclear:reinforced_glass"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "RGR",
+    "IVI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:pilot_helmet"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "create_aero_missiles:reinforced_alloy_casing"
+    },
+    "F": {
+      "item": "createbigcannons:impact_fuze"
+    },
+    "W": {
+      "item": "create_aero_missiles:missile_warhead"
+    },
+    "U": {
+      "item": "createnuclear:uranium_rod"
+    },
+    "N": {
+      "item": "createbigcannons:nethersteel_ingot"
+    }
+  },
+  "pattern": [
+    " CFC ",
+    "CWUWC",
+    " NWN "
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:large_bomb"
+  }
+}

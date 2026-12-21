@@ -3,6 +3,9 @@ package com.celestered.serverfixes;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -21,6 +24,20 @@ public final class ServerFixesConfig {
     public static Map<String, String> evaporatesInto = new LinkedHashMap<>();
     /** Dripstone filling a cauldron uses up the water/lava source above it (water: 1 in 3 drips on average = 1 source per full cauldron). */
     public static boolean dripstoneConsumesSource = true;
+
+    /**
+     * Stress capacity (SU per RPM) ceilings for generator blocks whose mod hardcodes the value where Create's own
+     * config can't reach it. A block's capacity never goes above its entry; it is never raised. Create Nuclear's
+     * reactor output is 64000 per RPM by default (a 5x5 reactor makes 512,000 SU); 1024 gives 8,192 / 32,768 / 131,072 SU
+     * for the 5x5 / 7x7 / 9x9 reactors. Empty map = off.
+     */
+    public static Map<ResourceLocation, Double> stressCapacityCap = new LinkedHashMap<>();
+
+    /** The ceiling for this block's stress capacity per RPM, or null if it has none. */
+    public static Double capacityCap(Block block) {
+        if (stressCapacityCap.isEmpty()) return null;
+        return stressCapacityCap.get(BuiltInRegistries.BLOCK.getKey(block));
+    }
 
     /** New players start on the welcome island (dimension celeste:welcome) and enter the world by jumping off. */
     public static boolean welcomeEnabled = true;
@@ -47,6 +64,7 @@ public final class ServerFixesConfig {
     static {
         evaporatesInto.put("create_connected:fan_splashing_catalyst", "create_connected:empty_fan_catalyst");
         evaporatesInto.put("dndesires:splashing_sail", "create:sail_frame");
+        stressCapacityCap.put(ResourceLocation.parse("createnuclear:reactor_output"), 1024.0);
         load();
     }
 
@@ -86,6 +104,14 @@ public final class ServerFixesConfig {
                 if (o.has("rerollHours")) rerollHours = Math.max(0, o.get("rerollHours").getAsInt());
                 if (o.has("classLayer")) classLayer = o.get("classLayer").getAsString();
                 if (o.has("classRerolls")) classRerolls = Math.max(0, o.get("classRerolls").getAsInt());
+                if (o.has("stressCapacityCap")) {
+                    Map<ResourceLocation, Double> caps = new LinkedHashMap<>();
+                    o.getAsJsonObject("stressCapacityCap").entrySet().forEach(e -> {
+                        ResourceLocation id = ResourceLocation.tryParse(e.getKey());
+                        if (id != null && e.getValue().getAsDouble() >= 0) caps.put(id, e.getValue().getAsDouble());
+                    });
+                    stressCapacityCap = caps;
+                }
                 if (o.has("evaporatesInto")) {
                     Map<String, String> m = new LinkedHashMap<>();
                     o.getAsJsonObject("evaporatesInto").entrySet().forEach(e -> m.put(e.getKey(), e.getValue().getAsString()));
@@ -99,6 +125,10 @@ public final class ServerFixesConfig {
             evaporatesInto.forEach(m::addProperty);
             out.add("evaporatesInto", m);
             out.addProperty("dripstoneConsumesSource", dripstoneConsumesSource);
+            out.addProperty("_comment_power", "stressCapacityCap: block id -> the most stress capacity (SU per RPM) that block may provide. Only lowers; use it for generators whose mod hardcodes the number. createnuclear:reactor_output is 64000 by default; 1024 makes the 5x5/7x7/9x9 reactors 8192/32768/131072 SU. Remove an entry (or set the map to {}) to turn it off.");
+            JsonObject caps = new JsonObject();
+            stressCapacityCap.forEach((k, v) -> caps.addProperty(k.toString(), v));
+            out.add("stressCapacityCap", caps);
             out.addProperty("_comment_welcome", "welcomeEnabled: new players start on the welcome island (celeste:welcome) and enter the world by jumping off. They join as joinOrigin (no species screen, the class screen still opens), get a random origin from originChoices (never one in originBlacklist) when they land, and within rerollHours of their first join can /reroll origin originRerolls times (never an origin they already rolled) and /reroll class classRerolls times (opens the classLayer picker).");
             out.addProperty("welcomeEnabled", welcomeEnabled);
             JsonObject s = new JsonObject();

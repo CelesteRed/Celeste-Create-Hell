@@ -22,7 +22,8 @@
     "HandsOnFailedDishMixin",
     "HandsOnCookServeMixin",
     "PlayerWeatherMixin",
-    "TideVoidseekerMixin"
+    "TideVoidseekerMixin",
+    "StressCapacityCapMixin"
   ],
   "injectors": {
     "defaultRequire": 1

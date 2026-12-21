@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createnuclear:nitrate"
+    },
+    {
+      "item": "createnuclear:nitrate"
+    },
+    {
+      "item": "createnuclear:coal_dust"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "create_aero_missiles:solid_propellant_grain"
+    }
+  ]
+}

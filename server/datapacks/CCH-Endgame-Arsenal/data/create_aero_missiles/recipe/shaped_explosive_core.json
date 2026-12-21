@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "createbigcannons:nitropowder"
+    },
+    {
+      "item": "createbigcannons:nitropowder"
+    },
+    {
+      "item": "createnuclear:yellowcake"
+    },
+    {
+      "item": "create:copper_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_aero_missiles:shaped_explosive_core"
+    }
+  ]
+}

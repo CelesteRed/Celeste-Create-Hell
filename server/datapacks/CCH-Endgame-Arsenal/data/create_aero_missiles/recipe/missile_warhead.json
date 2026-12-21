@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "F": {
+      "item": "createbigcannons:proximity_fuze"
+    },
+    "C": {
+      "item": "create_aero_missiles:reinforced_alloy_casing"
+    },
+    "E": {
+      "item": "create_aero_missiles:shaped_explosive_core"
+    },
+    "N": {
+      "item": "createbigcannons:nethersteel_ingot"
+    },
+    "Y": {
+      "item": "createnuclear:enriched_yellowcake"
+    }
+  },
+  "pattern": [
+    " F ",
+    "CEC",
+    "NYN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:missile_warhead"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "create_aero_missiles:reinforced_alloy_casing"
+    },
+    "P": {
+      "item": "create_aero_missiles:solid_propellant_grain"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "N": {
+      "item": "create_aero_missiles:rocket_nozzle"
+    }
+  },
+  "pattern": [
+    " C ",
+    "PMP",
+    "CNC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:missile_thruster"
+  }
+}

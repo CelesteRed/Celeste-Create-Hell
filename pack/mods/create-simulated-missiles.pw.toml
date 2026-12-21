@@ -1,0 +1,13 @@
+name = "Create: Simulated Missiles"
+filename = "cbcaeronauticsmissiles-0.2.1.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/10098/316/cbcaeronauticsmissiles-0.2.1.jar"
+hash-format = "sha512"
+hash = "9c1794c29475f54417252cabbf9181b76c5d9ee7a3319a17d45137743836c9a8be4a02d171dbb9e93c841a5934c883e6bd66ed04e9d34f14c10ac82806835fc0"
+
+[update]
+[update.curseforge]
+file-id = 10098316
+project-id = 1654531

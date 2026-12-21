@@ -1,0 +1,41 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "aerowarptics:rift_drive_mk_i"
+    },
+    "S": {
+      "item": "aerowarptics:stabiliser_ring"
+    },
+    "L": {
+      "item": "aerowarptics:opened_rift_lens"
+    },
+    "B": {
+      "item": "aerowarptics:rift_casing"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "R": {
+      "item": "createnuclear:reactor_casing"
+    },
+    "Y": {
+      "item": "createnuclear:enriched_yellowcake"
+    },
+    "N": {
+      "item": "createbigcannons:nethersteel_ingot"
+    }
+  },
+  "pattern": [
+    " SPS ",
+    "BLDLB",
+    " SPS ",
+    "RYNYR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aerowarptics:rift_drive_mk_ii"
+  }
+}

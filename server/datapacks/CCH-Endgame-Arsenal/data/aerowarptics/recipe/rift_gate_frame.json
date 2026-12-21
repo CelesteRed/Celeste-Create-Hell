@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "L": {
+      "tag": "c:ingots/lead"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "pattern": [
+    "OLO",
+    "BAB",
+    "OLO"
+  ],
+  "result": {
+    "count": 8,
+    "id": "aerowarptics:rift_gate_frame"
+  }
+}

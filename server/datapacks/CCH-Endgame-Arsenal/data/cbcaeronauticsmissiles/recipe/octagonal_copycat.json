@@ -1,0 +1,24 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "Z": {
+      "tag": "c:ingots/zinc"
+    },
+    "L": {
+      "tag": "c:ingots/lead"
+    }
+  },
+  "pattern": [
+    " ZZZ ",
+    "L   L",
+    "Z   Z",
+    "L   L",
+    " ZZZ "
+  ],
+  "result": {
+    "count": 4,
+    "id": "cbcaeronauticsmissiles:octagonal_copycat"
+  }
+}

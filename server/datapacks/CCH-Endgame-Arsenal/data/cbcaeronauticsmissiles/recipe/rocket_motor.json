@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "createbigcannons:nethersteel_ingot"
+    },
+    "B": {
+      "item": "create:brass_casing"
+    },
+    "P": {
+      "item": "createbigcannons:powder_charge"
+    },
+    "F": {
+      "item": "cbcaeronauticsmissiles:actuator_fins"
+    },
+    "G": {
+      "item": "createnuclear:graphite_rod"
+    }
+  },
+  "pattern": [
+    " NNN ",
+    "NBPBN",
+    "NBPBN",
+    " FGF "
+  ],
+  "result": {
+    "count": 1,
+    "id": "cbcaeronauticsmissiles:rocket_motor"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "create_aero_missiles:reinforced_alloy_casing"
+    },
+    "G": {
+      "item": "createnuclear:graphite_rod"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "G G",
+    "CPC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:rocket_pod"
+  }
+}

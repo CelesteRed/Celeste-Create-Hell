@@ -723,3 +723,79 @@ The 1.5.1 file keeps the 8.6.0 FPS settings: no ambient wind particles, wind str
 - **Swimming in salt water stings** (`[swimming]` in `saltysea-common.toml`): air runs out **2× faster** with your head in it, and the salt burns your eyes (**blindness** while submerged) unless you wear a diving helmet (Create, Alex's Caves, Hybrid Aquatic), Deep Seas pressure goggles or a turtle shell (`#saltysea:protects_eyes`). Damage every second is available but **off** (`damagePerSecond = 0`). **Merlings are immune** (`merlingsAffected = false`). Respiration, Water Breathing and conduits still work.
 - Still fresh-water-only on purpose: freezing, sponges, lily pads, bottles, cauldrons, farmland, concrete, Create.
 - Tested on the local server: a Tide bobber floated in the sea, a fish bit and the minigame started; `/fishing test fish` listed only sea fish in salt water and only lake fish in a fresh pool in the same ocean biome; after clearing the area, Hybrid Aquatic, Tide and Alex's Mobs sea creatures respawned within two minutes; a Human lost air about 2× as fast and got blindness, a diving helmet stopped the blindness, a Merling got nothing, `damagePerSecond = 2` hurt and then went back to 0; magma under salt water made a salty bubble column; a salt/fresh pool showed a smooth colour gradient over about three blocks.
+
+## 32. Pack 8.8.5: teams, furniture, missiles, warping, leak fixes
+
+### New mods (client and server unless noted)
+| Mod | Version | From | How it's in the pack |
+|---|---|---|---|
+| FTB Teams + FTB Library | 2101.1.12 / 2101.1.41 | CurseForge (all rights reserved) | `.pw.toml` pointing at CurseForge's CDN, not bundled |
+| MrCrayfish's Furniture Mod: Refurbished + Framework | 1.0.22 / 0.13.11 | CurseForge (MIT / LGPL-2.1) | jars bundled in `pack/mods/` |
+| Vista (cameras, TVs) | 1.21.1-7.0.0 | Modrinth | download |
+| Create Nuclear | 2.0.2 | Modrinth | download |
+| Create: Simulated Missiles | 0.2.1 | CurseForge (all rights reserved) | `.pw.toml` pointing at CurseForge's CDN |
+| Create: Aero Missiles + Create: PetroPower (its required library) | 2.1.0 / 1.0.3 | CurseForge (MIT) | jars bundled |
+| Create Aero Radars | 0.1.1 | Modrinth | download |
+| Create: Ship Glue | 1.9.0 | CurseForge (MIT) | jar bundled |
+| Create: AeroWarptics | 1.4.0 | CurseForge (CC BY-NC-SA 4.0) | `.pw.toml` pointing at CurseForge's CDN |
+| AllTheLeaks (memory leak fixes) | 1.1.16 | CurseForge (MIT) | jar bundled |
+
+- **Removed: Bobby.** It caches extra chunks to disk and RAM past the server's view distance, which costs FPS and memory, and it overlaps with a distant-terrain mod if we add one later.
+- **Dynamic FPS was tried and dropped.** Version 3.11.4 (the 1.21.0 build) put the client into a broken mod state on launch: with it installed, Create's advancement registration failed (`unbound value: create:andesite_alloy`), the client fell back to vanilla resources only and crashed in WATUT's shader load. With it removed, the same client reaches the server. Not in 8.8.5.
+- **Distant terrain:** Voxy is Fabric-only for 1.21.6+ and all rights reserved, so it can't run on this pack. Distant Horizons 3.4.1 has an official 1.21.1 NeoForge build (LGPL-3.0) but hasn't been tested next to Sodium 0.8.13, Iris, Flywheel and Sable, so it isn't in 8.8.5.
+
+- **Create: Radars 0.4.9.4 → 5.1.3.** Both missile mods need Radars 5. Radars 5 rewrote targeting; its author warns that datalink connections from 4.9 can break, so relink monitors and pitch controllers if one stops working.
+- **End-game recipes are a server datapack, not part of the pack download.** `datapacks/CCH-Endgame-Arsenal` makes missiles and AeroWarptics need Create Nuclear items and advanced parts (50 recipe overrides, validated statically and loaded on the test server with no recipe errors). It needs no pack update. See "Power" below for `CCH-Power-Limits`, which must be enabled after it.
+- Vista logs an error with Iris installed (the pack has Iris): its TV and camera feeds can look wrong and cost more FPS, even with shaders off. The Vista author says only Iris can fix it.
+- Sable has compatibility code for an older Vista; with Vista 7 it logs a missing mixin target and skips it. Viewfinders on Sable ships may point wrong.
+
+### Teams and claims
+FTB Teams is now the only team system.
+- **Open Parties and Claims** (`config/openpartiesandclaims-server.toml`): `primaryPartySystem = "ftb_teams"` (was `argonauts_guilds`, which isn't installed, so OPAC fell back to its own parties) and `[serverConfig.parties] enabled = false`. The server had no OPAC parties, so nothing was lost. Claims stay owned by players. FTB team members get full access to each other's claims (`fullAccess = "P"` in the default player config), and FTB allies count as allies. Claims on Xaero's maps show the owner's FTB team name.
+- **Aeronautics Claims** (`config/aeroclaims-server.toml`): `partyProvider = "FTB_TEAMS"` (was `OPAC`). Its OPAC mode only knew OPAC's own parties.
+- **Xaero's Minimap and World Map** find FTB Teams on the server by themselves (`Registered synced player tracker system: ftb_teams` in the log): team members and allies show on both maps. `everyone_tracks_everyone` stays `false`.
+- Both config files are copied in `server/config/`. `pack/config/` keeps its old copies: clients rewrite those files, so changing them would make unsup ask every player about them.
+- Players open teams with `/ftbteams` or the Teams button in the inventory. The Teams key has no default binding.
+
+### Tested on the local server
+- All new mods load on the server and a client joins with them. Furniture, Vista TVs and viewfinders place and render.
+- OPAC registered `ftb_teams` as primary; Aeronautics Claims logged `Using FTB Teams for party permission checks`; the `FTB_TEAMS` value survived a restart.
+- A player who wasn't in the claim owner's team couldn't break a block in the claim; the minimap showed the claim's owner.
+
+### Power: no cheap or infinite energy (audited 2026-12-21)
+Every new power source was read from the mods' bytecode and compared with CCH's levels: steam engine **512 SU**, best diesel engine **4,096 SU**. Most of it was far above that. All numbers below are from the jars; the PetroPower and reactor figures were not run in a full game (see "Limits").
+
+| Source | What it was | What changed |
+|---|---|---|
+| **Create Nuclear reactor output** | **64,000 SU per RPM.** Even a 1 RPM reactor is 64,000 SU; a 5x5 tops out at 512,000 SU, a 9x9 at 8.2 million. Create's config can't reach it (the mod registers the number in code). | **Server Fixes 1.9.0** caps it at **1,024 SU per RPM** (`stressCapacityCap` in `config/celeste_server_fixes.json`): 5x5 = **8,192**, 7x7 = **32,768**, 9x9 = **131,072 SU**. Reactor cost and rod burn are unchanged. |
+| PetroPower **Nuclear Steam Turbine** | 65,536 SU per block | Recipe disabled (and its **Reactor Core** and **Nuclear Fuel Rods**, which only feed it; a core with no turbine just overheats and explodes) |
+| PetroPower **Modular Engine** | 11,520 to 77,760 SU, up to 19x diesel, and more fuel-efficient than diesel | Recipe disabled |
+| PetroPower **Gas Turbine** | 28,672 (LPG) / 40,141 SU (kerosene), one precision mechanism and a blaze burner | Recipe disabled |
+| PetroPower **Jet Kinetic Gearbox** | 20,000 SU per gearbox, no limit on gearboxes per jet | Recipe disabled |
+| PetroPower **RTG** | 2,048 SU forever: **breaking it drops a brand-new plutonium pellet** whatever fuel was left | Recipe disabled, and the pellet's |
+| PetroPower **Stirling Engine** | Up to 512 SU with no fuel from lava, magma, a campfire or an electric heater; heater + Stirling nets +128 SU forever | Recipe disabled |
+| **Uranium** | Create Nuclear crushes **granite** into uranium powder (1 granite = 50% powder), so uranium came from stone. Uranium ore also generated about as often as diamond. | Granite crushing disabled. Ore now averages **1 vein per chunk instead of 4** (new chunks only). |
+| Refurbished Furniture | Kitchen sink, basin, bath and toilet gave free water (breaks the finite-water rule and fed reactor coolant); the freezer turned a water bucket into ice | `dispenseWater = false` on all four; the freezer's water-to-ice recipe is disabled |
+
+**Why 1,024 for the reactor and not 512.** The running cost of a reactor is mostly graphite rods (8 iron + 24 coal per rod, every 3 minutes), not uranium. At 512 SU per RPM a reactor would give less energy than burning that same coal in a steam engine, so nobody would ever build one. At 1,024 a 9x9 costs about 130 coal per 1,000 SU·h against about 88 for a steam engine: still hellish, but a real late-game project. If you want it tighter, change the number in the config and restart; it only ever lowers a value.
+
+**Files**
+- `datapacks/CCH-Power-Limits` (recipes, uranium ore): enable it **after** `CCH-Endgame-Arsenal`. A restart enables new packs on top of the list; otherwise `/datapack enable "file/CCH-Power-Limits" last`.
+- Celeste Server Fixes **1.9.0** (`server-fixes/`): replaces 1.8.1 in `mods/`. The config key is added to `config/celeste_server_fixes.json` on first start.
+- `config/refurbished_furniture.server.toml`: copy into the server's `config/`.
+- `CCH-Endgame-Arsenal` lost its `cch:createpetrochem/uranium_ingot_from_yellowcake` recipe. It was meant to keep PetroPower's uranium chain reachable, but that chain is now disabled, and it would only have opened a granite route into it.
+- Keep AeroWarptics' optional **Classic Recipes** pack (`mod/aerowarptics:datapacks/classic_recipes`) disabled: it restores the old cheap recipes.
+
+**Checked and fine (they only use power):** Create Radars, Create Aero Radars, Create: Aero Missiles, Create: Simulated Missiles, Create: Ship Glue, Create: AeroWarptics (its "creative" drive has no recipe), Refurbished Furniture's electricity generator (no link to Create; `freeGeneratorPower` and `everythingIsPowered` are false), FTB Teams, Vista, AllTheLeaks.
+**Not audited:** Create Crafts & Additions and Power Grid. Both were in the pack before 8.8.5.
+
+**Tested on the local server**
+- All 11 disabled recipes report `Unknown recipe`; a control recipe from each mod still exists. Both datapacks are enabled (Power-Limits last) with 0 recipe errors in the touched namespaces. The Arsenal validator still passes (0 errors, 0 warnings).
+- The cap works through Create's real code path: with a test cap of 10 SU per RPM on the Creative Motor, its network capacity read **160 SU** at 16 RPM instead of 262,144.
+
+**Limits**
+- The **reactor output block itself wasn't driven end to end**: its speed comes from a reactor controller, so a real reactor (about 1,100 casings for a 5x5) wasn't built. The cap was proven on the same Create call the reactor uses, and its bytecode doesn't override it.
+- **Goggles show the uncapped number.** Server Fixes is server-only, so a client's goggle tooltip on a capped generator still multiplies the original capacity (the test showed 262,144 su on a motor whose real network capacity was 160). The stressometer and the actual power are right. Showing the right number needs the same mixin on clients.
+- The PetroPower and reactor numbers come from the jars, not from a running build. The 9x9 reactor's rod count is a search result, not tested. Changing a reactor's blueprint may reset rod timers (untested).
+- Ore generation changes only apply to **newly generated chunks**; ore that already exists stays.
+- Disabled PetroPower generators can still be spawned with commands or creative mode.

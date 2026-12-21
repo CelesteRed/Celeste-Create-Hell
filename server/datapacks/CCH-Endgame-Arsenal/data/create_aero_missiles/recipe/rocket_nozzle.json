@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:sturdy_sheet"
+    },
+    "G": {
+      "item": "createnuclear:graphite_rod"
+    }
+  },
+  "pattern": [
+    "SGS",
+    "S S"
+  ],
+  "result": {
+    "count": 2,
+    "id": "create_aero_missiles:rocket_nozzle"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "D": {
+      "item": "aerowarptics:warp_dust"
+    },
+    "C": {
+      "item": "aerowarptics:rift_casing"
+    },
+    "L": {
+      "tag": "c:ingots/lead"
+    },
+    "X": {
+      "item": "createnuclear:reactor_casing"
+    }
+  },
+  "pattern": [
+    "BDB",
+    "DCD",
+    "LXL"
+  ],
+  "result": {
+    "count": 16,
+    "id": "aerowarptics:drive_extender"
+  }
+}

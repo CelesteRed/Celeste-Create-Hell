@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "F": {
+      "item": "createbigcannons:impact_fuze"
+    },
+    "C": {
+      "item": "create_aero_missiles:reinforced_alloy_casing"
+    },
+    "E": {
+      "item": "create_aero_missiles:shaped_explosive_core"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    },
+    "N": {
+      "item": "createbigcannons:nethersteel_ingot"
+    }
+  },
+  "pattern": [
+    " F ",
+    "CEC",
+    "CTC",
+    "NEN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_aero_missiles:medium_bomb"
+  }
+}
