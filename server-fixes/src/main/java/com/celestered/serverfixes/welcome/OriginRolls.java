@@ -74,7 +74,9 @@ public final class OriginRolls {
      * The target is the player's name: /origin set takes a players-only selector and rejects a UUID.
      */
     static boolean setOrigin(ServerPlayer p, String originId) {
-        return runOrigins(p, "origin set " + p.getScoreboardName() + " " + ServerFixesConfig.originLayer + " " + originId);
+        boolean ok = runOrigins(p, "origin set " + p.getScoreboardName() + " " + ServerFixesConfig.originLayer + " " + originId);
+        if (ok) OceanSpawn.afterOrigin(p, originId);
+        return ok;
     }
 
     /** Opens the class picker (/origin gui on the class layer); the player's pick replaces their class. */
@@ -83,7 +85,7 @@ public final class OriginRolls {
     }
 
     /** The player's current origin on a layer, or "" if none. */
-    private static String current(ServerPlayer p, String layer) {
+    static String current(ServerPlayer p, String layer) {
         try {
             ResourceLocation id = ResourceLocation.tryParse(layer);
             PlayerOriginsImpl origins = PlayerOriginsAttachment.get(p);

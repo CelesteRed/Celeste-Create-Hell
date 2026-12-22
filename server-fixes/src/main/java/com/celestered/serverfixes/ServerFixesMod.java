@@ -1,5 +1,6 @@
 package com.celestered.serverfixes;
 
+import com.celestered.serverfixes.welcome.OceanSpawn;
 import com.celestered.serverfixes.welcome.OriginRolls;
 import com.celestered.serverfixes.welcome.Welcome;
 import net.neoforged.bus.api.IEventBus;
@@ -15,6 +16,7 @@ public final class ServerFixesMod {
         ServerFixesConfig.init();
         NeoForge.EVENT_BUS.register(Welcome.class);
         NeoForge.EVENT_BUS.register(OriginRolls.class);
+        NeoForge.EVENT_BUS.register(OceanSpawn.class);
         NeoForge.EVENT_BUS.register(ImprovedMobsTagFix.class);
     }
 }

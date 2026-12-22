@@ -54,6 +54,11 @@ public final class ServerFixesConfig {
             "origins:feline", "origins:merling", "origins:slimekin"));
     /** Never rolled, even if listed in originChoices (an older config file may still list them). */
     public static List<String> originBlacklist = new ArrayList<>(List.of("origins:shulk", "origins:blazeborn"));
+    /** Origins that suffocate outside water: a roll into one of these (or a respawn without a bed) puts the player in open ocean. */
+    public static boolean oceanSpawnEnabled = true;
+    public static List<String> oceanSpawnOrigins = new ArrayList<>(List.of("origins:merling"));
+    /** How far from the world spawn (blocks) to look for open ocean. */
+    public static int oceanSpawnRadius = 3200;
     /** /reroll uses after the first (free) roll, and how long after the first join they can be used. */
     public static int originRerolls = 3;
     public static int rerollHours = 72;
@@ -100,6 +105,13 @@ public final class ServerFixesConfig {
                     originBlacklist = l;
                 }
                 originChoices.removeAll(originBlacklist);
+                if (o.has("oceanSpawnEnabled")) oceanSpawnEnabled = o.get("oceanSpawnEnabled").getAsBoolean();
+                if (o.has("oceanSpawnOrigins")) {
+                    List<String> l = new ArrayList<>();
+                    o.getAsJsonArray("oceanSpawnOrigins").forEach(e -> l.add(e.getAsString()));
+                    oceanSpawnOrigins = l;
+                }
+                if (o.has("oceanSpawnRadius")) oceanSpawnRadius = Math.max(64, o.get("oceanSpawnRadius").getAsInt());
                 if (o.has("originRerolls")) originRerolls = Math.max(0, o.get("originRerolls").getAsInt());
                 if (o.has("rerollHours")) rerollHours = Math.max(0, o.get("rerollHours").getAsInt());
                 if (o.has("classLayer")) classLayer = o.get("classLayer").getAsString();
@@ -143,6 +155,12 @@ public final class ServerFixesConfig {
             com.google.gson.JsonArray bl = new com.google.gson.JsonArray();
             originBlacklist.forEach(bl::add);
             out.add("originBlacklist", bl);
+            out.addProperty("_comment_ocean", "oceanSpawnEnabled: origins in oceanSpawnOrigins (Merlings suffocate on land) are moved to the nearest open, 3+ block deep ocean within oceanSpawnRadius blocks of the world spawn when a roll gives them that origin, and when they respawn without a bed or respawn anchor. Nothing happens if they're already swimming or no ocean is found.");
+            out.addProperty("oceanSpawnEnabled", oceanSpawnEnabled);
+            com.google.gson.JsonArray oo = new com.google.gson.JsonArray();
+            oceanSpawnOrigins.forEach(oo::add);
+            out.add("oceanSpawnOrigins", oo);
+            out.addProperty("oceanSpawnRadius", oceanSpawnRadius);
             out.addProperty("originRerolls", originRerolls);
             out.addProperty("rerollHours", rerollHours);
             out.addProperty("classLayer", classLayer);

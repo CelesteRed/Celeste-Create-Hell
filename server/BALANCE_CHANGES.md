@@ -828,3 +828,16 @@ Every new power source was read from the mods' bytecode and compared with CCH's 
 - Same spot, same player: a Human shows the droplet row above the hunger bar, a Merling does not.
 - A Merling healed from 12 to 17.5 HP in about 15 s, and food went 15, 12, 9, 7 under the Hunger effect while thirst stayed 20.
 - A Human drained to thirst 7 and switched to Merling was at 20 within 2 s, and stayed 20 after switching back.
+
+## 34. Merlings start in the ocean (Server Fixes 1.10.0, server-only)
+
+- **What was wrong:** a new player jumps off the welcome island and `land()` puts them on dry land by the world spawn; only then do they roll an origin. A Merling suffocates outside water (`apoli:water_breathing` with `suffocate_outside_water`), so a Merling roll started with the air bar draining on a beach. A Merling who died with no bed respawned on land the same way.
+- **Fix:** Server Fixes moves them to open ocean. After a roll or reroll gives someone an origin in `oceanSpawnOrigins` (default `origins:merling`), and when one of those origins respawns with no bed or respawn anchor, they are teleported to the nearest open, 3+ block deep ocean to the world spawn (scanned outward in 32-block rings out to `oceanSpawnRadius`, default 3200). Nothing happens if they are already swimming or no ocean is found (it logs `no open ocean`). A bed or respawn anchor wins, so a Merling who sets a land bed still respawns there.
+- **Config (`config/celeste_server_fixes.json`):** `oceanSpawnEnabled`, `oceanSpawnOrigins`, `oceanSpawnRadius`. The file gets the new keys on first boot; existing values are kept.
+- **Why not Origins' own `apoli:modify_player_spawn`:** it was tried first. It takes the nearest ocean *biome voxel*, and biomes are 3D in this world, so the nearest hit can be a sealed cave under dry land. It put the test Merling in a 2-block water pocket in solid rock, where they died, and it did the same on respawn. The new code checks the real surface instead: the top of the column must be source water (vanilla or Salty Sea's `c:salt_water`) three blocks deep.
+- **Server only:** players need no update, so this does not change the pack version.
+
+### Tested on the local server
+- Full new-player flow with the roll pool set to Merling: island, jump off, land at the spawn on dry land (111.5, 83, -47.5), roll Merling, moved within 3 s to (275.5, 59.4, -235.5), in salt water over sand with kelp around. Air stayed at 300 and health at 20 for 16+ s.
+- Merling dies with no bed: respawned in the ocean again (307, 61, -236, the nearest spot that wasn't blocked by their grave), air 300 after 8 s.
+- Controls: a Merling with a real bed respawned at the bed on land and was not moved; a Human with no bed respawned at the world spawn and was not moved.
