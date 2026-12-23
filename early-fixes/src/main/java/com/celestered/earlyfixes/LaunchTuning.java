@@ -23,6 +23,12 @@ public final class LaunchTuning implements CommandLineProvider {
 
     private static final Pattern GC_FLAG = Pattern.compile("^-XX:[+](Use\\w*GC|UseShenandoahGC|UseEpsilonGC)$");
     private static final long GIB = 1024L * 1024L * 1024L;
+    /**
+     * ZGC can't use compressed object pointers, so the same game needs about a third more memory. Measured in this pack
+     * with 8 GB: 4.7 GB live and the whole 8 GB taken with ZGC, 3.3 GB live and 5.3 GB taken with G1. It needs 12 GB
+     * (a little less, for launchers that round down) before its shorter pauses are worth that.
+     */
+    private static final long ZGC_MIN_HEAP = 11_500L * 1024 * 1024;
 
     @Override
     public List<String> extraJvmArguments() {
@@ -55,6 +61,10 @@ public final class LaunchTuning implements CommandLineProvider {
         if (mode.equals("off")) return;
 
         List<String> existing = ManagementFactory.getRuntimeMXBean().getInputArguments();
+        // Mods load millions of equal strings; sharing their text saves memory with every collector on Java 18+.
+        if (Runtime.version().feature() >= 18 && existing.stream().noneMatch(a -> a.contains("UseStringDeduplication"))) {
+            args.add("-XX:+UseStringDeduplication");
+        }
         for (String arg : existing) {
             if (GC_FLAG.matcher(arg).matches()) {
                 Log.info("Garbage collector already chosen by the launcher (" + arg + "), leaving it alone");
@@ -66,7 +76,7 @@ public final class LaunchTuning implements CommandLineProvider {
         long heap = Runtime.getRuntime().maxMemory();
         long ram = totalRam();
         int java = Runtime.version().feature();
-        boolean worthIt = threads >= 8 && heap >= 7_500L * 1024 * 1024 && ram >= 15L * GIB;
+        boolean worthIt = threads >= 8 && heap >= ZGC_MIN_HEAP && ram >= 15L * GIB;
 
         if (java < 21) {
             Log.info("Java " + java + " has no Generational ZGC, keeping the default collector");
@@ -79,7 +89,7 @@ public final class LaunchTuning implements CommandLineProvider {
             Log.info("Using Generational ZGC (" + threads + " threads, " + gib(heap) + " heap, " + gib(ram) + " RAM)");
         } else {
             Log.info("Keeping the default collector (" + threads + " threads, " + gib(heap) + " heap, " + gib(ram)
-                + " RAM; ZGC needs 8+ threads, 8 GB heap and 16 GB RAM)");
+                + " RAM; ZGC needs 8+ threads, 12 GB heap and 16 GB RAM)");
         }
     }
 

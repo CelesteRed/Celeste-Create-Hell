@@ -63,7 +63,7 @@ final class Settings {
             w.write("# Changes take effect the next time you launch the game.\n\n");
             w.write("# Garbage collector: auto, on or off.\n");
             w.write("# auto switches to Generational ZGC (less stutter) on machines with 8+ CPU threads,\n");
-            w.write("# 16 GB+ RAM and 8 GB+ given to Minecraft. It never overrides a collector you set yourself.\n");
+            w.write("# 16 GB+ RAM and 12 GB+ given to Minecraft. It never overrides a collector you set yourself.\n");
             w.write("garbageCollector=auto\n\n");
             w.write("# On laptops with both integrated and dedicated graphics, ask Windows to run\n");
             w.write("# Minecraft's Java on the dedicated GPU. Never overrides a choice you made in\n");

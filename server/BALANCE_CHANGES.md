@@ -852,3 +852,32 @@ Every new power source was read from the mods' bytecode and compared with CCH's 
 ### Tested on the local server
 - Same water tank, frozen ocean biome, midnight: a Human reached full freeze after about 60 s and died after about 110 s. A Merling stayed at 20 HP with no freeze build-up for 150 s, 90 s of that at the coldest body temperature.
 - A player who was already a Merling got Blubber from a `/reload`, without choosing the origin again. After `/effect clear` it was back within 7 s.
+
+## 36. Pack 8.8.7: memory use with 8 GB
+
+Players with 8 GB saw memory at 100% right after joining. Most of it was not a leak that grows: the game started too big, and our own launch tweak made it bigger. Same place on the local server, about a minute after joining, 8 GB given:
+
+| Client | Live data after a full GC | Heap taken from the PC |
+|---|---|---|
+| 8.8.6 (Generational ZGC, switched on by Early Fixes) | 4.6 GB | 8.0 GB (all of it) |
+| 8.8.6 with G1 | 3.2 GB | 5.3 GB |
+| **8.8.7** | **2.7 GB** | **4.8 GB** |
+
+- **Celeste Early Fixes 1.0.15:** ZGC now needs 12 GB given to Minecraft (was 8). ZGC can't use compressed object pointers, so the same game needs about a third more memory. Below 12 GB the game keeps Java's default collector (G1), whose pauses averaged about 45-60 ms here, so ZGC is still used where there is room for it. String deduplication is on for everyone it tunes.
+- **Celeste Client Fixes 1.0.0 (new, client-only, `client-fixes/`):** frees data that is only needed while loading. `config/celeste-client-fixes.properties` has a switch for each of the first three.
+  - Athena (bundled in The Bumblezone) kept every parsed block state JSON, 265 MB with ZGC. AllTheLeaks fixes this only below Athena 4.0.6, the version we have.
+  - The finished `ModelBakery` (445 MB with ZGC): 68,524 unbaked models and the bake cache.
+  - 114,000 of 135,000 mod annotation records (Mixin, JetBrains and similar) that no mod looks up.
+  - Create's Schematicannon added its whole deferred block list to the client again on every update (Create issue 10907), which filled the memory during a big print.
+  - WorldEdit's per-state tables, see below. This matters in singleplayer.
+- **WorldEdit, server and singleplayer:** it built a table of neighbouring states for each of the pack's 781,604 block states. Celeste Server Fixes 1.11.0 and Client Fixes look the neighbour up in the map WorldEdit already has. Test server: **4.25 GB to 2.37 GB** live. Set, copy, rotate, paste and undo with block states work as before.
+- **Lithium:** `mixin.world.game_events.dispatch=false` in `config/lithium.properties`, on the server only. Lithium 0.15.4 can keep unloaded chunks forever (Lithium issue 783, confirmed by its developer, no fixed release for 1.21.1). The local test did not show a clear difference with it.
+
+### Checked and not a leak
+- Client: 8 trips to the Nether and back settled at +160 MB and stopped growing; visiting 16 new areas twice grew 7 MB between rounds.
+- Server: C2ME leaves chunks loaded while nothing else happens; they unload once other chunks load, and the count did not grow with new areas.
+
+### Tried and left out
+- ModernFix `clear_mixin_classinfo` (about 200 MB of Mixin data): it fails in this pack, because it force-loads a class that needs ComputerCraft, and then frees nothing.
+- ModernFix `dynamic_resources` could save more, but changes how every model loads. Not tested.
+- Still there: about 690 MB (with ZGC) of opened mod jars and the jars inside them, held by the mod loader.

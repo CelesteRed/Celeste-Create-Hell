@@ -4,10 +4,10 @@ license = "MIT"
 
 [[mods]]
 modId = "celeste_server_fixes"
-version = "1.10.0"
+version = "1.11.0"
 displayName = "Celeste Server Fixes"
 authors = "CelesteRed"
-description = "Server-side rules for Celeste Create Hell: water (sugar water, fan evaporation, dripstone, waterlogged catalysts), class crafting (Cook food stamps, Factory-made food, Amateur potions), the welcome island with random origins and /reroll, and stress capacity ceilings for hardcoded generators (Create Nuclear's reactor)."
+description = "Server-side rules for Celeste Create Hell: water (sugar water, fan evaporation, dripstone, waterlogged catalysts), class crafting (Cook food stamps, Factory-made food, Amateur potions), the welcome island with random origins and /reroll, and stress capacity ceilings for hardcoded generators (Create Nuclear's reactor), and WorldEdit without its 2.5 GB of per-state tables."
 
 [[mixins]]
 config = "celeste_server_fixes.mixins.json"

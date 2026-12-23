@@ -1,0 +1,20 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "celeste_client_fixes"
+version = "1.0.0"
+displayName = "Celeste Client Fixes"
+authors = "CelesteRed"
+description = "Client-side memory fixes for Celeste Create Hell: frees model JSON, the model loading workspace and unused annotation data after loading, and stops Create's Schematicannon from filling the memory while it prints."
+
+[[mixins]]
+config = "celeste_client_fixes.mixins.json"
+
+[[dependencies.celeste_client_fixes]]
+modId = "create"
+type = "required"
+versionRange = "[6.0,)"
+ordering = "NONE"
+side = "BOTH"

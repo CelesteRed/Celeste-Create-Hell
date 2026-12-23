@@ -27,7 +27,7 @@ Celeste Early Fixes runs before Minecraft loads, in packs that use [Relauncher](
 
 **What it does**
 - **Fixes restarts on NVIDIA cards with Sodium.** Sodium replaces the game's command line so the NVIDIA driver doesn't apply its Minecraft profile. Relauncher reads that same command line to restart the game, so the restart would get broken arguments. This puts the real command line back first; the restarted game applies Sodium's workaround again.
-- **Chooses Java settings per PC.** On PCs with 8+ CPU threads, 16 GB+ RAM and 8 GB+ given to Minecraft, it switches to Generational ZGC (less stutter). It never overrides a garbage collector you set yourself.
+- **Chooses Java settings per PC.** On PCs with 8+ CPU threads, 16 GB+ RAM and 12 GB+ given to Minecraft, it switches to Generational ZGC (less stutter); with less, ZGC would use up the memory. It also turns on string deduplication, which saves memory. It never overrides a garbage collector you set yourself.
 - **Uses the dedicated GPU on laptops.** On laptops with both built-in and dedicated graphics, it sets Windows' graphics preference for Minecraft's Java to "High performance". It does this only if you haven't already chosen one in Settings > Display > Graphics.
 - **Warns about memory.** It logs a warning if the memory slider is set too high or too low.
 

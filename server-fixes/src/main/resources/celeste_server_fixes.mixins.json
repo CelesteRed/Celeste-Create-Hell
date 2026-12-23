@@ -23,7 +23,8 @@
     "HandsOnCookServeMixin",
     "PlayerWeatherMixin",
     "TideVoidseekerMixin",
-    "StressCapacityCapMixin"
+    "StressCapacityCapMixin",
+    "WorldEditStateTablesMixin"
   ],
   "injectors": {
     "defaultRequire": 1

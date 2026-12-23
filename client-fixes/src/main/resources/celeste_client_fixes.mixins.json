@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.celestered.clientfixes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SchematicPrinterLeakMixin",
+    "WorldEditStateTablesMixin"
+  ],
+  "client": [
+    "ModelBakeryAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
