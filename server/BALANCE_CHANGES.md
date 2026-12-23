@@ -873,6 +873,12 @@ Players with 8 GB saw memory at 100% right after joining. Most of it was not a l
 - **WorldEdit, server and singleplayer:** it built a table of neighbouring states for each of the pack's 781,604 block states. Celeste Server Fixes 1.11.0 and Client Fixes look the neighbour up in the map WorldEdit already has. Test server: **4.25 GB to 2.37 GB** live. Set, copy, rotate, paste and undo with block states work as before.
 - **Lithium:** `mixin.world.game_events.dispatch=false` in `config/lithium.properties`, on the server only. Lithium 0.15.4 can keep unloaded chunks forever (Lithium issue 783, confirmed by its developer, no fixed release for 1.21.1). The local test did not show a clear difference with it.
 
+### Cosmiq 0.6.1
+- **Cosmiq 0.6.0 to 0.6.1** (`cosmiq-0.6.1-1.21.1-neoforge.jar`, Modrinth version `foXoiZQU`). Still client only, no new dependencies.
+- Tested by letting a test client's own updater take it from 8.8.6 to 8.8.7: it replaced the old Cosmiq and Early Fixes jars, joined the local server, and chat rendered normally.
+- **Known Cosmiq bug, not new:** opening the Wardrobe can crash the game on 1.21.1 (`"minecraft" is null` in `AutoIdleController.screenSample`, called from `WardrobeQuickMenuScreen.added()`). `added()` runs before the game sets the screen's `minecraft` field. 0.6.0 has the same code and the same crash. It needs a fix in Cosmiq.
+- The launch that installs 8.8.7 still runs the old Early Fixes, so ZGC stays on until the next launch.
+
 ### Checked and not a leak
 - Client: 8 trips to the Nether and back settled at +160 MB and stopped growing; visiting 16 new areas twice grew 7 MB between rounds.
 - Server: C2ME leaves chunks loaded while nothing else happens; they unload once other chunks load, and the count did not grow with new areas.
