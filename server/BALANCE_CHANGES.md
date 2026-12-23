@@ -841,3 +841,14 @@ Every new power source was read from the mods' bytecode and compared with CCH's 
 - Full new-player flow with the roll pool set to Merling: island, jump off, land at the spawn on dry land (111.5, 83, -47.5), roll Merling, moved within 3 s to (275.5, 59.4, -235.5), in salt water over sand with kelp around. Air stayed at 300 and health at 20 for 16+ s.
 - Merling dies with no bed: respawned in the ocean again (307, 61, -236, the nearest spot that wasn't blocked by their grave), air 300 after 8 s.
 - Controls: a Merling with a real bed respawned at the bed on land and was not moved; a Human with no bed respawned at the world spawn and was not moved.
+
+## 35. Merlings have Blubber: they never freeze (`ZZ-CCH-Origins`, server-side datapack)
+
+- **What was wrong:** Tough As Nails drops body temperature one level for being wet and another at night, so a Merling living in cold water sat at "Icy" and took freezing damage.
+- **Fix:** new power `cch:merling/blubber`, added to the Merling origin (`data/origins/origins/merling.json`, the seven stock powers are kept). It gives Tough As Nails' own **Ice Resistance** (15 s, refreshed every 5 s, no particles or icon), which resets the freeze counter every tick. That covers freezing damage, the slowdown, the frost overlay and powder snow.
+- Body temperature itself still drops, so the temperature icon can still show blue. Heat is unchanged: a Merling can still overheat.
+- **Server only:** players need no update, so this does not change the pack version.
+
+### Tested on the local server
+- Same water tank, frozen ocean biome, midnight: a Human reached full freeze after about 60 s and died after about 110 s. A Merling stayed at 20 HP with no freeze build-up for 150 s, 90 s of that at the coldest body temperature.
+- A player who was already a Merling got Blubber from a `/reload`, without choosing the origin again. After `/effect clear` it was back within 7 s.
