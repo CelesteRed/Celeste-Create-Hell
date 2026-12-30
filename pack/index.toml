@@ -806,7 +806,7 @@ hash = "f7ab2b424b77733f74500eb6e5ee4d894eade0c36fcca20f50dcb6ae6001fe50"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "31fc52e4a7c88ad988db63985711fbd0d27a1cd174bd69dfcd9ca78a3af952b4"
+hash = "551ebe5ebf3427f2b966ddf54481b0e75162c34b5b1614757e83e514ed96751b"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -927,6 +927,14 @@ hash = "cc59fb1039726fda3ab1eb69b06d9b9aebb7496604ea579cfb735bc5377e7825"
 [[files]]
 file = "config/freelookneoforge-client.toml"
 hash = "e8a3aad571d89f64a65a81a6aced70f8b252ce27c4706a318a928c6743378c4d"
+
+[[files]]
+file = "config/ftbchunks-client.snbt"
+hash = "ba9fc33478b4a4e2a5c9035e2ea4ba24658c68201529445a2ea7a5e9828918b9"
+
+[[files]]
+file = "config/ftbchunks-world.snbt"
+hash = "677cea2412fbb0abec98b77b37008ec6fa0d66b69f9a5c29b69f90856b71a46e"
 
 [[files]]
 file = "config/fzzy_config/keybinds.toml"
@@ -1906,12 +1914,12 @@ hash = "bf29c048059a9d0b6ff0c4fd3bf6995ffc9637239fa428571a09cbe30cb2237a"
 metafile = true
 
 [[files]]
-file = "mods/celeste-client-fixes-1.0.0.jar"
-hash = "de1a93f6898def0c2b50a0cfc407878cd1748a291427c473d7cc200b0145c19b"
+file = "mods/celeste-client-fixes-1.0.1.jar"
+hash = "33cbb798e04134d5af8a29d4b3d596773600e15806be9c5d09c4a99941e68e6a"
 
 [[files]]
-file = "mods/celeste-early-fixes-1.0.15.jar"
-hash = "22e0d0f2da2a58222db68e1d8f5434115ce5fb0ee2db2da4f0a0d2239c570051"
+file = "mods/celeste-early-fixes-1.0.16.jar"
+hash = "5ceb249675add1f384b867191db137e5a03f3c38ced39a35c427ae37b82ea78b"
 
 [[files]]
 file = "mods/cgs.pw.toml"
@@ -2050,7 +2058,7 @@ metafile = true
 
 [[files]]
 file = "mods/cosmiq.pw.toml"
-hash = "5744421187204fc3015337f56236c8ec37126d32b3fd2e8adb1286642069e49e"
+hash = "3ee9f3f1381c4aed68c6cacbeb8bc63aa15eb6b7850c27bb21fbc0a11296f757"
 metafile = true
 
 [[files]]
@@ -2526,8 +2534,13 @@ hash = "6e6a019582b2e0bf333fb9327ff74d8f136356bf8424f5afa91707c6c22df33c"
 metafile = true
 
 [[files]]
-file = "mods/freecam.pw.toml"
-hash = "184c6768f11e0c33c22c104397ad559c5b9337c709d1d05c8e9c93891dcddaee"
+file = "mods/ftb-chunks-claims-for-xaeros-maps.pw.toml"
+hash = "a57ae684ed86425471ee9cdd8c73134567fb3cc3c32789da2318b06d096086c0"
+metafile = true
+
+[[files]]
+file = "mods/ftb-chunks.pw.toml"
+hash = "3852c24bb5201956b0b08eefab71f88d11c461a7f99d8c7742142888e2673bf3"
 metafile = true
 
 [[files]]
@@ -2652,7 +2665,7 @@ metafile = true
 
 [[files]]
 file = "mods/icys-better-horses.pw.toml"
-hash = "d3047b5517cbe741111e185d8f1a6f246abd7d01f5197bb82e5c8fe693af2e0b"
+hash = "4d4e9cd92cb5e4c6cae441f780acb79a74184fd9215e94354ccc2b57384e9a89"
 metafile = true
 
 [[files]]
@@ -3044,11 +3057,6 @@ hash = "bc7a4ab61009d53b80e1888f9040555aecb089452360d48f4623902ed6fed142"
 metafile = true
 
 [[files]]
-file = "mods/open-parties-and-claims.pw.toml"
-hash = "299ed58980f5c02afbaabcc52d5e573e8b8ab0c2c30fd688d6d7e86e7ac6bf6d"
-metafile = true
-
-[[files]]
 file = "mods/opoli.pw.toml"
 hash = "fac3b9e72941c6a4986dc543c0e24b2adb1b29f342c711880bbe737fba6497b1"
 metafile = true
@@ -3247,8 +3255,8 @@ file = "mods/sabletrees-neoforge-1.21.1-0.8.2.jar"
 hash = "2669cba17ff0ccd599299f045305b884759ba0024035f317924a6bfe726ddbc2"
 
 [[files]]
-file = "mods/salty-sea-1.21.1-0.1.0.jar"
-hash = "9329f4aece53a37a7b760b1202ac56236cb3b066e9c1e754cefc34e879f146b3"
+file = "mods/salty-sea-1.21.1-0.1.1.jar"
+hash = "114615d66e1b09d57f66216c76433537111d389304bd8a29802d6e727c3fa0ed"
 
 [[files]]
 file = "mods/saturn.pw.toml"

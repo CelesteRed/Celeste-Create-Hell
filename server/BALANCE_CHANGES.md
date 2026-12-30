@@ -582,7 +582,7 @@ Leaves Be Gone made a felled tree's whole canopy decay within a second, and ever
 - Server config: `config/sabletrees-common.toml` (copy in `server/config/`).
 
 ### Ragdolls end on their own
-`sable_player_ragdoll-server.toml`: `expireAfterSafetyTimeout = true` (200 ticks = 10 seconds). Before, a ragdoll only ended when the player dismounted or died. A creeper knocked luvsylve into a ragdoll 8 seconds after she joined; she didn't know how to get up, couldn't see herself, and drowned. Pressing H still ragdolls you; you get up after 10 seconds at most.
+`sable_player_ragdoll-server.toml`: `expireAfterSafetyTimeout = true` (200 ticks = 10 seconds). Before, a ragdoll only ended when the player dismounted or died. A creeper knocked luvsylve into a ragdoll 8 seconds after she joined; she didn't know how to get up, couldn't see herself, and drowned. Since Server Fixes 1.12.0 this only applies to being knocked down; pressing H keeps you down until you get up (section 37).
 
 ## 25. Tab list in the Hardcore style (December 2026)
 The player list (TAB) now uses the Cosmiq Hardcore server's design, in its red (`#ff5c5c` → `#a30000`). Hardcore's tab is drawn by the TAB plugin on the Velocity proxy; CCH draws it with the **Tab List** mod (`tablist-neoforge-1.21.1-1.5`), config `config/tablist.toml` (copy in `server/config/`).
@@ -750,7 +750,7 @@ The 1.5.1 file keeps the 8.6.0 FPS settings: no ambient wind particles, wind str
 - Sable has compatibility code for an older Vista; with Vista 7 it logs a missing mixin target and skips it. Viewfinders on Sable ships may point wrong.
 
 ### Teams and claims
-FTB Teams is now the only team system.
+FTB Teams is now the only team system. (Chunk claims moved from Open Parties and Claims to FTB Chunks in 8.9.0, see section 38.)
 - **Open Parties and Claims** (`config/openpartiesandclaims-server.toml`): `primaryPartySystem = "ftb_teams"` (was `argonauts_guilds`, which isn't installed, so OPAC fell back to its own parties) and `[serverConfig.parties] enabled = false`. The server had no OPAC parties, so nothing was lost. Claims stay owned by players. FTB team members get full access to each other's claims (`fullAccess = "P"` in the default player config), and FTB allies count as allies. Claims on Xaero's maps show the owner's FTB team name.
 - **Aeronautics Claims** (`config/aeroclaims-server.toml`): `partyProvider = "FTB_TEAMS"` (was `OPAC`). Its OPAC mode only knew OPAC's own parties.
 - **Xaero's Minimap and World Map** find FTB Teams on the server by themselves (`Registered synced player tracker system: ftb_teams` in the log): team members and allies show on both maps. `everyone_tracks_everyone` stays `false`.
@@ -887,3 +887,122 @@ Players with 8 GB saw memory at 100% right after joining. Most of it was not a l
 - ModernFix `clear_mixin_classinfo` (about 200 MB of Mixin data): it fails in this pack, because it force-loads a class that needs ComputerCraft, and then frees nothing.
 - ModernFix `dynamic_resources` could save more, but changes how every model loads. Not tested.
 - Still there: about 690 MB (with ZGC) of opened mod jars and the jars inside them, held by the mod loader.
+
+## 37. Crash and building fixes, no hammered sheets, ragdoll key stays down (Server Fixes 1.12.0, server-only)
+
+### Server crash on Alex's Caves sulfur buds
+- **What was wrong:** `Cannot get property waterlogged ... in Block{alexscaves:sulfur_bud_large}` stopped Survival on Nov 24, Nov 25 (twice) and Dec 29. Sulfur buds and uranium rods keep their water or acid in their own `liquid_logged` property, and Alex's Caves' code for taking it out still has the 1.20 method signature. In 1.21 nothing calls it, so vanilla's version ran and threw. Flowing Fluids hit it when it levelled a full bud with shallower water next to it. A dispenser with a bucket did the same.
+- **Why 1.2.1 didn't stop it:** that guard only covered one of the two places where Flowing Fluids takes water out of a block. It also left the water in the bud. It is removed.
+- **Fix:** Server Fixes 1.12.0 sends the 1.21 call to the block's own code (`AlexsCavesLiquidPickupMixin`), so the water or acid comes out properly.
+- **Tested on the local server:** sulfur buds of every size, the cluster and the uranium rod, with fresh water, salt water and acid. Flowing Fluids lowering the level, a bucket or pump, and a dispenser all crashed on 1.11.0 and drain the block with the fix. Of 3,530 blocks that can hold liquid, no other block has this problem.
+- **Not covered:** the mod is server-only. By the code, a player who uses a bucket on a wet sulfur bud can still crash their own game (not tested).
+
+### Planks turning into pressure plates (`config/createfood-server.toml`)
+- **What was wrong:** Create: Food 3.1.0's "display interactions" combine the held item with the clicked block using any 2x1 crafting recipe, whether or not the block is food. Planks on planks became a pressure plate, stone on stone a stone pressure plate. 147 blocks have such a recipe with themselves (wool to carpet, slabs to full blocks).
+- **Fix:** `enable_display_interactions = false` on Survival and Creative. This also turns off adding ingredients to placed food, pouring drinks into or out of it, and dipping food in the large bowl.
+- **Tested on the local server:** 56 of 56 plank clicks became plates with it on, 0 of 56 with it off. The running server picked up the edited file without a restart.
+- Singleplayer still has it on: `pack/config/createfood-server.toml` has the mod's older layout, without this setting.
+
+### Sheets only from pressing (`ZZ-CCH-Reforged-Balance`)
+- Create Diesel Generators' hammer could turn ingots into sheets by hand. All six `createdieselgenerators:hammering` recipes are off: iron, copper, gold, brass, zinc and electrum. The hammer can still be crafted; used on an ingot it does nothing and the ingot is kept.
+- All six sheets still have their pressing recipe.
+
+### Ragdoll key stays down
+- **What was wrong:** the 10 second safety timeout from section 24 also ended ragdolls that players started themselves with the key.
+- **Fix:** `RagdollKeyStaysDownMixin` gives ragdolls started with the key the mod's own "never" end rule. They last until Shift, death or leaving the server. Being knocked down still ends after 10 seconds. Switch: `ragdollKeyStaysDown` in `config/celeste_server_fixes.json` (default true, restart to apply).
+- **Tested on the local server with simulated players:** the key held for 1300 ticks (65 s) until Shift was pressed, then ended 1 tick later. With the switch off the key ended at 200 ticks, and a knockdown at 210. Leaving the server while down left no ragdoll behind.
+
+## 38. Pack 8.9.0: FTB Chunks replaces Open Parties and Claims (needs Server Fixes 1.13.0)
+
+- **Teams and claims are one system now.** A claimed chunk belongs to the FTB team of whoever claimed it, so everyone in the team can build there and share the limit. A player without a team has their own one-person team.
+- **Old claims are not carried over** (62 chunks on Survival, 18 on Creative). Their data stays in the world folder unused.
+
+| | Before (OPAC) | Now (FTB Chunks) |
+|---|---|---|
+| Claims | 100 per player | 100 per player, added up for the team |
+| Force-loaded chunks | 1 per player, only while online | 1 per player, added up for the team, only while a member is online |
+| Nether and End | no claims | no claims |
+| Unused claims run out | after 21 days | after 21 days without anyone from the team |
+| Allies | full access | may build and use blocks (each team can change this) |
+
+**Also removed: Freecam** (client only; nothing else needs it). Early Fixes 1.0.16 deletes leftover `open-parties-and-claims-*.jar` and `freecam-*.jar` files at launch, because unsup only deletes files it installed itself.
+
+### For players
+- **M** opens Xaero's map as before. Claims show on it and on the minimap; right-click the map to claim, unclaim or force-load.
+- **'** (apostrophe, the old OPAC menu key) opens FTB's claim manager. The inventory has buttons for the map, the claim manager and teams.
+- FTB's own minimap, death waypoints and in-world waypoints are off, because Xaero's maps already do that. FTB's map, zoom in and zoom out keys have no default (M was taken).
+
+### Settings
+- `config/ftbchunks-world.snbt` on the server (copy in `server/config/`; `pack/config/` has the same for singleplayer). The copies are complete files as the mod writes them, so it doesn't rewrite them.
+- `config/aeroclaims-server.toml`: `claimProvider = "FTB_CHUNKS"` (was `OPAC`). Slots moved to a ship come off the team's limit. `pack/config/` keeps its old copy, so in singleplayer ships can't take claim slots.
+- **Admins:** `/ftbteams server create Spawn`, then `/ftbchunks admin claim_as Spawn#<code> <radius in blocks>` claims an area for the server. Press Tab after `claim_as` for the full name; plain `Spawn` isn't found. `/ftbchunks admin extra_claim_chunks <player> add <number>` raises a player's limit.
+
+### Added protection (`claimGuard` in `config/celeste_server_fixes.json`, default true)
+FTB Chunks itself stops players, explosions and pistons. On its own it let strangers' machines, fire and mobs into claims, which OPAC did not. Server Fixes 1.13.0 adds:
+- Create drills, saws, harvesters, ploughs, rollers, moving contraptions, mechanical arms, open pipes, schematicannons and dispensers may only change a claim from inside a claim of the same team, or when the team made block editing public.
+- Fire, pressure plates, hostile mobs breaking blocks, strangers hurting animals and villagers, and explosions hurting animals, item frames and armor stands.
+- Create's settings screens, toolboxes, wrench menu, super glue and chests on contraptions.
+
+Without FTB Chunks installed it does nothing.
+
+### Tested on local servers
+- About 55 checks with an owner, a team mate and a stranger, each one also run on unclaimed land to prove the setup does something. Open Parties and FTB Chunks with the guard gave the same result, except for two that are better now: a schematicannon outside can't print into a claim, and your own deployer works across your own border.
+- The full pack without Open Parties starts, and claims are protected the same way there.
+- Moving 5 claim slots to a ship takes 5 off the team's limit, and moving them back returns them.
+- Client: claims show on Xaero's minimap and world map, claiming from the world map works, M opens Xaero's map and ' opens the claim manager.
+
+### Same as before, not fixed
+- Water still flows into claims (Flowing Fluids ignores both claim mods).
+- Solid cannon shots still break some blocks in claims (11 of about 30 in the test, with either mod). HE shells don't.
+- Not tested: trains and minecart contraptions driving into a claim, and rollers laying blocks.
+
+## 39. Icy's Better Horses 2.1.8 -> 2.5.1 (pack 8.9.0, client and server)
+
+**Everyone has to update together with the server.**
+
+### What's new for players
+- Donkeys, mules, wild horses and undead horses are now proper breeds with their own abilities, like the horses already were.
+- Mounted bandits: half of all pillager patrols, and part of raids from the second wave. Kill the rider and you can tame the horse.
+- A Wrangler villager with a house in newly generated villages. Old villages don't get one.
+- Undead horses spawn at night and can be tamed.
+- Stagecoach pulled by two horses: up to 126 storage slots and a bed that sets your spawn.
+- Horseshoe enchantments, a new handbook, and a jump bonus from bonding of 10% per step instead of 15%.
+- Fixes, such as whistled horses vanishing.
+
+### What happens to animals that already exist
+Vanilla donkeys, mules, skeleton horses and zombie horses turn into the new breeds the first time they load. **This can't be undone**, so keep a world backup from before the update.
+
+Tested by making animals on 2.1.8 and opening the same world on 2.5.1:
+- All kept their name, owner, tamed state and saddle. Horses kept breed, coat, speed and jump.
+- The donkey and the mule kept everything in their chests (items move to the first slots).
+- Same result in the full pack for a donkey and a mule. A called-in bandit patrol spawned and rode there without errors.
+- Health was the only loss: 53 to 50 for the donkey and mule, 15 to 7 for the skeleton horse, 15 to 5 for the zombie horse. The donkey got slightly faster.
+
+### Settings
+- `config/icys-better-horses.json` keeps the old choices and gains the new options, all on their defaults.
+- The mod replaces six vanilla enchantments (Depth Strider, Feather Falling, Frost Walker, Knockback, Respiration, Soul Speed) with copies that also fit horse gear. Values are vanilla, and nothing else in the pack changes these six.
+- It no longer needs GeckoLib (other mods still do) or Modonomicon. **Nothing in the pack needs Modonomicon any more**; it is still installed.
+
+## 40. Celeste Client Fixes 1.0.1: joining a world could fail (pack 8.9.0, client-only)
+
+Since 8.8.7, Client Fixes frees unused mod annotation records about 5 seconds after loading. NeoForge reads the same records on another thread the first time a world or server is joined. If both happened at once, the join failed, and every later join failed too until the game was restarted. Found on a slow test run; it should be rare on a normal PC.
+
+1.0.1 lets NeoForge finish reading first, and only cleans up on the title screen or well after a join. It frees the same amount of memory.
+
+## 41. Salty Sea 0.1.1 (pack 8.9.0, client and server)
+
+`salty-sea-1.21.1-0.1.1.jar` replaces 0.1.0 on the server and every client. Source: [CelesteRed/Salty-Sea](https://github.com/CelesteRed/Salty-Sea).
+
+- **BlueMap shows salt water as normal water.** It only knew `minecraft:water`, so the sea looked empty and grey. Plants and blocks holding salt water count as waterlogged. **After the update, run `/bluemap force-update <map>` once**; areas already drawn keep the old look until then.
+- **Kelp doesn't grow in salt water**, vanilla or Hybrid Aquatic, and bone meal does nothing there. It can still be placed block by block, and kelp that generated in the sea stays. Hybrid Aquatic's kelp used to grow into the partly full top layer of the sea, where Flowing Fluids levelled the water and broke it into an item, over and over. New setting: `[plants] kelpGrows = false` in `config/saltysea-common.toml` (added to the existing file by itself).
+- **No flicker when placing plants and blocks in the sea.** Seagrass, kelp, slabs, stairs and sea pickles hold salt water from the first frame instead of flashing fresh water.
+- **Blocks the server places in salt water reach players.** Before, grown kelp for example stayed invisible until the chunk was sent again.
+- **Not changed:** Hybrid Aquatic's kelp still breaks into items over and over in *fresh* water that isn't completely full.
+- Tested: 9 kelp in salt water dropped up to 40 item stacks before and none now, also with the full pack.
+- Tested with the full 8.9.0 pack in singleplayer and joined to a server: seagrass and kelp placed in salt water held salt water in the same tick and stayed that way, and bone meal on the kelp did nothing. A leftover 0.1.0 jar next to 0.1.1 is harmless; the game picks the newer one.
+
+## 42. Cosmiq 0.6.2 (pack 8.9.0, client-only)
+
+- **Cosmiq 0.6.1 to 0.6.2** (`cosmiq-0.6.2-1.21.1-neoforge.jar`, Modrinth version `lHwlmQ2P`). Still client only, no new dependencies.
+- It fixes the Wardrobe crash on 1.21.1 noted in section 36. Tested: the Wardrobe and the overlay open in singleplayer and on a server, without being signed in to Cosmiq.
+- With telemetry on, Cosmiq now also sends error reports. Players can turn it off in Cosmiq's settings.

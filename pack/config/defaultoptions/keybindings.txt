@@ -144,10 +144,6 @@ key_key.elytraswapplus.swap:key.keyboard.r
 key_key.elytraswapplus.auto_swap:key.keyboard.b
 key_key.freelookneoforge.freelook:key.keyboard.f6
 key_key.freelookneoforge.perspectiveswap:key.keyboard.f7
-key_key.freecam.toggle:key.keyboard.f4
-key_key.freecam.playerControl:key.keyboard.unknown
-key_key.freecam.tripodReset:key.keyboard.unknown
-key_key.freecam.configGui:key.keyboard.unknown
 key_create_radar.key.binocular.use:key.keyboard.v
 key_create_radar.key.binocular.fire:key.mouse.left
 key_key.raised.options:key.keyboard.grave.accent
@@ -334,7 +330,10 @@ key_key.schematician.toggle_drafting_view:key.keyboard.unknown
 key_key.schematician.toggle_force_tooltip:key.keyboard.unknown
 key_key.presencefootsteps.settings:key.keyboard.f10
 key_key.presencefootsteps.toggle:key.keyboard.unknown
-key_gui.xaero_pac_key_open_menu:key.keyboard.apostrophe
+key_key.ftbchunks.claim_manager:key.keyboard.apostrophe
+key_key.ftbchunks.map:key.keyboard.unknown
+key_key.ftbchunks.minimap.zoomIn:key.keyboard.unknown
+key_key.ftbchunks.minimap.zoomOut:key.keyboard.unknown
 key_key.entityculling.toggle:key.keyboard.unknown
 key_key.punchy.triggerable.punchy_sword_inspect_rework:key.keyboard.g
 key_key.punchy.triggerable.punchy_sword_inspect_old:key.keyboard.j

@@ -4,7 +4,7 @@ license = "MIT"
 
 [[mods]]
 modId = "celeste_client_fixes"
-version = "1.0.0"
+version = "1.0.1"
 displayName = "Celeste Client Fixes"
 authors = "CelesteRed"
 description = "Client-side memory fixes for Celeste Create Hell: frees model JSON, the model loading workspace and unused annotation data after loading, and stops Create's Schematicannon from filling the memory while it prints."

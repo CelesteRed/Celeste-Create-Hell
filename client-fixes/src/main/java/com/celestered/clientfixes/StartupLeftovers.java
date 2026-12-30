@@ -2,6 +2,7 @@ package com.celestered.clientfixes;
 
 import com.celestered.clientfixes.mixin.ModelBakeryAccessor;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforgespi.language.ModFileScanData;
@@ -18,7 +19,8 @@ import java.util.function.Function;
  * <li><b>ModelBakery</b>: NeoForge keeps the last one in {@code ModelManager}, with every unbaked model still in it. The
  *     baked models the game draws live in other maps, which are left alone.</li>
  * <li><b>Mod scan data</b>: FML keeps every annotation of every mod class. Mods look up their own plugin annotations in
- *     it, so only compiler and Mixin annotations go, which nothing looks up.</li>
+ *     it, so only compiler and Mixin annotations go, which nothing looks up. NeoForge walks the same sets on a network
+ *     thread while a world or server is being joined, so this never runs during a join.</li>
  * </ul>
  */
 final class StartupLeftovers {
@@ -48,20 +50,28 @@ final class StartupLeftovers {
 
     void tick() {
         if (finished == null && scanDataDone) return;
-        if (Minecraft.getInstance().getOverlay() != null) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.getOverlay() != null) {
             settled = 0;
             return;
         }
-        if (++settled < SETTLE_TICKS) return;
+        settled++;
+        if (!scanDataDone && notJoining(minecraft)) {
+            scanDataDone = true;
+            trimScanData();
+        }
+        if (settled < SETTLE_TICKS) return;
         if (finished != null) {
             ModelBakery bakery = finished;
             finished = null;
             clearBakery(bakery);
         }
-        if (!scanDataDone) {
-            scanDataDone = true;
-            trimScanData();
-        }
+    }
+
+    /** Joins start on this thread and leave the title screen first, so on the title screen none can be under way. */
+    private boolean notJoining(Minecraft minecraft) {
+        if (minecraft.level != null) return settled >= SETTLE_TICKS;
+        return minecraft.screen instanceof TitleScreen && minecraft.getSingleplayerServer() == null;
     }
 
     /** {@code setGetter(null)} puts back Athena's own empty default; the next reload sets the getter before it's read. */
@@ -92,6 +102,9 @@ final class StartupLeftovers {
 
     private static void trimScanData() {
         try {
+            // Its static initializer reads the scan data once and keeps the result. Failing there breaks every join until
+            // the game is restarted, so it goes first; if another thread is in it already, this waits for that thread.
+            Class.forName("net.neoforged.neoforge.network.configuration.CheckExtensibleEnums");
             int before = 0;
             int removed = 0;
             for (ModFileScanData scan : ModList.get().getAllScanData()) {

@@ -26,7 +26,7 @@
 	#Supported: OPAC (Open Parties and Claims), FTB_CHUNKS (FTB Chunks).
 	#Default: OPAC
 	#Allowed Values: OPAC, FTB_CHUNKS
-	claimProvider = "OPAC"
+	claimProvider = "FTB_CHUNKS"
 	#Master switch for sublevel forceloading. If false, no claim will ever forceload its sublevel,
 	#regardless of the per-claim forceload toggle, and providerSlotsForceload is ignored entirely.
 	#Default: true

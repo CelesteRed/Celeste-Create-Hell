@@ -2,7 +2,7 @@
 # Builds celeste-client-fixes.jar (client-only NeoForge 1.21.1 mod). Run from WSL; uses the Windows JDK.
 # Needs the Modrinth App's 1.21.1 NeoForge client libraries, and a NeoForge server install for the other library jars.
 set -euo pipefail
-VERSION=1.0.0
+VERSION=1.0.1
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 SERVER="${SERVER:-/mnt/c/CelesteTest/server}"
 META="${META:-/mnt/c/Users/celes/AppData/Roaming/ModrinthApp/meta/libraries}"

@@ -1,5 +1,6 @@
 package com.celestered.serverfixes;
 
+import com.celestered.serverfixes.claims.ClaimEvents;
 import com.celestered.serverfixes.welcome.OceanSpawn;
 import com.celestered.serverfixes.welcome.OriginRolls;
 import com.celestered.serverfixes.welcome.Welcome;
@@ -18,5 +19,6 @@ public final class ServerFixesMod {
         NeoForge.EVENT_BUS.register(OriginRolls.class);
         NeoForge.EVENT_BUS.register(OceanSpawn.class);
         NeoForge.EVENT_BUS.register(ImprovedMobsTagFix.class);
+        NeoForge.EVENT_BUS.register(ClaimEvents.class);
     }
 }

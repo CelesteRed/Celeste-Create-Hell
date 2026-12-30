@@ -23,6 +23,8 @@ final class RemovedMods {
             "explosiveenhancement-", "particleeffects-",
             // 8.6.5: Living Wind 1.3.x replaced by 1.5.1 (two copies would stop the game from loading)
             "livingwind-neoforge-1.21.1-v1.3",
+            // 8.9.0: chunk claims moved to FTB Chunks; Freecam removed
+            "open-parties-and-claims-", "freecam-",
     };
 
     private RemovedMods() {}

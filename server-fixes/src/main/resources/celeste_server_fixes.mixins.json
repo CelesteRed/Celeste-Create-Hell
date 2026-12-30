@@ -16,7 +16,8 @@
     "CreateMachineFoodMixin",
     "CreateFanFoodMixin",
     "CreateCrafterFoodMixin",
-    "FlowingFluidsWaterloggedGuardMixin",
+    "AlexsCavesLiquidPickupMixin",
+    "RagdollKeyStaysDownMixin",
     "AnvilBooksArmorOnlyMixin",
     "BlazeForgerArmorOnlyMixin",
     "HandsOnFailedDishMixin",
@@ -24,7 +25,20 @@
     "PlayerWeatherMixin",
     "TideVoidseekerMixin",
     "StressCapacityCapMixin",
-    "WorldEditStateTablesMixin"
+    "WorldEditStateTablesMixin",
+    "claims.BreakerGuardMixin",
+    "claims.MovingToolGuardMixin",
+    "claims.RollerGuardMixin",
+    "claims.ContraptionGuardMixin",
+    "claims.ContraptionOriginMixin",
+    "claims.ArmGuardMixin",
+    "claims.CannonGuardMixin",
+    "claims.PipeGuardMixin",
+    "claims.SettingsPacketGuardMixin",
+    "claims.ClickPacketGuardMixin",
+    "claims.FireGuardMixin",
+    "claims.DispenserGuardMixin",
+    "claims.PlateGuardMixin"
   ],
   "injectors": {
     "defaultRequire": 1

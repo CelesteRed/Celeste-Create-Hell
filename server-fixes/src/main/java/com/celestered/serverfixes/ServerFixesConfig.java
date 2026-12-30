@@ -39,6 +39,12 @@ public final class ServerFixesConfig {
         return stressCapacityCap.get(BuiltInRegistries.BLOCK.getKey(block));
     }
 
+    /** Ragdolling yourself with the key lasts until you get up (Shift). Knockdowns keep the ragdoll mod's own timeout. */
+    public static boolean ragdollKeyStaysDown = true;
+
+    /** With FTB Chunks: also protect claims from Create machines, Create's own packets, burning, hostile mobs and strangers hitting animals. */
+    public static boolean claimGuard = true;
+
     /** New players start on the welcome island (dimension celeste:welcome) and enter the world by jumping off. */
     public static boolean welcomeEnabled = true;
     /** Where new players appear on the island. */
@@ -85,6 +91,8 @@ public final class ServerFixesConfig {
                 JsonObject o = gson.fromJson(Files.readString(file), JsonObject.class);
                 if (o.has("fanWaterLifetimeSeconds")) fanWaterLifetimeSeconds = Math.max(0, o.get("fanWaterLifetimeSeconds").getAsInt());
                 if (o.has("dripstoneConsumesSource")) dripstoneConsumesSource = o.get("dripstoneConsumesSource").getAsBoolean();
+                if (o.has("ragdollKeyStaysDown")) ragdollKeyStaysDown = o.get("ragdollKeyStaysDown").getAsBoolean();
+                if (o.has("claimGuard")) claimGuard = o.get("claimGuard").getAsBoolean();
                 if (o.has("welcomeEnabled")) welcomeEnabled = o.get("welcomeEnabled").getAsBoolean();
                 if (o.has("welcomeSpawn")) {
                     JsonObject s = o.getAsJsonObject("welcomeSpawn");
@@ -141,6 +149,10 @@ public final class ServerFixesConfig {
             JsonObject caps = new JsonObject();
             stressCapacityCap.forEach((k, v) -> caps.addProperty(k.toString(), v));
             out.add("stressCapacityCap", caps);
+            out.addProperty("_comment_ragdoll", "ragdollKeyStaysDown: ragdolling yourself with the key lasts until you get up with Shift. Being knocked down still ends after the timeout in sable_player_ragdoll-server.toml (step1BodyLifetimeTicks).");
+            out.addProperty("ragdollKeyStaysDown", ragdollKeyStaysDown);
+            out.addProperty("_comment_claims", "claimGuard: with FTB Chunks installed, claims are also protected from Create machines and contraptions outside them, Create settings packets, fire, hostile mobs and strangers hurting animals or villagers.");
+            out.addProperty("claimGuard", claimGuard);
             out.addProperty("_comment_welcome", "welcomeEnabled: new players start on the welcome island (celeste:welcome) and enter the world by jumping off. They join as joinOrigin (no species screen, the class screen still opens), get a random origin from originChoices (never one in originBlacklist) when they land, and within rerollHours of their first join can /reroll origin originRerolls times (never an origin they already rolled) and /reroll class classRerolls times (opens the classLayer picker).");
             out.addProperty("welcomeEnabled", welcomeEnabled);
             JsonObject s = new JsonObject();
